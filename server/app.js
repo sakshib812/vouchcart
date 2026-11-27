@@ -303,7 +303,7 @@ app.post('/api/enquiries', async (req, res) => {
 
     console.log(`[Lead Received] Reference: ${reference} - ${enquiryData.customer_name} (${enquiryData.customer_phone})`);
 
-    emailService.dispatchEnquiryNotification(enquiryData).catch(err => {
+    await emailService.dispatchEnquiryNotification(enquiryData).catch(err => {
       console.error('[Notification Dispatch Error]', err);
     });
 

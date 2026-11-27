@@ -5,15 +5,24 @@
  */
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const https = require('https');
 const http = require('http');
 const nodemailer = require('nodemailer');
 const businessConfig = require('../../data/business.json');
 
-const OUTBOX_DIR = path.join(__dirname, '..', '..', 'outbox');
-if (!fs.existsSync(OUTBOX_DIR)) {
-  fs.mkdirSync(OUTBOX_DIR, { recursive: true });
+const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const OUTBOX_DIR = IS_SERVERLESS
+  ? path.join(os.tmpdir(), 'vouchcart-outbox')
+  : path.join(__dirname, '..', '..', 'outbox');
+
+try {
+  if (!fs.existsSync(OUTBOX_DIR)) {
+    fs.mkdirSync(OUTBOX_DIR, { recursive: true });
+  }
+} catch (err) {
+  console.warn('[Email Dispatch] Unable to initialize outbox directory:', err.message);
 }
 
 function escapeHtml(str) {
@@ -244,14 +253,18 @@ function dispatchToGoogleScript(enquiry) {
 
 const emailService = {
   async dispatchEnquiryNotification(enquiry) {
-    if (process.env.NODE_ENV !== 'test') {
+    if (process.env.NODE_ENV !== 'test' && !IS_SERVERLESS) {
       require('dotenv').config({ override: true });
     }
     const notifyEmail = process.env.SALES_NOTIFY_EMAIL || 'belhekarsakshi@gmail.com';
     const htmlContent = buildEmailHtml(enquiry, notifyEmail);
     const subject = `[Vouchcart Enquiry] ${enquiry.reference} - ${enquiry.customer_name} (${(enquiry.type || 'General').toUpperCase()})`;
 
-    dispatchToGoogleScript(enquiry).catch(err => console.warn('[Google Script Dispatch Err]', err));
+    // Await Google Apps Script dispatch so serverless environments (Vercel) do not freeze before completion.
+    const scriptPromise = dispatchToGoogleScript(enquiry).catch(err => {
+      console.warn('[Google Script Dispatch Err]', err);
+      return { ok: false, error: err.message };
+    });
 
     const hasSmtp = Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
 
@@ -274,6 +287,7 @@ const emailService = {
           html: htmlContent
         });
 
+        await scriptPromise;
         console.log(`[Email Dispatch] Sent to ${notifyEmail} via SMTP for ${enquiry.reference}`);
         return { delivered: true, mode: 'smtp', recipient: notifyEmail };
       } catch (err) {
@@ -281,9 +295,14 @@ const emailService = {
       }
     }
 
+    await scriptPromise;
     const outboxPath = path.join(OUTBOX_DIR, `${enquiry.reference}.html`);
-    fs.writeFileSync(outboxPath, htmlContent, 'utf-8');
-    console.log(`[Email Dispatch] Saved outbox preview: ${outboxPath}`);
+    try {
+      fs.writeFileSync(outboxPath, htmlContent, 'utf-8');
+      console.log(`[Email Dispatch] Saved outbox preview: ${outboxPath}`);
+    } catch (writeErr) {
+      console.warn(`[Email Dispatch] Could not write outbox preview: ${writeErr.message}`);
+    }
     return { delivered: true, mode: 'outbox', outboxPath, recipient: notifyEmail };
   }
 };
