@@ -1,183 +1,210 @@
-<!-- Balaji Mobile: Mobile Phones B2B Catalog (/mobile) -->
+<!-- Vouchcart: Mobile Phones Catalog (/mobile) - SS Mobile Category UI -->
 
-<section class="b2b-catalog-hero">
-  <div class="container">
-    <div class="b2b-hero-content reveal">
-      <div>
-        <span class="badge badge--crimson" style="margin-bottom: var(--space-2);">B2B &bull; Authorized Retail Distribution</span>
-        <h1 style="font-family: var(--font-display); margin-bottom: var(--space-2);">New Mobile Handsets</h1>
-        <p style="color: var(--color-ink-soft); font-size: var(--text-base); margin: 0; max-width: 680px;">
-          Explore genuine 5G smartphones from Apple, Samsung, OnePlus, Vivo, Oppo, Realme, and Xiaomi.
-          Official manufacturer warranty, sealed box packs, and direct dealer quotes with store pickup in Maur Mandi.
-        </p>
-      </div>
-
-      <div class="b2b-hero-meta">
-        <span id="catalog-count-badge" class="badge badge--neutral" style="font-size: var(--text-sm); padding: 8px 16px;">
-          <%= phones.length %> Handsets Available
-        </span>
-        <span class="b2b-hero-subtag">Wholesale &amp; Retail Availability</span>
-      </div>
+<!-- Compact Header Strip -->
+<section class="vc-shop-banner">
+  <div class="container vc-shop-banner__inner">
+    <div>
+      <h1 class="vc-shop-banner__title">Mobile Phones</h1>
+      <p class="vc-shop-banner__sub">
+        Browse smartphones by brand and click Enquire for model availability.
+      </p>
     </div>
+    <nav aria-label="Breadcrumb" class="vc-breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Mobile Phones</span>
+    </nav>
   </div>
 </section>
 
-<!-- Filter & Search Control Bar -->
-<section class="b2b-catalog-bar">
+<!-- Main 2-Column Catalog Area -->
+<section class="vc-shop-section">
   <div class="container">
-    <div class="b2b-bar-inner">
-      <!-- Brand Tabs Row -->
-      <div class="b2b-brand-scroller" role="tablist" aria-label="Filter by brand">
-        <% brands.forEach(function(b, idx) { %>
-          <button
-            type="button"
-            class="btn btn--sm <%= idx === 0 ? 'btn--primary is-active' : 'btn--secondary' %> b2b-brand-pill"
-            data-brand-filter="<%= b === 'All' ? 'all' : b %>"
-            role="tab"
-            aria-selected="<%= idx === 0 ? 'true' : 'false' %>">
-            <%= b %>
-          </button>
-        <% }); %>
-      </div>
+    <div class="vc-shop-layout">
 
-      <!-- Controls Row: Search & Sort -->
-      <div class="b2b-controls-row">
-        <!-- Search Input -->
-        <div class="b2b-search-wrap">
+      <!-- Left Sidebar: Search + Brand Category Accordion + Featured Models -->
+      <aside class="vc-filter-sidebar" aria-label="Mobile Phone Filters">
+        <!-- Product Search -->
+        <div class="vc-sidebar-search">
           <input
             type="search"
             id="catalog-search"
-            class="input b2b-search-input"
-            placeholder="Search by phone name, brand, or model (e.g. iPhone 16, Galaxy S24, OnePlus)..."
-            aria-label="Search mobile handsets">
-          <span class="b2b-search-icon" aria-hidden="true">
-            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            placeholder="Search Product"
+            aria-label="Search mobile phones"
+            autocomplete="off">
+          <span class="vc-sidebar-search__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </span>
         </div>
 
-        <div class="b2b-controls-actions">
-          <!-- Sort Selector -->
-          <div class="b2b-sort-wrap">
-            <label for="sort-filter" class="sr-only">Sort Handsets</label>
-            <select id="sort-filter" class="select b2b-sort-select">
-              <option value="popular">Sort: Featured</option>
-              <option value="model-asc">Model: A to Z</option>
+        <hr class="vc-sidebar-divider">
+
+        <!-- Product Categories Accordion -->
+        <div>
+          <div class="vc-sidebar-heading">
+            <span>Products Categories</span>
+            <button type="button" id="vc-clear-filters" class="vc-clear-link">Reset</button>
+          </div>
+
+          <div class="vc-accordion-group">
+            <button
+              type="button"
+              class="vc-accordion-btn"
+              id="vc-mobiles-accordion-btn"
+              aria-expanded="true"
+              aria-controls="vc-mobiles-accordion-body">
+              <span>Mobiles</span>
+              <svg class="vc-accordion-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+
+            <div id="vc-mobiles-accordion-body" class="vc-accordion-body">
+              <ul class="vc-cat-list">
+                <%
+                  const orderedBrands = brands.filter(function(b) { return b !== 'All'; });
+                %>
+                <% orderedBrands.forEach(function(brand) { %>
+                  <li>
+                    <label class="vc-cat-check">
+                      <span class="vc-cat-check-left">
+                        <input
+                          type="checkbox"
+                          class="vc-brand-checkbox"
+                          name="brandFilter"
+                          value="<%= brand %>"
+                          data-brand-filter="<%= brand %>">
+                        <span><%= brand %></span>
+                      </span>
+                    </label>
+                  </li>
+                <% }); %>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <hr class="vc-sidebar-divider">
+
+        <!-- Featured Handsets (Sidebar Quick Enquire, No Price) -->
+        <div>
+          <div class="vc-sidebar-heading">
+            <span>Popular Models</span>
+          </div>
+          <div class="vc-sidebar-featured-list">
+            <% phones.slice(0, 4).forEach(function(fp) { %>
+              <button
+                type="button"
+                class="vc-sidebar-featured-item"
+                data-enquiry-trigger
+                data-type="mobile"
+                data-id="<%= fp.id %>"
+                data-title="<%= fp.model %>"
+                data-brand="<%= fp.brand %>"
+                data-variants='<%- JSON.stringify(fp.variants || []) %>'>
+                <div class="vc-sidebar-featured-thumb">
+                  <img src="<%= fp.image %>" alt="<%= fp.model %>" loading="lazy">
+                </div>
+                <div class="vc-sidebar-featured-info">
+                  <strong><%= fp.model %></strong>
+                  <span><%= fp.brand %> &middot; Enquire</span>
+                </div>
+              </button>
+            <% }); %>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Main Product Area -->
+      <div>
+        <!-- Filter Toolbar Strip (Matches SS Mobile) -->
+        <div class="vc-shop-toolbar">
+          <div class="vc-toolbar-left">
+            <span id="catalog-count-badge" class="vc-toolbar-count">
+              All Mobile Phones
+            </span>
+
+            <label for="sort-filter" class="sr-only">Sort By</label>
+            <select id="sort-filter" class="vc-toolbar-select">
+              <option value="popular">Sort By: Featured</option>
+              <option value="model-asc">Name: A to Z</option>
+              <option value="model-desc">Name: Z to A</option>
               <option value="brand-asc">Brand: A to Z</option>
             </select>
           </div>
 
-          <!-- Quick B2B Notice Tag -->
-          <div class="b2b-quote-pill">
-            <span style="color: var(--color-crimson); font-size: 11px;">●</span>
-            <span>B2B Quotes on Enquiry</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Product Grid Section -->
-<section style="padding: var(--space-8) 0 var(--space-20) 0;">
-  <div class="container">
-    <!-- Grid -->
-    <div id="mobile-catalog-grid" class="b2b-catalog-grid">
-      <% phones.forEach(function(phone, idx) { %>
-        <article
-          class="card card--hoverable b2b-phone-card reveal reveal--delay-<%= (idx % 3) + 1 %>"
-          data-brand="<%= phone.brand %>"
-          data-model="<%= phone.model %>"
-          data-badge="<%= phone.badge %>">
-          
-          <div class="b2b-card-header">
-            <div class="b2b-badge-row">
-              <span class="badge badge--neutral"><%= phone.brand %></span>
-              <% if (phone.is5G) { %>
-                <span class="badge badge--gold">5G</span>
-              <% } %>
-              <span class="badge badge--crimson"><%= phone.badge %></span>
-            </div>
-            
-            <h2 class="b2b-card-title"><%= phone.model %></h2>
-            <p class="b2b-card-tagline">
-              <%= phone.tagline %>
-            </p>
-          </div>
-
-          <div class="b2b-card-body">
-            <!-- Storage & Memory Options -->
-            <div class="b2b-spec-group">
-              <span class="b2b-spec-label">Storage / RAM Configurations:</span>
-              <div class="b2b-pill-cluster">
-                <% phone.variants.forEach(function(v) { %>
-                  <span class="b2b-spec-pill">
-                    <strong><%= v.storage %></strong><%= v.ram ? ' · ' + v.ram : '' %>
-                  </span>
-                <% }); %>
-              </div>
-            </div>
-
-            <!-- Colors in Stock -->
-            <% if (phone.colors && phone.colors.length > 0) { %>
-              <div class="b2b-spec-group">
-                <span class="b2b-spec-label">Available Colors:</span>
-                <div class="b2b-pill-cluster">
-                  <% phone.colors.forEach(function(c) { %>
-                    <span class="b2b-color-pill"><%= c %></span>
-                  <% }); %>
-                </div>
-              </div>
-            <% } %>
-
-            <!-- B2B Assurance Points -->
-            <div class="b2b-assurance-box">
-              <div class="b2b-assurance-item">
-                <svg class="ui-icon b2b-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>100% Genuine Box Pack &bull; 1-Year Brand Warranty</span>
-              </div>
-              <div class="b2b-assurance-item">
-                <svg class="ui-icon b2b-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Wholesale &amp; Retail Supply &bull; Store Pickup Maur Mandi</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="b2b-card-footer">
-            <div class="b2b-stock-indicator">
-              <span class="b2b-stock-dot" aria-hidden="true">●</span>
-              <span>In Stock &bull; Direct B2B Pricing</span>
-            </div>
-
-            <button
-              type="button"
-              class="btn btn--primary btn--full b2b-cta-btn"
-              data-enquiry-trigger
-              data-type="mobile"
-              data-id="<%= phone.id %>"
-              data-title="<%= phone.model %>"
-              data-brand="<%= phone.brand %>"
-              data-variants='<%- JSON.stringify(phone.variants.map(function(v){ return { storage: v.storage, ram: v.ram }; })) %>'
-              data-colors='<%- JSON.stringify(phone.colors) %>'>
-              <span>Enquire for Price &amp; Stock</span>
-              <span aria-hidden="true">&rarr;</span>
+          <div class="vc-toolbar-right">
+            <button type="button" id="view-grid-btn" class="vc-view-btn is-active" aria-label="Grid view" title="Grid view">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </button>
+            <button type="button" id="view-list-btn" class="vc-view-btn" aria-label="List view" title="List view">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
             </button>
           </div>
-        </article>
-      <% }); %>
-    </div>
+        </div>
 
-    <!-- Empty State -->
-    <div id="catalog-empty-state" class="card" style="display: none; text-align: center; max-width: 500px; margin: var(--space-10) auto; padding: var(--space-10) var(--space-6);">
-      <div style="display: flex; justify-content: center; margin-bottom: var(--space-3); color: var(--color-ink-soft);" aria-hidden="true">
-        <svg class="ui-icon" style="width: 44px; height: 44px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <!-- Product Grid (Only Image, Brand, Model, and Professional Enquire Button — NO price, NO wishlist) -->
+        <div id="mobile-catalog-grid" class="vc-phones-grid">
+          <% phones.forEach(function(phone) { %>
+            <article
+              class="vc-phone-card"
+              data-brand="<%= phone.brand %>"
+              data-model="<%= phone.model %>">
+
+              <div class="vc-phone-img-wrap">
+                <img
+                  src="<%= phone.image %>"
+                  alt="<%= phone.brand %> <%= phone.model %>"
+                  class="vc-phone-img"
+                  loading="lazy"
+                  decoding="async">
+              </div>
+
+              <div class="vc-phone-meta">
+                <% if (phone.images && phone.images.length > 1) { %>
+                  <div class="vc-phone-thumbs" aria-label="Switch image view">
+                    <% phone.images.slice(0, 6).forEach(function(imgSrc, imgIdx) { %>
+                      <button
+                        type="button"
+                        class="vc-thumb-dot <%= imgIdx === 0 ? 'is-active' : '' %>"
+                        data-thumb-src="<%= imgSrc %>"
+                        aria-label="View <%= phone.model %> angle <%= imgIdx + 1 %>"></button>
+                    <% }); %>
+                  </div>
+                <% } else { %>
+                  <div class="vc-phone-thumbs" aria-hidden="true"></div>
+                <% } %>
+
+                <span class="vc-phone-brand"><%= phone.brand %></span>
+                <h2 class="vc-phone-title"><%= phone.model %></h2>
+
+                <button
+                  type="button"
+                  class="vc-enquire-btn"
+                  data-enquiry-trigger
+                  data-type="mobile"
+                  data-id="<%= phone.id %>"
+                  data-title="<%= phone.model %>"
+                  data-brand="<%= phone.brand %>"
+                  data-variants='<%- JSON.stringify(phone.variants || []) %>'>
+                  <span>Enquire</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+
+        <!-- Empty State -->
+        <div id="catalog-empty-state" class="card" style="display: none; text-align: center; max-width: 480px; margin: 40px auto; padding: 36px 24px;">
+          <h3 style="margin-bottom: 8px;">No Matching Phones Found</h3>
+          <p style="color: var(--color-ink-soft); font-size: var(--text-sm); margin-bottom: 18px;">
+            Try clearing your search or selecting another brand filter.
+          </p>
+          <button type="button" id="catalog-reset-btn" class="btn btn--secondary">
+            Reset All Filters
+          </button>
+        </div>
       </div>
-      <h3 style="margin-bottom: var(--space-2); font-family: var(--font-display);">No Handsets Found</h3>
-      <p style="color: var(--color-ink-soft); font-size: var(--text-sm); margin-bottom: var(--space-6);">
-        We couldn't find any phone matching your search or brand filter.
-      </p>
-      <button type="button" id="catalog-reset-btn" class="btn btn--secondary">
-        Reset All Filters
-      </button>
+
     </div>
   </div>
 </section>

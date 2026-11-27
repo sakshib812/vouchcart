@@ -2,131 +2,92 @@
   {
     "id": "apple",
     "name": "Apple",
-    "tagline": "iPhone 16 Pro · 15 · SE Ecosystem",
+    "tagline": "iPhone 16 Pro · iPhone 16 · iPhone 15 · iPhone 14",
     "popularModels": [
       "iPhone 16 Pro",
-      "iPhone 15",
-      "iPhone 14"
+      "iPhone 16",
+      "iPhone 16e"
     ],
-    "perk": "Titanium Design & A18 Pro Chip",
+    "perk": "Official Manufacturer Warranty & Sealed Stock",
     "letter": "A",
     "svg": "<path d=\"M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.92-2.85-.9.04-2 .6-2.65 1.34-.56.63-.99 1.68-.86 2.69 1.01.08 2.02-.51 2.59-1.18z\" fill=\"currentColor\"/>"
   },
   {
     "id": "samsung",
     "name": "Samsung",
-    "tagline": "Galaxy S25 Ultra · Z Fold6 · A-Series",
+    "tagline": "Galaxy S24 · Z Fold Series · Z Flip · A-Series",
     "popularModels": [
-      "Galaxy S24 Ultra",
-      "Z Flip6",
-      "Galaxy A55"
+      "Galaxy S24",
+      "Galaxy Z Fold6",
+      "Galaxy A54 5G"
     ],
-    "perk": "Galaxy AI & 200MP Quad Tele System",
+    "perk": "Foldables, Flagships & Everyday 5G Lineup",
     "letter": "S",
     "svg": "<path d=\"M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"17\" r=\"1\" fill=\"currentColor\"/><line x1=\"10\" y1=\"8\" x2=\"14\" y2=\"8\" stroke=\"currentColor\" stroke-width=\"2\"/>"
   },
   {
     "id": "oneplus",
     "name": "OnePlus",
-    "tagline": "OnePlus 12 · 12R · Nord 4 5G",
+    "tagline": "OnePlus 11R / 12R 5G · Nord CE 3 · Nord CE 2 Lite",
     "popularModels": [
-      "OnePlus 12",
-      "Nord CE4",
-      "OnePlus Open"
+      "OnePlus 11R / 12R 5G",
+      "Nord CE 3 5G",
+      "Nord CE 3 Lite 5G"
     ],
-    "perk": "100W SuperVOOC & 5G Data Add-ons",
+    "perk": "Fast Charging Flagships & Nord 5G Series",
     "letter": "1+",
     "svg": "<path d=\"M2 3h20v18H2V3zm18 16V5H4v14h16zM8 7h2v10H8V7zm4 4h4v2h-4v-2zm1-3h2v8h-2V8z\" fill=\"currentColor\"/>"
   },
   {
-    "id": "xiaomi",
-    "name": "Xiaomi",
-    "tagline": "Xiaomi 14 · Redmi Note 13 Pro+ · HyperOS",
-    "popularModels": [
-      "Xiaomi 14",
-      "Redmi Note 13",
-      "Redmi 13 5G"
-    ],
-    "perk": "Leica Optics & Maximum Counter Volume",
-    "letter": "mi",
-    "svg": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"12\" y=\"15.5\" font-family=\"system-ui, sans-serif\" font-size=\"10\" font-weight=\"900\" text-anchor=\"middle\" fill=\"currentColor\">mi</text>"
-  },
-  {
-    "id": "google-pixel",
-    "name": "Google Pixel",
-    "tagline": "Pixel 9 Pro · 8a · Tensor G4 AI",
-    "popularModels": [
-      "Pixel 9 Pro XL",
-      "Pixel 9",
-      "Pixel 8a"
-    ],
-    "perk": "Gemini Assistant & Studio Pro Photography",
-    "letter": "G",
-    "svg": "<path fill=\"currentColor\" d=\"M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm4.8 11.2h-4.8v-2.4h7.1a7.4 7.4 0 0 1-7.1 6 7.2 7.2 0 1 1 5.1-12.3l-1.7 1.7A4.8 4.8 0 1 0 12 16.8a4.8 4.8 0 0 0 4.8-3.6z\"/>"
-  },
-  {
     "id": "vivo",
     "name": "Vivo",
-    "tagline": "Vivo X100 Pro · V40 5G · T3 Ultra",
+    "tagline": "V27 Pro · Y56 5G · Y36 · Y27 Series",
     "popularModels": [
-      "Vivo X100",
-      "V40 Pro",
-      "T3x 5G"
+      "Vivo V27 Pro",
+      "Vivo Y56 5G",
+      "Vivo Y36"
     ],
-    "perk": "ZEISS Studio Portraits & Ultra-Long Battery",
+    "perk": "Portrait Camera Systems & Reliable Battery",
     "letter": "V",
     "svg": "<text x=\"12\" y=\"16\" font-family=\"system-ui, sans-serif\" font-size=\"11\" font-weight=\"900\" font-style=\"italic\" text-anchor=\"middle\" fill=\"currentColor\">vivo</text>"
   },
   {
     "id": "oppo",
     "name": "Oppo",
-    "tagline": "Find X7 Ultra · Reno 12 Pro 5G · ColorOS",
+    "tagline": "Reno10 Pro+ 5G · Reno10 5G · F23 5G · A-Series",
     "popularModels": [
-      "Reno 12 Pro",
-      "Find N3 Flip",
-      "F27 Pro+"
+      "Oppo Reno10 Pro+ 5G",
+      "Oppo Reno10 5G",
+      "Oppo F23 5G"
     ],
-    "perk": "AI Portrait Studio & Rapid Flash Charge",
+    "perk": "Sleek Industrial Design & Telephoto Optics",
     "letter": "O",
     "svg": "<text x=\"12\" y=\"16\" font-family=\"system-ui, sans-serif\" font-size=\"11\" font-weight=\"900\" text-anchor=\"middle\" fill=\"currentColor\">oppo</text>"
   },
   {
     "id": "realme",
     "name": "Realme",
-    "tagline": "Realme GT 6 · 13 Pro+ · Narzo 70 Turbo",
+    "tagline": "11 Pro+ 5G · P4x 5G · P4 Lite 5G · C-Series",
     "popularModels": [
-      "GT 6 5G",
-      "13 Pro+ 5G",
-      "Narzo 70"
+      "Realme 11 Pro+ 5G",
+      "Realme P4x 5G",
+      "Realme 10 Pro 5G"
     ],
-    "perk": "Snapdragon 8s Gen 3 & Sony LYT Sensor",
+    "perk": "High-Refresh Displays & Value 5G Models",
     "letter": "R",
     "svg": "<circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"12\" y=\"16.5\" font-family=\"system-ui, sans-serif\" font-size=\"13\" font-weight=\"900\" text-anchor=\"middle\" fill=\"currentColor\">r</text>"
   },
   {
-    "id": "motorola",
-    "name": "Motorola",
-    "tagline": "Edge 50 Ultra · Razr 50 Ultra · Moto G85",
+    "id": "redmi-xiaomi",
+    "name": "Redmi (Xiaomi)",
+    "tagline": "Redmi Note 12 Pro+ 5G · Redmi 12 · Redmi A2+",
     "popularModels": [
-      "Razr 50 Ultra",
-      "Edge 50 Pro",
-      "G85 5G"
+      "Redmi Note 12 Pro+ 5G",
+      "Redmi Note 12 5G",
+      "Redmi 12"
     ],
-    "perk": "Pantone Curated Colors & Moto AI Suite",
-    "letter": "M",
-    "svg": "<circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M7 15l2.5-6L12 13l2.5-4L17 15\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
-  },
-  {
-    "id": "nothing",
-    "name": "Nothing",
-    "tagline": "Phone (2) · Phone (2a) Plus · CMF Phone 1",
-    "popularModels": [
-      "Phone 2a Plus",
-      "Phone 2",
-      "CMF Phone 1"
-    ],
-    "perk": "Glyph Matrix Interface & Minimalist UI",
-    "letter": "N",
-    "svg": "<circle cx=\"8\" cy=\"8\" r=\"2\" fill=\"currentColor\"/><circle cx=\"16\" cy=\"8\" r=\"2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"12\" r=\"2\" fill=\"currentColor\"/><circle cx=\"8\" cy=\"16\" r=\"2\" fill=\"currentColor\"/><circle cx=\"16\" cy=\"16\" r=\"2\" fill=\"currentColor\"/>"
+    "perk": "High-Resolution Sensors & Everyday Performance",
+    "letter": "mi",
+    "svg": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"12\" y=\"15.5\" font-family=\"system-ui, sans-serif\" font-size=\"10\" font-weight=\"900\" text-anchor=\"middle\" fill=\"currentColor\">mi</text>"
   }
 ]

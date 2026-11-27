@@ -1,27 +1,32 @@
 <footer class="site-footer" role="contentinfo">
   <div class="container">
     <div class="site-footer__grid">
-      <!-- 1. Brand & Business Summary Block -->
+      <!-- 1. Brand Summary -->
       <div class="site-footer__col site-footer__col--brand">
         <a href="/" class="site-footer__logo-link" aria-label="<%= business.brandName %> home">
-          <img src="/images/brand/logo.svg" alt="<%= business.brandName %>" width="117" height="42" class="site-footer__logo-img">
+          <img src="/images/brand/logo.png?v=3" alt="<%= business.brandName %>" width="72" height="50" class="site-footer__logo-img" style="height: 50px; width: auto;">
         </a>
-        
+
         <% if (hasValue(business.tagline)) { %>
-          <p class="site-footer__tagline"><%= business.tagline %></p>
+          <p class="site-footer__tagline" style="font-size: var(--text-sm); color: var(--color-ink-soft); margin-bottom: var(--space-3);"><%= business.tagline %></p>
         <% } %>
 
         <% if (hasValue(business.dealsIn)) { %>
           <p class="site-footer__deals">
-            <strong class="site-footer__label-lead">Specialised in:</strong><br>
+            <strong class="site-footer__label-lead">Catalog Categories:</strong><br>
             <%= business.dealsIn.join(' · ') %>
           </p>
         <% } %>
       </div>
 
-      <!-- 2. Store Location & Address Block -->
+      <!-- 2. Corporate Office & Leadership -->
       <div class="site-footer__col site-footer__col--address">
-        <h3 class="site-footer__heading">Store Location</h3>
+        <h3 class="site-footer__heading">Corporate Office</h3>
+        <% if (hasValue(business.contactPerson && business.contactPerson.name)) { %>
+          <p style="margin: 0 0 8px 0; font-size: var(--text-sm); color: var(--color-ink); line-height: 1.4;">
+            <strong><%= business.contactPerson.name %></strong><% if (hasValue(business.contactPerson.role)) { %><br><span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-primary); font-weight: 700;"><%= business.contactPerson.role %></span><% } %>
+          </p>
+        <% } %>
         <% const addressLines = getAddressParts(); %>
         <% if (addressLines.length > 0) { %>
           <address class="site-footer__address">
@@ -32,28 +37,17 @@
         <% } %>
       </div>
 
-      <!-- 3. Direct Contact Block -->
+      <!-- 3. Contact & Support -->
       <div class="site-footer__col site-footer__col--contact">
-        <h3 class="site-footer__heading">Customer Desk</h3>
+        <h3 class="site-footer__heading">Contact &amp; Support</h3>
         <ul class="site-footer__contact-list">
-          <% if (hasValue(business.phone.display) && hasValue(business.phone.tel)) { %>
+          <% if (hasValue(business.phone && business.phone.display)) { %>
             <li>
               <span class="site-footer__contact-icon" aria-hidden="true">
                 <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               </span>
-              <a href="tel:<%= business.phone.tel.replace(/^tel:/, '') %>" class="site-footer__link site-footer__link--highlight">
+              <a href="tel:<%= business.phone.tel %>" class="site-footer__link site-footer__link--highlight">
                 <%= business.phone.display %>
-              </a>
-            </li>
-          <% } %>
-
-          <% if (hasValue(business.phone.whatsapp)) { %>
-            <li>
-              <span class="site-footer__contact-icon" aria-hidden="true">
-                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              </span>
-              <a href="https://wa.me/<%= business.phone.whatsapp %>" class="site-footer__link" target="_blank" rel="noopener noreferrer">
-                WhatsApp: <%= business.phone.whatsapp %>
               </a>
             </li>
           <% } %>
@@ -63,7 +57,7 @@
               <span class="site-footer__contact-icon" aria-hidden="true">
                 <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               </span>
-              <a href="mailto:<%= business.email %>" class="site-footer__link">
+              <a href="mailto:<%= business.email %>" class="site-footer__link site-footer__link--highlight">
                 <%= business.email %>
               </a>
             </li>
@@ -77,37 +71,36 @@
               <span><%= business.hours %></span>
             </li>
           <% } %>
+
+          <li>
+            <span class="site-footer__contact-icon" aria-hidden="true">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <a href="/enquiry" class="site-footer__link">Product Enquiry Form</a>
+          </li>
         </ul>
       </div>
 
       <!-- 4. Quick Links & Policies -->
       <div class="site-footer__col site-footer__col--links">
-        <h3 class="site-footer__heading">Quick Navigation</h3>
+        <h3 class="site-footer__heading">Navigation</h3>
         <ul class="site-footer__links-list">
           <li><a href="/mobile" class="site-footer__link">Mobile Phones</a></li>
-          <li><a href="/utilities" class="site-footer__link">Utility Payments</a></li>
-          <li><a href="/gift-cards" class="site-footer__link">Gift Vouchers</a></li>
-          <li><a href="/#faq" class="site-footer__link">FAQs</a></li>
+          <li><a href="/gift-cards" class="site-footer__link">Gift Cards</a></li>
+          <li><a href="/utilities" class="site-footer__link">Utility Services</a></li>
+          <li><a href="/contact" class="site-footer__link">Contact Us</a></li>
           <li><a href="/privacy-policy" class="site-footer__link">Privacy Policy</a></li>
-          <li><a href="/refund-policy" class="site-footer__link">Refund Policy</a></li>
-          <li><a href="/terms" class="site-footer__link">Terms of Service</a></li>
+          <li><a href="/refund-policy" class="site-footer__link">Enquiry &amp; Service Policy</a></li>
+          <li><a href="/terms" class="site-footer__link">Terms of Use</a></li>
         </ul>
       </div>
     </div>
 
-    <!-- Bottom Legal Line & Attribution -->
     <div class="site-footer__bottom">
       <p class="site-footer__copyright">
         &copy; <%= currentYear %> <%= business.legalName %>. All rights reserved.
       </p>
-
-      <% if (hasValue(business.legal.gst)) { %>
-        <p class="site-footer__legal-item">GST: <%= business.legal.gst %></p>
-      <% } %>
-
-      <% if (hasValue(business.legal.registration)) { %>
-        <p class="site-footer__legal-item">Reg: <%= business.legal.registration %></p>
-      <% } %>
+      <p class="site-footer__legal-item">Information &amp; Enquiry Portal</p>
     </div>
   </div>
 </footer>

@@ -1,126 +1,72 @@
-<!-- Balaji Mobile: Utility Bill Services (/utilities) -->
+<!-- Vouchcart: Utility Services Information (/utilities) -->
 
-<section style="padding: var(--space-12) 0 var(--space-8) 0; background: linear-gradient(180deg, #FFFFFF 0%, var(--color-bg) 100%); border-bottom: 1px solid var(--color-border-subtle);">
+<section style="padding: var(--space-12) 0 var(--space-8) 0; background: linear-gradient(180deg, rgba(255,255,255,0.85) 0%, transparent 100%); border-bottom: 1px solid var(--color-line);">
   <div class="container">
-    <div style="max-width: 800px;" class="reveal">
-      <span class="badge badge--success" style="margin-bottom: var(--space-2);">FinTech &amp; Bill Clearance</span>
-      <h1>Utility Bill Payment Services</h1>
-      <p style="color: var(--color-text-muted); font-size: var(--text-lg); margin: 0;">
-        Clear your electricity, water, gas, insurance premiums, mobile recharges, and DTH accounts with official digital receipts and zero penalties.
+    <div style="max-width: 780px;" class="reveal">
+      <span class="section-eyebrow">Service Directory</span>
+      <h1>Utility Services &amp; Support</h1>
+      <p style="color: var(--color-ink-soft); font-size: var(--text-base); margin: 0;">
+        Review supported electricity, water, gas, insurance, telecom, and DTH biller categories. Submit an enquiry for service guidance or partner onboarding.
       </p>
     </div>
   </div>
 </section>
 
-<!-- Utility Services Directory -->
 <%
   const serviceIcons = {
-    electricity: '<svg class="ui-icon" style="width: 32px; height: 32px; color: #D97706;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
-    mobile_recharge: '<svg class="ui-icon" style="width: 32px; height: 32px; color: #2563EB;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
-    dth: '<svg class="ui-icon" style="width: 32px; height: 32px; color: #7C3AED;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>',
-    gas: '<svg class="ui-icon" style="width: 32px; height: 32px; color: #DC2626;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
-    water: '<svg class="ui-icon" style="width: 32px; height: 32px; color: #0891B2;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
-    insurance: '<svg class="ui-icon" style="width: 32px; height: 32px; color: #059669;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>',
-    fastag: '<svg class="ui-icon" style="width: 32px; height: 32px; color: #EA580C;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>',
-    municipal: '<svg class="ui-icon" style="width: 32px; height: 32px; color: #4F46E5;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="21" x2="21" y2="21"/><line x1="3" y1="10" x2="21" y2="10"/><polygon points="12 3 2 10 22 10 12 3"/><line x1="6" y1="10" x2="6" y2="21"/><line x1="10" y1="10" x2="10" y2="21"/><line x1="14" y1="10" x2="14" y2="21"/><line x1="18" y1="10" x2="18" y2="21"/></svg>'
+    electricity: '<svg class="ui-icon" style="width: 30px; height: 30px; color: #B68F40;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    mobile_recharge: '<svg class="ui-icon" style="width: 30px; height: 30px; color: #9C782F;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
+    dth: '<svg class="ui-icon" style="width: 30px; height: 30px; color: #203023;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>',
+    gas: '<svg class="ui-icon" style="width: 30px; height: 30px; color: #B68F40;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+    water: '<svg class="ui-icon" style="width: 30px; height: 30px; color: #9C782F;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
+    insurance: '<svg class="ui-icon" style="width: 30px; height: 30px; color: #203023;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>',
+    fastag: '<svg class="ui-icon" style="width: 30px; height: 30px; color: #B68F40;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>',
+    municipal: '<svg class="ui-icon" style="width: 30px; height: 30px; color: #203023;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="21" x2="21" y2="21"/><line x1="3" y1="10" x2="21" y2="10"/><polygon points="12 3 2 10 22 10 12 3"/><line x1="6" y1="10" x2="6" y2="21"/><line x1="10" y1="10" x2="10" y2="21"/><line x1="14" y1="10" x2="14" y2="21"/><line x1="18" y1="10" x2="18" y2="21"/></svg>'
   };
 %>
-<section style="padding: var(--space-12) 0 var(--space-16) 0;">
+
+<section style="padding: var(--space-10) 0 var(--space-16) 0;">
   <div class="container">
-    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-8);">
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-6);">
       <% services.forEach(function(svc, idx) { %>
-        <div class="card card--hoverable reveal reveal--delay-<%= (idx % 3) + 1 %>">
-          <div class="card__header">
+        <div class="card reveal reveal--delay-<%= (idx % 3) + 1 %>" style="display: flex; flex-direction: column;">
+          <div style="margin-bottom: var(--space-3);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3);">
               <span style="display: inline-flex; align-items: center;" aria-hidden="true"><%- serviceIcons[svc.id] || serviceIcons['electricity'] %></span>
-              <span class="badge badge--accent"><%= svc.badge %></span>
+              <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-primary);"><%= svc.category %></span>
             </div>
             <h2 style="font-size: var(--text-xl); margin-bottom: var(--space-2);"><%= svc.title %></h2>
-            <p style="font-size: var(--text-xs); color: var(--color-text-muted); line-height: var(--leading-relaxed); margin: 0;">
+            <p style="font-size: var(--text-sm); color: var(--color-ink-soft); line-height: var(--leading-normal); margin: 0;">
               <%= svc.description %>
             </p>
           </div>
 
-          <div class="card__body">
-            <!-- Popular Billers -->
+          <div style="margin-top: auto; padding-top: var(--space-4);">
             <div style="margin-bottom: var(--space-4);">
-              <span style="font-size: 11px; font-weight: 700; color: var(--color-text-strong); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: var(--space-1);">
-                Supported Billers &amp; Boards:
+              <span style="font-size: 11px; font-weight: 700; color: var(--color-mute); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 6px;">
+                Supported Providers
               </span>
-              <div style="display: flex; gap: var(--space-1); flex-wrap: wrap;">
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
                 <% svc.popularBillers.slice(0, 3).forEach(function(b) { %>
-                  <span style="font-size: 11px; padding: 2px 8px; background: var(--color-surface-hover); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm); color: var(--color-text);">
+                  <span style="font-size: 11px; padding: 3px 8px; background: var(--color-bg-alt); border: 1px solid var(--color-line); border-radius: var(--radius-sm); color: var(--color-ink);">
                     <%= b %>
                   </span>
                 <% }); %>
-                <% if (svc.popularBillers.length > 3) { %>
-                  <span style="font-size: 11px; padding: 2px 6px; color: var(--color-text-muted);">+ <%= svc.popularBillers.length - 3 %> more</span>
-                <% } %>
               </div>
             </div>
 
-            <!-- Required Info Box -->
-            <div style="background: var(--color-bg); border-radius: var(--radius-md); padding: var(--space-3); border-left: 3px solid var(--color-accent); font-size: var(--text-xs);">
-              <strong style="color: var(--color-text-strong);">Required Information:</strong>
-              <div style="color: var(--color-text-muted); margin-top: 2px;">
-                <%= svc.requiredFields.map(f => f.label).join(' · ') %>
-              </div>
-            </div>
-          </div>
-
-          <div class="card__footer">
-            <span style="font-size: 11px; color: var(--color-text-muted); font-weight: 500; display: inline-flex; align-items: center; gap: 4px;">
-              <svg class="ui-icon" style="color: var(--color-gold);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              <span><%= svc.turnaround %></span>
-            </span>
             <button
               type="button"
-              class="btn btn--sm btn--primary"
+              class="btn btn--secondary btn--full"
               data-enquiry-trigger
               data-type="utility"
               data-title="<%= svc.title %>"
               data-brand="<%= svc.popularBillers[0] %>">
-              Pay / Enquire &rarr;
+              Enquire &rarr;
             </button>
           </div>
         </div>
       <% }); %>
-    </div>
-  </div>
-</section>
-
-<!-- FAQs & Verification Info -->
-<section style="padding: var(--space-16) 0; background-color: var(--color-surface); border-top: 1px solid var(--color-border-subtle);">
-  <div class="container">
-    <div class="section-heading reveal">
-      <span class="section-heading__eyebrow">Assistance &amp; Transparency</span>
-      <h2 class="section-heading__title">Frequently Asked Questions</h2>
-      <p class="section-heading__lead">
-        Learn how utility bill payments and receipt acknowledgments work at श्री Bala Ji Mobile.
-      </p>
-    </div>
-
-    <div style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-4);">
-      <div class="card" style="padding: var(--space-5);">
-        <strong style="font-size: var(--text-base); margin-bottom: var(--space-1); display: block;">Do I get an official payment receipt?</strong>
-        <p style="font-size: var(--text-sm); color: var(--color-text-muted); margin: 0;">
-          Yes. Every successfully processed transaction receives an authorized payment receipt with a unique UTR / transaction reference number that can be used for verification with the respective biller.
-        </p>
-      </div>
-
-      <div class="card" style="padding: var(--space-5);">
-        <strong style="font-size: var(--text-base); margin-bottom: var(--space-1); display: block;">Can I pay overdue electricity bills?</strong>
-        <p style="font-size: var(--text-sm); color: var(--color-text-muted); margin: 0;">
-          Yes, our system connects directly to state power boards including PSPCL (Punjab State Power Corporation) to fetch updated dues and settle overdue amounts before disconnection notices.
-        </p>
-      </div>
-
-      <div class="card" style="padding: var(--space-5);">
-        <strong style="font-size: var(--text-base); margin-bottom: var(--space-1); display: block;">How can retailers join to process bills?</strong>
-        <p style="font-size: var(--text-sm); color: var(--color-text-muted); margin: 0;">
-          Local shop owners and service agents can register for the <strong>श्री Bala Ji Mobile Retailer Portal</strong> to access assigned virtual wallet balances and earn commission on bill collections.
-        </p>
-      </div>
     </div>
   </div>
 </section>

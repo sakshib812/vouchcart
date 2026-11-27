@@ -1,6 +1,6 @@
 /**
- * Balaji Mobile - Base Styles & Reset
- * Theme: Warm Light Editorial (Fraunces & DM Sans)
+ * Vouchcart - Base Styles & Reset
+ * Theme: Crisp Neutral Light + Logo Cerulean, Sky Cyan & Deep Navy
  */
 
 *,
@@ -12,19 +12,10 @@
 }
 
 html {
-  font-size: 16px;
+  font-size: 14.5px;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   background-color: var(--color-bg);
-  /* Viewport Proximity Scroll Snapping on standard viewports */
-  scroll-snap-type: y proximity;
-}
-
-/* On short viewports (< 700px height), disable snap and allow natural fluid flow */
-@media (max-height: 700px) {
-  html {
-    scroll-snap-type: none;
-  }
 }
 
 body {
@@ -33,6 +24,11 @@ body {
   line-height: var(--leading-relaxed);
   color: var(--color-ink);
   background-color: var(--color-bg);
+  background-image:
+    radial-gradient(at 12% 0%, rgba(195, 164, 99, 0.14) 0px, transparent 52%),
+    radial-gradient(at 90% 10%, rgba(223, 194, 125, 0.11) 0px, transparent 48%),
+    radial-gradient(at 50% 100%, rgba(32, 48, 35, 0.04) 0px, transparent 55%);
+  background-attachment: fixed;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -44,23 +40,20 @@ body {
 main {
   flex: 1 0 auto;
   position: relative;
-  /* View Transition API fallback */
-  animation: mainFadeIn 300ms var(--ease-out);
+  animation: mainFadeIn 320ms var(--ease-out);
 }
 
 @keyframes mainFadeIn {
   from {
-    opacity: 0.9;
-    transform: translateY(4px);
+    opacity: 0.85;
+    transform: translateY(6px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* Responsive Media */
 img,
 svg,
 video {
@@ -69,7 +62,6 @@ video {
   display: block;
 }
 
-/* Headings with Fraunces Display */
 h1,
 h2,
 h3,
@@ -77,7 +69,6 @@ h4,
 h5,
 h6 {
   font-family: var(--font-display);
-  font-feature-settings: 'opsz' on;
   color: var(--color-ink);
   line-height: var(--leading-display);
   font-weight: 700;
@@ -86,35 +77,10 @@ h6 {
 
 h1 { font-size: var(--text-4xl); font-weight: 700; }
 h2 { font-size: var(--text-3xl); font-weight: 700; }
-h3 { font-size: var(--text-2xl); font-weight: 600; }
+h3 { font-size: var(--text-2xl); font-weight: 700; }
 h4 { font-size: var(--text-xl); font-weight: 600; }
 h5 { font-size: var(--text-lg); font-weight: 600; }
 h6 { font-size: var(--text-base); font-weight: 600; }
-
-h2 {
-  font-size: var(--text-3xl);
-  font-weight: 700;
-}
-
-h3 {
-  font-size: var(--text-2xl);
-  font-weight: 700;
-}
-
-h4 {
-  font-size: var(--text-xl);
-  font-weight: 600;
-}
-
-h5 {
-  font-size: var(--text-lg);
-  font-weight: 600;
-}
-
-h6 {
-  font-size: var(--text-base);
-  font-weight: 600;
-}
 
 p {
   margin-bottom: var(--space-4);
@@ -126,13 +92,13 @@ p:last-child {
 }
 
 a {
-  color: var(--color-crimson);
+  color: var(--color-primary);
   text-decoration: none;
   transition: color var(--transition-micro), opacity var(--transition-micro);
 }
 
 a:hover {
-  color: var(--color-crimson-hover);
+  color: var(--color-primary-hover);
 }
 
 ul,
@@ -148,19 +114,17 @@ textarea {
   color: inherit;
 }
 
-/* Accessible Focus Visible Ring (Crimson with White Inner Offset & Soft Tint Glow) */
 :focus-visible {
-  outline: 2px solid var(--color-crimson) !important;
+  outline: 2px solid var(--color-primary) !important;
   outline-offset: 2px !important;
-  box-shadow: 0 0 0 4px var(--color-crimson-tint) !important;
+  box-shadow: 0 0 0 4px var(--color-primary-tint) !important;
 }
 
-/* Accessible Skip-to-Content Link */
 .skip-link {
   position: absolute;
   top: -120px;
   left: var(--space-4);
-  background-color: var(--color-crimson);
+  background-color: var(--color-navy);
   color: #FFFFFF;
   font-weight: 700;
   font-size: var(--text-sm);
@@ -176,7 +140,6 @@ textarea {
   top: var(--space-4);
 }
 
-/* Layout Utilities */
 .container {
   width: 100%;
   max-width: var(--container-max);
@@ -186,36 +149,24 @@ textarea {
   padding-right: var(--container-pad);
 }
 
-/* Viewport-Fitted Section Architecture (100svh with 100vh Fallback) */
 .section-viewport-fit {
-  min-height: calc(100vh - var(--header-h));
-  min-height: calc(100svh - var(--header-h));
-  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-block: clamp(24px, 4.5vh, 60px);
+  padding-block: clamp(36px, 5.5vh, 72px);
   position: relative;
   box-sizing: border-box;
 }
 
-/* On short viewports (< 700px height), switch to natural height with reduced padding */
-@media (max-height: 700px) {
-  .section-viewport-fit {
-    min-height: auto;
-    scroll-snap-align: none;
-    padding-block: clamp(24px, 3vh, 40px);
-  }
-}
-
-/* Section Theming Classes */
 .section--bg {
-  background-color: var(--color-bg);
+  background-color: transparent;
   color: var(--color-ink);
 }
 
 .section--bg-alt {
-  background-color: var(--color-bg-alt);
+  background-color: rgba(243, 239, 230, 0.78);
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
   color: var(--color-ink);
 }
 
@@ -224,35 +175,6 @@ textarea {
   color: var(--color-ink);
 }
 
-/* Backward Compatibility Mappings for Light Theme */
-.section--dark {
-  background-color: var(--color-bg);
-  color: var(--color-ink);
-}
-
-.section--dark h1,
-.section--dark h2,
-.section--dark h3,
-.section--dark h4 {
-  color: var(--color-ink);
-}
-
-.section--dark p {
-  color: var(--color-ink-soft);
-  opacity: 1;
-}
-
-.section--ivory {
-  background-color: var(--color-bg-alt);
-  color: var(--color-ink);
-}
-
-.section--carbon {
-  background-color: var(--color-bg);
-  color: var(--color-ink);
-}
-
-/* Accessible Visually Hidden Helper */
 .sr-only {
   position: absolute !important;
   width: 1px !important;
@@ -265,17 +187,13 @@ textarea {
   border: 0 !important;
 }
 
-/* Reduced Motion Universal Fallback */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
-    scroll-snap-type: none !important;
   }
-
   main {
     animation: none !important;
   }
-
   *,
   *::before,
   *::after {

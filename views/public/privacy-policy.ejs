@@ -1,77 +1,55 @@
-<div class="container" style="padding-top: var(--space-8); padding-bottom: var(--space-16);">
-  <article style="max-width: 840px; margin: 0 auto; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-10) var(--space-8); box-shadow: var(--shadow-sm); line-height: 1.7; font-size: var(--text-sm); color: var(--color-text);">
-    
-    <header style="margin-bottom: var(--space-8); border-bottom: 2px solid var(--color-border-subtle); padding-bottom: var(--space-4);">
-      <h1 style="font-size: var(--text-2xl); font-weight: 900; color: var(--color-brand); margin-bottom: var(--space-2);">
+<div class="container" style="padding-top: var(--space-10); padding-bottom: var(--space-16);">
+  <article class="card" style="max-width: 840px; margin: 0 auto; padding: var(--space-10) var(--space-8); line-height: 1.7; font-size: var(--text-sm); color: var(--color-ink-soft);">
+
+    <header style="margin-bottom: var(--space-8); border-bottom: 2px solid var(--color-line); padding-bottom: var(--space-4);">
+      <h1 style="font-size: var(--text-2xl); font-weight: 700; color: var(--color-ink); margin-bottom: var(--space-2);">
         Privacy Policy
       </h1>
-      <div style="font-size: var(--text-xs); color: var(--color-text-muted);">
-        Effective Date: November 2026 | Legal Entity: <strong><%= business.legalName %></strong> (<%= business.brandName %>)
+      <div style="font-size: var(--text-xs); color: var(--color-mute);">
+        Effective Date: November 2026 | Entity: <strong><%= business.legalName %></strong>
       </div>
     </header>
 
     <section style="margin-bottom: var(--space-6);">
-      <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-brand); margin-bottom: var(--space-2);">
-        1. Overview & Scope
+      <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-primary); margin-bottom: var(--space-2);">
+        1. Overview &amp; Scope
       </h2>
       <p>
-        At <strong><%= business.brandName %></strong> (operating legally as <em><%= business.legalName %></em>), located at Bus Stand Road, Near Darshan Diary, Maur Mandi (BTI), we respect your personal data and privacy. This Privacy Policy details how we collect, handle, store, and protect your information across our customer website, retail store counter, B2B partner portal, and automated gift card verification software.
+        At <strong><%= business.brandName %></strong>, we respect your privacy. This Privacy Policy explains how information submitted through our informational catalog and enquiry forms is handled and routed to our registered support email.
       </p>
     </section>
 
     <section style="margin-bottom: var(--space-6);">
-      <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-brand); margin-bottom: var(--space-2);">
+      <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-primary); margin-bottom: var(--space-2);">
         2. Information We Collect
       </h2>
-      <p>When you interact with our platform or visit our retail store, we may collect the following information:</p>
-      <ul style="padding-left: var(--space-5); margin-top: var(--space-2);">
-        <li><strong>Customer Enquiries:</strong> Full Name, Mobile Phone Number, Delivery Preference, and specific product interests (brand, smartphone model, RAM/storage variant, color).</li>
-        <li><strong>Utility Bill Payments:</strong> Consumer Number, Biller/Operator details, Electricity/Water/Gas Account IDs, Mobile/DTH subscriber IDs, and payment acknowledgement proofs.</li>
-        <li><strong>Gift Card Inquiries:</strong> Brand preference, denomination, voucher codes, and balance query timestamps (sensitive card details are masked in storage).</li>
-        <li><strong>Retailer & Merchant Partners:</strong> Business establishment name, owner contact details, registered mobile number, username, and virtual wallet transaction ledgers.</li>
+      <p>When you submit an enquiry on Vouchcart, we collect only the details you provide:</p>
+      <ul style="padding-left: var(--space-5); margin-top: var(--space-2); list-style: disc;">
+        <li><strong>Contact Details:</strong> Full name, 10-digit mobile number, optional email address, and optional organization name.</li>
+        <li><strong>Product / Service Preferences:</strong> Selected smartphone model, variant, gift card brand, denomination, quantity, or utility category notes.</li>
       </ul>
     </section>
 
     <section style="margin-bottom: var(--space-6);">
-      <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-brand); margin-bottom: var(--space-2);">
-        3. Purpose & Use of Data
-      </h2>
-      <p>Collected customer and transaction information is used strictly for:</p>
-      <ul style="padding-left: var(--space-5); margin-top: var(--space-2);">
-        <li>Fulfilling smartphone sales orders, warranty registration, and store pickup coordination.</li>
-        <li>Routing and executing authorized utility bill payments with state boards and telecommunication operators.</li>
-        <li>Maintaining accurate double-entry financial passbook ledgers for retail partners.</li>
-        <li>Dispatching transactional confirmations and reference acknowledgements via SMS, phone, or email.</li>
-      </ul>
-    </section>
-
-    <section style="margin-bottom: var(--space-6);">
-      <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-brand); margin-bottom: var(--space-2);">
-        4. Data Security & Storage
+      <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-primary); margin-bottom: var(--space-2);">
+        3. Purpose &amp; Routing
       </h2>
       <p>
-        We employ industry-standard safeguards including SSL/TLS encrypted transport, HTTP-only session cookies, strict Content Security Policies, salted password hashing (bcrypt), and ACID-compliant relational storage. We do not sell, rent, or lease your personal information to third-party marketing entities.
+        Submitted enquiry data is used solely to respond to your request regarding product availability, denominations, or service guidance. Enquiries are forwarded via our Google Apps Script and email service to our registered enquiry email address. We do not collect online payments or sell personal data to third parties.
       </p>
     </section>
 
     <section style="margin-bottom: var(--space-6);">
-      <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-brand); margin-bottom: var(--space-2);">
-        5. Contact Our Privacy Grievance Officer
+      <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-primary); margin-bottom: var(--space-2);">
+        4. Contact
       </h2>
       <p>
-        For any questions, data modification requests, or privacy concerns, please contact our store desk:
+        For privacy questions or data removal requests, email us at <a href="mailto:<%= business.email %>" style="font-weight: 600;"><%= business.email %></a><% if (hasValue(business.phone && business.phone.display)) { %>, call <a href="tel:<%= business.phone.tel %>" style="font-weight: 600;"><%= business.phone.display %></a><% } %><% const policyAddr = getAddressParts(); if (policyAddr.length > 0) { %>, or write to <%= business.legalName %>, <%= policyAddr.join(', ') %><% } %>.
       </p>
-      <div style="background: #F8FAFC; border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: var(--space-4); margin-top: var(--space-2);">
-        <strong><%= business.legalName %></strong><br>
-        Address: <%= business.address.line1 %>, <%= business.address.line2 %>, <%= business.address.area %><br>
-        Phone: <a href="tel:<%= business.phone.tel %>" style="color: var(--color-brand); font-weight: 700;"><%= business.phone.display %></a><br>
-        Store Manager: Maur Mandi (BTI)
-      </div>
     </section>
 
     <div style="text-align: center; margin-top: var(--space-8);">
-      <a href="/" class="btn btn--secondary">← Return to Home</a>
+      <a href="/" class="btn btn--secondary">&larr; Return to Home</a>
     </div>
-
   </article>
 </div>

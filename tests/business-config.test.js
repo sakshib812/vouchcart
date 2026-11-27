@@ -1,33 +1,30 @@
 /**
- * Balaji Mobile - Business Config Tests
+ * Vouchcart - Business Config Tests
  */
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const business = require('../data/business.json');
 
-test('business.json contains confirmed business details from card', () => {
-  assert.equal(business.brandName, 'श्री Bala Ji Mobile');
-  assert.equal(business.legalName, 'M/s. श्री Bala Ji Mobile');
-  assert.equal(business.phone.display, '94170-24178');
-  assert.equal(business.phone.international, '+91 94170 24178');
-  assert.equal(business.phone.tel, '+919417024178');
-  assert.equal(business.address.line1, 'Bus Stand Road');
-  assert.equal(business.address.line2, 'Near Darshan Diary');
-  assert.equal(business.address.area, 'Maur Mandi (BTI)');
+test('business.json contains Vouchcart configuration', () => {
+  assert.equal(business.brandName, 'Vouchcart');
+  assert.equal(business.legalName, 'Vouchcart');
+  assert.equal(business.contactPerson.name, 'Preet Choudhary');
+  assert.equal(business.contactPerson.role, 'Chief Executive Officer');
+  assert.equal(business.phone.display, '+91 9324139662');
+  assert.equal(business.phone.tel, '+919324139662');
+  assert.equal(business.email, 'Preet.c@vouchcart.in');
+  assert.equal(business.address.line1, 'Plot-14, Vagish Colony');
+  assert.equal(business.address.city, 'Hanumangarh');
+  assert.equal(business.address.state, 'Rajasthan');
+  assert.equal(business.address.postalCode, '335512');
   assert.ok(Array.isArray(business.dealsIn));
-  assert.ok(business.dealsIn.includes('New mobile handsets'));
-  assert.ok(business.dealsIn.includes('Mobile glass'));
+  assert.ok(business.dealsIn.includes('Smartphones'));
+  assert.ok(business.dealsIn.includes('Digital gift cards'));
 });
 
-test('unprovided fields are empty strings/objects and must not be fabricated', () => {
-  assert.equal(business.email, '');
-  assert.equal(business.phone.whatsapp, '');
-  assert.equal(business.hours, '');
+test('unprovided fields remain empty and are not fabricated', () => {
   assert.equal(business.legal.gst, '');
   assert.equal(business.legal.registration, '');
   assert.deepEqual(business.social, {});
-  assert.equal(business.address.city, '');
-  assert.equal(business.address.state, '');
-  assert.equal(business.address.postalCode, '');
 });

@@ -1,67 +1,53 @@
 /**
  * ============================================================================
- * BALAJI MOBILE - Google Apps Script Enquiry Processor & Email Notifier
+ * VOUCHCART - Google Apps Script Enquiry Processor & Email Notifier
  * ============================================================================
- * 
- * Target Notification Email: belhekarsakshi@gmail.com
- * Brand: M/s. Shri Bala Ji Mobile (Maur Mandi, Punjab · 94170-24178)
- * 
- * This script runs in Google Apps Script (connected to a private Google Sheet):
- * 1. Receives form submissions from the Balaji Mobile website:
- *    - New 5G Handset Enquiries (Apple, Samsung, OnePlus, Vivo, Oppo, Realme, Xiaomi)
- *    - Utility Bill Clearance Enquiries (Electricity, Mobile & DTH, Gas, Water, etc.)
- *    - Digital Brand Gift Card Enquiries
- *    - Contact & Retailer Desk Messages
- * 2. Appends every enquiry as a new structured row in your Google Sheet tab "Enquiries".
- * 3. Dispatches a high-contrast Balaji Mobile HTML email notification to belhekarsakshi@gmail.com.
- * 4. Includes instant 1-click action buttons: "Call Customer", "WhatsApp Chat", and "Reply via Email".
+ *
+ * Registered Notification Email: belhekarsakshi@gmail.com
+ * Brand: Vouchcart
+ *
+ * This script runs in Google Apps Script (connected to a Google Sheet):
+ * 1. Receives enquiry submissions from the Vouchcart website:
+ *    - Mobile Phone Enquiries (Apple, Samsung, OnePlus, Oppo, Realme, Redmi, Vivo)
+ *    - Brand Gift Card Enquiries
+ *    - Utility Service Enquiries
+ *    - General / Contact Form Enquiries
+ * 2. Appends each enquiry as a structured row in the "Enquiries" tab.
+ * 3. Sends a formatted Vouchcart HTML email directly to RECIPIENT_EMAIL.
+ * 4. Provides 1-click reply buttons: Call, WhatsApp, and Reply via Email.
  */
 
 // --- CONFIGURATION ---
 var RECIPIENT_EMAIL = "belhekarsakshi@gmail.com";
-var BRAND_NAME = "Balaji Mobile";
-var STORE_LOCATION = "Bus Stand Road, Near Darshan Diary, Maur Mandi (BTI), Punjab";
-var STORE_PHONE = "94170-24178";
+var BRAND_NAME = "Vouchcart";
 var SHEET_TAB_NAME = "Enquiries";
 
 /**
- * ----------------------------------------------------------------------------
- * ONE-CLICK TEST & AUTHORIZATION FUNCTION
- * ----------------------------------------------------------------------------
- * Select "testEmail" from the function dropdown at the top of the Apps Script
- * toolbar and click the Run (▶) button.
- * 
- * 1. Google will prompt: "Authorization required".
- * 2. Click "Review permissions" -> select your Google Account (belhekarsakshi@gmail.com).
- * 3. Click "Advanced" (bottom-left) -> "Go to Untitled project (unsafe)" -> "Allow".
- * 4. A test notification email will instantly arrive in your inbox at belhekarsakshi@gmail.com!
+ * Run this once in Apps Script editor to verify Sheet & MailApp permissions.
  */
 function testEmail() {
   Logger.log("Testing email authorization for: " + RECIPIENT_EMAIL);
 
-  // Initialize or verify sheet
   var sheet = getOrCreateSheet();
   Logger.log("Google Sheet verified: " + sheet.getName());
 
-  // Test MailApp delivery
   MailApp.sendEmail({
     to: RECIPIENT_EMAIL,
-    subject: "✅ [" + BRAND_NAME + "] Google Apps Script Email Access Verified!",
-    body: "Congratulations!\n\nYour Google Apps Script is authorized and successfully sending enquiry notifications to " + RECIPIENT_EMAIL + ".\n\nYou can now deploy it as a Web App (Deploy > New deployment > Web app > Anyone).",
-    name: BRAND_NAME + " Notifications"
+    subject: "[" + BRAND_NAME + "] Google Apps Script Mail Dispatch Verified",
+    body: "Your Vouchcart Google Apps Script is authorized and sending enquiry notifications to " + RECIPIENT_EMAIL + ".\n\nDeploy as Web App (Execute as: Me, Who has access: Anyone) and set GOOGLE_SCRIPT_URL in .env.",
+    name: BRAND_NAME + " Enquiries"
   });
 
-  Logger.log("Success! Verification email delivered to: " + RECIPIENT_EMAIL);
+  Logger.log("Verification email sent to: " + RECIPIENT_EMAIL);
 }
 
 /**
- * Handle HTTP POST requests from the website (frontend fetch or backend webhook)
+ * Handle HTTP POST requests from the Vouchcart backend / website
  */
 function doPost(e) {
   try {
     var data = {};
 
-    // 1. Parse incoming payload (JSON, URL-encoded, or parameter map)
     if (e && e.postData && e.postData.contents) {
       try {
         data = JSON.parse(e.postData.contents);
@@ -76,16 +62,15 @@ function doPost(e) {
       data = e.parameter;
     }
 
-    // 2. Anti-spam honeypot filter
+    // Anti-spam honeypot check
     if (data.honeypot && String(data.honeypot).trim() !== "") {
       return jsonResponse({
         ok: true,
-        reference: "BM-SPAM-FILTERED",
+        reference: "VC-SPAM-FILTERED",
         message: "Submission filtered."
       });
     }
 
-    // 3. Format Date & Reference ID
     var now = new Date();
     var istDateStr = Utilities.formatDate(now, "Asia/Kolkata", "yyyy-MM-dd HH:mm:ss");
     var year = Utilities.formatDate(now, "Asia/Kolkata", "yyyy");
@@ -93,9 +78,8 @@ function doPost(e) {
     var sheet = getOrCreateSheet();
     var lastRow = sheet.getLastRow();
     var seqNumber = ("0000" + Math.max(1, lastRow)).slice(-4);
-    var reference = data.reference || ("BM-" + year + "-" + seqNumber);
+    var reference = data.reference || ("VC-" + year + "-" + seqNumber);
 
-    // 4. Extract & standardize customer fields
     var customerName = cleanText(data.customerName || data.fullName || (cleanText(data.firstName) + " " + cleanText(data.lastName)).trim() || "Customer");
     var customerPhone = cleanText(data.customerPhone || data.mobile || "").replace(/\D/g, "");
     var email = cleanText(data.email || "");
@@ -104,28 +88,25 @@ function doPost(e) {
     var sourcePage = cleanText(data.sourcePage || "/");
     var message = cleanText(data.message || data.notes || "");
 
-    // 5. Category-specific extraction
     // Mobile Handsets
     var mobileBrand = cleanText(data.mobile_brand || data.brand || "");
-    var mobileModel = cleanText(data.mobile_model || data.model || data.itemTitle || "");
+    var mobileModel = cleanText(data.mobile_model || data.model || (enquiryType === "MOBILE" ? data.itemTitle : "") || "");
     var mobileVariant = cleanText(data.mobile_variant || data.variant || data.storage || "");
     var mobileColor = cleanText(data.mobile_color || data.color || "");
     var mobileQuantity = cleanText(data.mobile_quantity || data.quantity || (enquiryType === "MOBILE" ? "1" : ""));
 
-    // Utility Bills
-    var utilityService = cleanText(data.utility_service || data.serviceTitle || (enquiryType === "UTILITY" ? (data.itemTitle || "Bill Clearance") : ""));
-    var utilityBiller = cleanText(data.utility_biller || data.biller || data.brand || "");
+    // Utility Services
+    var utilityService = cleanText(data.utility_service || data.serviceTitle || (enquiryType === "UTILITY" ? (data.itemTitle || "Utility Service") : ""));
+    var utilityBiller = cleanText(data.utility_biller || data.biller || (enquiryType === "UTILITY" ? data.brand : "") || "");
     var utilityConsumerNumber = cleanText(data.utility_consumer_number || data.consumerNumber || "");
 
     // Gift Cards
-    var giftCardBrand = cleanText(data.gift_card_brand || data.giftCardBrand || (enquiryType === "GIFTCARD" ? (data.itemTitle || "") : ""));
-    var giftCardAmount = cleanText(data.gift_card_amount || data.amount || "");
-    var giftCardQuantity = cleanText(data.gift_card_quantity || data.quantity || (enquiryType === "GIFTCARD" ? "1" : ""));
+    var giftCardBrand = cleanText(data.gift_card_brand || data.giftCardBrand || (enquiryType === "VOUCHER" || enquiryType === "GIFTCARD" ? (data.brand || data.itemTitle || "") : ""));
+    var giftCardAmount = cleanText(data.gift_card_amount || data.amount || data.denomination || "");
+    var giftCardQuantity = cleanText(data.gift_card_quantity || data.quantity || (enquiryType === "VOUCHER" || enquiryType === "GIFTCARD" ? "1" : ""));
 
-    // Service Title / Item summary
-    var itemTitle = mobileModel || utilityService || giftCardBrand || cleanText(data.itemTitle || "Balaji Mobile Service");
+    var itemTitle = mobileModel || utilityService || giftCardBrand || cleanText(data.itemTitle || "Vouchcart Enquiry");
 
-    // 6. Append Row to Google Sheet
     sheet.appendRow([
       reference,
       istDateStr,
@@ -148,10 +129,9 @@ function doPost(e) {
       giftCardQuantity,
       message,
       sourcePage,
-      "New" // Lead Status
+      "New"
     ]);
 
-    // 7. Dispatch HTML Email Notification to belhekarsakshi@gmail.com
     sendEmailAlert({
       reference: reference,
       istDateStr: istDateStr,
@@ -176,12 +156,11 @@ function doPost(e) {
       sourcePage: sourcePage
     });
 
-    // 8. Return success response
     return jsonResponse({
       ok: true,
       success: true,
       reference: reference,
-      message: "Enquiry successfully logged and dispatched to " + RECIPIENT_EMAIL
+      message: "Enquiry logged and sent to " + RECIPIENT_EMAIL
     });
 
   } catch (error) {
@@ -195,12 +174,12 @@ function doPost(e) {
 }
 
 /**
- * Handle HTTP GET (browser health check)
+ * Handle HTTP GET (health check)
  */
 function doGet(e) {
   return jsonResponse({
     ok: true,
-    service: "Balaji Mobile Google Apps Script Lead Webhook",
+    service: "Vouchcart Google Apps Script Enquiry Webhook",
     recipient: RECIPIENT_EMAIL,
     brand: BRAND_NAME,
     status: "active",
@@ -209,157 +188,137 @@ function doGet(e) {
 }
 
 /**
- * Sends Balaji Mobile HTML notification email to belhekarsakshi@gmail.com
+ * Sends Vouchcart HTML notification email to RECIPIENT_EMAIL
  */
 function sendEmailAlert(d) {
-  var subject = "[" + BRAND_NAME + " Lead] " + d.enquiryType + " - " + d.itemTitle + " - " + d.customerName + " (" + d.reference + ")";
+  var subject = "[" + BRAND_NAME + " Enquiry] " + d.enquiryType + " - " + d.itemTitle + " - " + d.customerName + " (" + d.reference + ")";
 
-  // Action links
   var phoneClean = d.customerPhone.replace(/[^0-9]/g, "");
   var callUrl = "tel:+91" + phoneClean;
-  var waUrl = "https://wa.me/91" + phoneClean + "?text=" + encodeURIComponent("Hello " + d.customerName + ", thank you for contacting Balaji Mobile regarding " + d.itemTitle + " [Ref: " + d.reference + "]. How can we assist you today?");
-  var replyMailUrl = d.email ? ("mailto:" + d.email + "?subject=" + encodeURIComponent("Re: Your Balaji Mobile Enquiry [" + d.reference + "]")) : "";
+  var waUrl = "https://wa.me/91" + phoneClean + "?text=" + encodeURIComponent("Hello " + d.customerName + ", thank you for your Vouchcart enquiry regarding " + d.itemTitle + " [Ref: " + d.reference + "].");
+  var replyMailUrl = d.email ? ("mailto:" + d.email + "?subject=" + encodeURIComponent("Re: Your Vouchcart Enquiry [" + d.reference + "]")) : "";
 
-  // Mobile Handset specific rows
   var mobileRows = "";
   if (d.mobileModel || d.mobileBrand) {
     mobileRows =
-      '<tr><td style="padding: 9px 12px; color: #5F5B66; font-weight: 600; width: 35%;">Handset Model</td><td style="padding: 9px 12px; color: #1C1B1F; font-weight: 700;">' + escapeHtml(d.mobileModel || 'Not specified') + ' (' + escapeHtml(d.mobileBrand || 'Any Brand') + ')</td></tr>' +
-      (d.mobileVariant ? '<tr><td style="padding: 9px 12px; color: #5F5B66; font-weight: 600;">Storage / RAM</td><td style="padding: 9px 12px; color: #1C1B1F; font-weight: 600;">' + escapeHtml(d.mobileVariant) + '</td></tr>' : '') +
-      (d.mobileColor ? '<tr><td style="padding: 9px 12px; color: #5F5B66; font-weight: 600;">Color Preference</td><td style="padding: 9px 12px; color: #1C1B1F;">' + escapeHtml(d.mobileColor) + '</td></tr>' : '') +
-      (d.mobileQuantity ? '<tr><td style="padding: 9px 12px; color: #5F5B66; font-weight: 600;">Quantity Needed</td><td style="padding: 9px 12px; color: #1C1B1F; font-weight: 700;">' + escapeHtml(d.mobileQuantity) + ' Unit(s)</td></tr>' : '');
+      '<tr><td style="padding: 9px 12px; color: #6B786F; font-weight: 600; width: 35%;">Mobile Model</td><td style="padding: 9px 12px; color: #203023; font-weight: 700;">' + escapeHtml(d.mobileModel || 'Not specified') + (d.mobileBrand ? ' (' + escapeHtml(d.mobileBrand) + ')' : '') + '</td></tr>' +
+      (d.mobileVariant ? '<tr><td style="padding: 9px 12px; color: #6B786F; font-weight: 600;">Variant</td><td style="padding: 9px 12px; color: #203023; font-weight: 600;">' + escapeHtml(d.mobileVariant) + '</td></tr>' : '') +
+      (d.mobileQuantity ? '<tr><td style="padding: 9px 12px; color: #6B786F; font-weight: 600;">Quantity</td><td style="padding: 9px 12px; color: #203023; font-weight: 700;">' + escapeHtml(d.mobileQuantity) + ' Unit(s)</td></tr>' : '');
   }
 
-  // Utility Bill specific rows
   var utilityRows = "";
   if (d.utilityService || d.utilityConsumerNumber) {
     utilityRows =
-      '<tr><td style="padding: 9px 12px; color: #5F5B66; font-weight: 600; width: 35%;">Utility Category</td><td style="padding: 9px 12px; color: #B8122A; font-weight: 700;">' + escapeHtml(d.utilityService || 'Utility Bill') + '</td></tr>' +
-      (d.utilityBiller ? '<tr><td style="padding: 9px 12px; color: #5F5B66; font-weight: 600;">Biller / Board</td><td style="padding: 9px 12px; color: #1C1B1F; font-weight: 600;">' + escapeHtml(d.utilityBiller) + '</td></tr>' : '') +
-      (d.utilityConsumerNumber ? '<tr><td style="padding: 9px 12px; color: #5F5B66; font-weight: 600;">Consumer / Bill ID</td><td style="padding: 9px 12px; color: #1C1B1F; font-weight: 700; font-family: monospace;">' + escapeHtml(d.utilityConsumerNumber) + '</td></tr>' : '');
+      '<tr><td style="padding: 9px 12px; color: #6B786F; font-weight: 600; width: 35%;">Utility Service</td><td style="padding: 9px 12px; color: #B68F40; font-weight: 700;">' + escapeHtml(d.utilityService || 'Utility Service') + '</td></tr>' +
+      (d.utilityBiller ? '<tr><td style="padding: 9px 12px; color: #6B786F; font-weight: 600;">Provider</td><td style="padding: 9px 12px; color: #203023; font-weight: 600;">' + escapeHtml(d.utilityBiller) + '</td></tr>' : '') +
+      (d.utilityConsumerNumber ? '<tr><td style="padding: 9px 12px; color: #6B786F; font-weight: 600;">Consumer ID</td><td style="padding: 9px 12px; color: #203023; font-weight: 700; font-family: monospace;">' + escapeHtml(d.utilityConsumerNumber) + '</td></tr>' : '');
   }
 
-  // Gift Card specific rows
   var giftCardRows = "";
   if (d.giftCardBrand || d.giftCardAmount) {
     giftCardRows =
-      '<tr><td style="padding: 9px 12px; color: #5F5B66; font-weight: 600; width: 35%;">Brand Voucher</td><td style="padding: 9px 12px; color: #1C1B1F; font-weight: 700;">' + escapeHtml(d.giftCardBrand) + '</td></tr>' +
-      (d.giftCardAmount ? '<tr><td style="padding: 9px 12px; color: #5F5B66; font-weight: 600;">Voucher Value</td><td style="padding: 9px 12px; color: #B8122A; font-weight: 700;">₹' + escapeHtml(d.giftCardAmount) + '</td></tr>' : '') +
-      (d.giftCardQuantity ? '<tr><td style="padding: 9px 12px; color: #5F5B66; font-weight: 600;">Quantity</td><td style="padding: 9px 12px; color: #1C1B1F;">' + escapeHtml(d.giftCardQuantity) + '</td></tr>' : '');
+      '<tr><td style="padding: 9px 12px; color: #6B786F; font-weight: 600; width: 35%;">Gift Card Brand</td><td style="padding: 9px 12px; color: #203023; font-weight: 700;">' + escapeHtml(d.giftCardBrand) + '</td></tr>' +
+      (d.giftCardAmount ? '<tr><td style="padding: 9px 12px; color: #6B786F; font-weight: 600;">Denomination</td><td style="padding: 9px 12px; color: #B68F40; font-weight: 700;">₹' + escapeHtml(d.giftCardAmount) + '</td></tr>' : '') +
+      (d.giftCardQuantity ? '<tr><td style="padding: 9px 12px; color: #6B786F; font-weight: 600;">Quantity</td><td style="padding: 9px 12px; color: #203023;">' + escapeHtml(d.giftCardQuantity) + '</td></tr>' : '');
   }
 
-  // Customer Note row
-  var messageRow = d.message ? '<tr><td style="padding: 9px 12px; color: #5F5B66; font-weight: 600; vertical-align: top;">Customer Note</td><td style="padding: 10px 12px; color: #1C1B1F; background: #F3EEE6; border-radius: 6px;">' + escapeHtml(d.message) + '</td></tr>' : '';
+  var messageRow = d.message ? '<tr><td style="padding: 9px 12px; color: #6B786F; font-weight: 600; vertical-align: top;">Notes</td><td style="padding: 10px 12px; color: #203023; background: #FAF8F4; border-radius: 6px;">' + escapeHtml(d.message) + '</td></tr>' : '';
+  var businessRow = d.businessName ? '<tr><td style="padding: 9px 12px; color: #6B786F; font-weight: 600;">Organization</td><td style="padding: 9px 12px; color: #203023; font-weight: 600;">' + escapeHtml(d.businessName) + '</td></tr>' : '';
 
-  // Business Name row
-  var businessRow = d.businessName ? '<tr><td style="padding: 9px 12px; color: #5F5B66; font-weight: 600;">Shop / Business</td><td style="padding: 9px 12px; color: #1C1B1F; font-weight: 600;">' + escapeHtml(d.businessName) + '</td></tr>' : '';
-
-  // HTML Email Body
   var htmlBody =
     '<!DOCTYPE html>' +
     '<html><head><meta charset="utf-8"></head>' +
-    '<body style="margin: 0; padding: 20px; background-color: #FAF7F2; font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Arial, sans-serif; color: #1C1B1F; line-height: 1.5;">' +
-      '<table width="100%" border="0" cellpadding="0" cellspacing="0" style="max-width: 620px; margin: 0 auto; background: #FFFFFF; border-radius: 16px; border: 1px solid #E7DED0; overflow: hidden; box-shadow: 0 10px 30px rgba(184, 18, 42, 0.08);">' +
-        // Crimson Header
+    '<body style="margin: 0; padding: 20px; background-color: #FAF8F4; font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Arial, sans-serif; color: #203023; line-height: 1.5;">' +
+      '<table width="100%" border="0" cellpadding="0" cellspacing="0" style="max-width: 620px; margin: 0 auto; background: #FFFFFF; border-radius: 16px; border: 1px solid #E8E1D3; overflow: hidden; box-shadow: 0 10px 30px rgba(32, 48, 35, 0.08);">' +
         '<tr>' +
-          '<td style="background: linear-gradient(135deg, #B8122A 0%, #9A0F22 100%); padding: 26px 30px; color: #FFFFFF;">' +
+          '<td style="background: linear-gradient(135deg, #203023 0%, #B68F40 100%); padding: 26px 30px; color: #FFFFFF;">' +
             '<table width="100%" border="0" cellpadding="0" cellspacing="0">' +
               '<tr>' +
                 '<td>' +
-                  '<div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.9; margin-bottom: 4px;">' + BRAND_NAME + ' · Lead Alert</div>' +
-                  '<h1 style="margin: 0; font-size: 22px; font-weight: 700; color: #FFFFFF;">New Customer Enquiry</h1>' +
+                  '<div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.9; margin-bottom: 4px;">' + BRAND_NAME + ' &middot; Enquiry Alert</div>' +
+                  '<h1 style="margin: 0; font-size: 22px; font-weight: 700; color: #FFFFFF;">New Website Enquiry</h1>' +
                 '</td>' +
                 '<td align="right">' +
-                  '<div style="background: rgba(255, 255, 255, 0.2); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.5px;">' + d.reference + '</div>' +
+                  '<div style="background: rgba(255, 255, 255, 0.18); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.5px;">' + d.reference + '</div>' +
                 '</td>' +
               '</tr>' +
             '</table>' +
           '</td>' +
         '</tr>' +
 
-        // Main Body
         '<tr>' +
           '<td style="padding: 26px 30px;">' +
-            '<div style="background: #FFF8F8; border-left: 4px solid #B8122A; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-bottom: 22px;">' +
-              '<p style="margin: 0; font-size: 13.5px; color: #3F3D45;">' +
-                'Received on <strong>' + d.istDateStr + ' IST</strong> &middot; Category: <strong style="color: #B8122A;">' + d.enquiryType + '</strong>' +
+            '<div style="background: #FBF4E2; border-left: 4px solid #B68F40; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-bottom: 22px;">' +
+              '<p style="margin: 0; font-size: 13.5px; color: #3D4D42;">' +
+                'Received on <strong>' + d.istDateStr + ' IST</strong> &middot; Category: <strong style="color: #B68F40;">' + d.enquiryType + '</strong>' +
               '</p>' +
             '</div>' +
 
-            // Customer Details
-            '<h3 style="font-size: 13px; color: #B8122A; text-transform: uppercase; letter-spacing: 0.6px; margin: 18px 0 10px; border-bottom: 2px solid #F3EEE6; padding-bottom: 6px;">1. Customer Details</h3>' +
+            '<h3 style="font-size: 13px; color: #B68F40; text-transform: uppercase; letter-spacing: 0.6px; margin: 18px 0 10px; border-bottom: 2px solid #F3EFE6; padding-bottom: 6px;">1. Contact Details</h3>' +
             '<table width="100%" border="0" cellpadding="0" cellspacing="0" style="font-size: 14px; border-collapse: collapse; margin-bottom: 18px;">' +
-              '<tr><td style="padding: 9px 12px; color: #5F5B66; font-weight: 600; width: 35%;">Customer Name</td><td style="padding: 9px 12px; color: #1C1B1F; font-weight: 700;">' + escapeHtml(d.customerName) + '</td></tr>' +
-              '<tr><td style="padding: 9px 12px; color: #5F5B66; font-weight: 600;">Mobile Number</td><td style="padding: 9px 12px; color: #1C1B1F; font-weight: 700;"><a href="' + callUrl + '" style="color: #B8122A; text-decoration: none;">+91 ' + escapeHtml(d.customerPhone) + '</a></td></tr>' +
-              (d.email ? '<tr><td style="padding: 9px 12px; color: #5F5B66; font-weight: 600;">Email Address</td><td style="padding: 9px 12px; color: #1C1B1F;"><a href="mailto:' + escapeHtml(d.email) + '" style="color: #B8122A; text-decoration: none;">' + escapeHtml(d.email) + '</a></td></tr>' : '') +
+              '<tr><td style="padding: 9px 12px; color: #6B786F; font-weight: 600; width: 35%;">Name</td><td style="padding: 9px 12px; color: #203023; font-weight: 700;">' + escapeHtml(d.customerName) + '</td></tr>' +
+              '<tr><td style="padding: 9px 12px; color: #6B786F; font-weight: 600;">Mobile</td><td style="padding: 9px 12px; color: #203023; font-weight: 700;"><a href="' + callUrl + '" style="color: #B68F40; text-decoration: none;">+91 ' + escapeHtml(d.customerPhone) + '</a></td></tr>' +
+              (d.email ? '<tr><td style="padding: 9px 12px; color: #6B786F; font-weight: 600;">Email</td><td style="padding: 9px 12px; color: #203023;"><a href="mailto:' + escapeHtml(d.email) + '" style="color: #B68F40; text-decoration: none;">' + escapeHtml(d.email) + '</a></td></tr>' : '') +
               businessRow +
             '</table>' +
 
-            // Enquiry Specifics
-            '<h3 style="font-size: 13px; color: #B8122A; text-transform: uppercase; letter-spacing: 0.6px; margin: 18px 0 10px; border-bottom: 2px solid #F3EEE6; padding-bottom: 6px;">2. Item &amp; Service Details</h3>' +
+            '<h3 style="font-size: 13px; color: #B68F40; text-transform: uppercase; letter-spacing: 0.6px; margin: 18px 0 10px; border-bottom: 2px solid #F3EFE6; padding-bottom: 6px;">2. Enquiry Details</h3>' +
             '<table width="100%" border="0" cellpadding="0" cellspacing="0" style="font-size: 14px; border-collapse: collapse;">' +
-              '<tr><td style="padding: 9px 12px; color: #5F5B66; font-weight: 600; width: 35%;">Requested Item / Service</td><td style="padding: 9px 12px; color: #B8122A; font-weight: 700;">' + escapeHtml(d.itemTitle) + '</td></tr>' +
+              '<tr><td style="padding: 9px 12px; color: #6B786F; font-weight: 600; width: 35%;">Requested Item</td><td style="padding: 9px 12px; color: #B68F40; font-weight: 700;">' + escapeHtml(d.itemTitle) + '</td></tr>' +
               mobileRows +
               utilityRows +
               giftCardRows +
               messageRow +
-              '<tr><td style="padding: 9px 12px; color: #5F5B66; font-weight: 600;">Page Source</td><td style="padding: 9px 12px; color: #5F5B66;">' + escapeHtml(d.sourcePage) + '</td></tr>' +
+              '<tr><td style="padding: 9px 12px; color: #6B786F; font-weight: 600;">Source Page</td><td style="padding: 9px 12px; color: #6B786F;">' + escapeHtml(d.sourcePage) + '</td></tr>' +
             '</table>' +
 
-            // Instant Customer Response Buttons
-            '<div style="margin-top: 26px; padding: 18px; background: #FAF7F2; border: 1px solid #E7DED0; border-radius: 12px; text-align: center;">' +
-              '<div style="font-size: 11px; text-transform: uppercase; color: #5F5B66; font-weight: 700; letter-spacing: 0.8px; margin-bottom: 12px;">Direct Customer Follow-up</div>' +
-              '<a href="' + waUrl + '" target="_blank" style="display: inline-block; background: #16803C; color: #FFFFFF; font-weight: 700; font-size: 13.5px; text-decoration: none; padding: 10px 20px; border-radius: 999px; margin-right: 8px; margin-bottom: 8px;">WhatsApp Chat &rarr;</a>' +
-              '<a href="' + callUrl + '" style="display: inline-block; background: #B8122A; color: #FFFFFF; font-weight: 700; font-size: 13.5px; text-decoration: none; padding: 10px 20px; border-radius: 999px; margin-right: 8px; margin-bottom: 8px;">Call +91 ' + escapeHtml(d.customerPhone) + '</a>' +
-              (replyMailUrl ? '<a href="' + replyMailUrl + '" style="display: inline-block; background: #FFFFFF; color: #1C1B1F; border: 1px solid #CFC4B2; font-weight: 600; font-size: 13.5px; text-decoration: none; padding: 9px 18px; border-radius: 999px;">Reply Email</a>' : '') +
+            '<div style="margin-top: 26px; padding: 18px; background: #FAF8F4; border: 1px solid #E8E1D3; border-radius: 12px; text-align: center;">' +
+              '<div style="font-size: 11px; text-transform: uppercase; color: #6B786F; font-weight: 700; letter-spacing: 0.8px; margin-bottom: 12px;">Quick Follow-up</div>' +
+              '<a href="' + waUrl + '" target="_blank" style="display: inline-block; background: #20523A; color: #FFFFFF; font-weight: 700; font-size: 13.5px; text-decoration: none; padding: 10px 20px; border-radius: 999px; margin-right: 8px; margin-bottom: 8px;">WhatsApp &rarr;</a>' +
+              '<a href="' + callUrl + '" style="display: inline-block; background: #B68F40; color: #FFFFFF; font-weight: 700; font-size: 13.5px; text-decoration: none; padding: 10px 20px; border-radius: 999px; margin-right: 8px; margin-bottom: 8px;">Call +91 ' + escapeHtml(d.customerPhone) + '</a>' +
+              (replyMailUrl ? '<a href="' + replyMailUrl + '" style="display: inline-block; background: #FFFFFF; color: #203023; border: 1px solid #D4C7AE; font-weight: 600; font-size: 13.5px; text-decoration: none; padding: 9px 18px; border-radius: 999px;">Reply Email</a>' : '') +
             '</div>' +
           '</td>' +
         '</tr>' +
 
-        // Footer
         '<tr>' +
-          '<td style="background: #1C1B1F; color: #E7DED0; padding: 18px 26px; text-align: center; font-size: 12px;">' +
+          '<td style="background: #203023; color: #E8E1D3; padding: 18px 26px; text-align: center; font-size: 12px;">' +
             '<p style="margin: 0 0 4px;">Logged to Google Sheet and delivered to <strong>' + RECIPIENT_EMAIL + '</strong>.</p>' +
-            '<p style="margin: 0; color: #8F8B96;">' + BRAND_NAME + ' · ' + STORE_LOCATION + ' · Helpline: ' + STORE_PHONE + '</p>' +
+            '<p style="margin: 0; color: #C3A463;">' + BRAND_NAME + ' &middot; Information &amp; Enquiry Portal</p>' +
           '</td>' +
         '</tr>' +
       '</table>' +
     '</body></html>';
 
-  // Plain Text Version
   var plainBody =
-    "[" + BRAND_NAME + "] NEW CUSTOMER ENQUIRY\n" +
+    "[" + BRAND_NAME + "] NEW ENQUIRY\n" +
     "Reference: " + d.reference + "\n" +
     "Timestamp: " + d.istDateStr + " IST\n" +
     "Category: " + d.enquiryType + "\n\n" +
-    "--- CUSTOMER DETAILS ---\n" +
+    "--- CONTACT DETAILS ---\n" +
     "Name: " + d.customerName + "\n" +
     "Mobile: +91 " + d.customerPhone + "\n" +
     (d.email ? ("Email: " + d.email + "\n") : "") +
-    (d.businessName ? ("Shop / Business: " + d.businessName + "\n") : "") +
+    (d.businessName ? ("Organization: " + d.businessName + "\n") : "") +
     "\n--- ENQUIRY DETAILS ---\n" +
-    "Item / Service: " + d.itemTitle + "\n" +
-    (d.mobileModel ? ("Model: " + d.mobileModel + " (" + d.mobileBrand + ")\nStorage/RAM: " + d.mobileVariant + "\nColor: " + d.mobileColor + "\nQuantity: " + d.mobileQuantity + "\n") : "") +
-    (d.utilityService ? ("Utility: " + d.utilityService + "\nBiller: " + d.utilityBiller + "\nConsumer ID: " + d.utilityConsumerNumber + "\n") : "") +
-    (d.giftCardBrand ? ("Gift Card: " + d.giftCardBrand + "\nAmount: Rs." + d.giftCardAmount + "\nQuantity: " + d.giftCardQuantity + "\n") : "") +
-    (d.message ? ("Note: " + d.message + "\n") : "") +
-    "\nDirect WhatsApp: " + waUrl + "\n" +
-    "Direct Call: " + callUrl + "\n";
+    "Item: " + d.itemTitle + "\n" +
+    (d.mobileModel ? ("Model: " + d.mobileModel + " (" + d.mobileBrand + ")\nVariant: " + d.mobileVariant + "\nQuantity: " + d.mobileQuantity + "\n") : "") +
+    (d.utilityService ? ("Utility: " + d.utilityService + "\nProvider: " + d.utilityBiller + "\nConsumer ID: " + d.utilityConsumerNumber + "\n") : "") +
+    (d.giftCardBrand ? ("Gift Card: " + d.giftCardBrand + "\nDenomination: Rs." + d.giftCardAmount + "\nQuantity: " + d.giftCardQuantity + "\n") : "") +
+    (d.message ? ("Notes: " + d.message + "\n") : "") +
+    "\nWhatsApp: " + waUrl + "\n" +
+    "Call: " + callUrl + "\n";
 
-  // Dispatch via Google MailApp
   MailApp.sendEmail({
     to: RECIPIENT_EMAIL,
     replyTo: d.email || RECIPIENT_EMAIL,
     subject: subject,
     body: plainBody,
     htmlBody: htmlBody,
-    name: BRAND_NAME + " Notifications"
+    name: BRAND_NAME + " Enquiries"
   });
 }
 
-/**
- * Initializes or fetches the Google Sheet tab with formatted headers
- */
 function getOrCreateSheet() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = ss.getSheetByName(SHEET_TAB_NAME);
@@ -368,19 +327,17 @@ function getOrCreateSheet() {
     sheet = ss.insertSheet(SHEET_TAB_NAME);
   }
 
-  // Create and style headers if tab is newly created
   if (sheet.getLastRow() === 0) {
     var headers = [
-      "Reference", "Timestamp (IST)", "Category", "Customer Name", "Mobile (+91)", "Email",
-      "Shop / Business", "Item / Service Title", "Mobile Brand", "Handset Model", "Storage & RAM",
-      "Handset Color", "Quantity", "Utility Service", "Biller / Board", "Consumer ID / Account No",
-      "Gift Card Brand", "Card Amount", "Voucher Qty", "Customer Note", "Source Page", "Status"
+      "Reference", "Timestamp (IST)", "Category", "Name", "Mobile (+91)", "Email",
+      "Organization", "Requested Item", "Mobile Brand", "Mobile Model", "Variant",
+      "Color", "Quantity", "Utility Service", "Provider", "Consumer ID",
+      "Gift Card Brand", "Denomination", "Voucher Qty", "Notes", "Source Page", "Status"
     ];
     sheet.appendRow(headers);
 
-    // Style Header Row (Crimson theme #B8122A)
     var headerRange = sheet.getRange(1, 1, 1, headers.length);
-    headerRange.setBackground("#B8122A");
+    headerRange.setBackground("#203023");
     headerRange.setFontColor("#FFFFFF");
     headerRange.setFontWeight("bold");
     sheet.setFrozenRows(1);
@@ -389,26 +346,17 @@ function getOrCreateSheet() {
   return sheet;
 }
 
-/**
- * Helper: Return JSON response
- */
 function jsonResponse(obj) {
   return ContentService
     .createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-/**
- * Helper: Clean text
- */
 function cleanText(val) {
   if (val === undefined || val === null) return "";
   return String(val).trim();
 }
 
-/**
- * Helper: HTML escaping
- */
 function escapeHtml(str) {
   if (!str) return "";
   return String(str)
@@ -419,9 +367,6 @@ function escapeHtml(str) {
     .replace(/'/g, "&#39;");
 }
 
-/**
- * Helper: Parse URL encoded string
- */
 function parseQueryString(str) {
   var out = {};
   if (!str) return out;
@@ -434,4 +379,3 @@ function parseQueryString(str) {
   }
   return out;
 }
-

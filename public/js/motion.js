@@ -1,6 +1,6 @@
 /**
- * Balaji Mobile - Motion & UI Controller
- * Theme: Crimson Obsidian & Gold
+ * Vouchcart - Motion & UI Controller
+ * Theme: Crisp Neutral + Cerulean, Sky Cyan & Navy
  * Zero external libraries: vanilla JS modules only.
  */
 
@@ -426,6 +426,51 @@
     initAll();
   }
 
+  function initHeroAnimatic() {
+    const stage = document.getElementById('vc-animatic-stage');
+    if (!stage) return;
+
+    const nodes = Array.from(stage.querySelectorAll('.vc-animatic-node'));
+    const captionEl = document.getElementById('vc-animatic-caption');
+    const barEl = document.getElementById('vc-animatic-bar');
+    if (!nodes.length) return;
+
+    const captions = [
+      'Explore smartphones across top brands and request availability',
+      'Browse digital gift cards organized vertically by category',
+      'Review supported electricity, telecom, gas, and DTH services',
+      'Submit any enquiry — delivered directly to our registered email'
+    ];
+
+    let activeIdx = 0;
+    let paused = false;
+
+    function activateStep(idx) {
+      activeIdx = idx % nodes.length;
+      nodes.forEach((n, i) => n.classList.toggle('is-spotlight', i === activeIdx));
+      if (captionEl) captionEl.textContent = captions[activeIdx] || captions[0];
+      if (barEl) {
+        barEl.style.animation = 'none';
+        void barEl.offsetWidth;
+        barEl.style.animation = 'vcBarProgress 3.2s linear infinite';
+      }
+    }
+
+    nodes.forEach((node, idx) => {
+      node.addEventListener('mouseenter', () => {
+        paused = true;
+        activateStep(idx);
+      });
+      node.addEventListener('mouseleave', () => {
+        paused = false;
+      });
+    });
+
+    setInterval(() => {
+      if (!paused) activateStep(activeIdx + 1);
+    }, 3200);
+  }
+
   function initAll() {
     initScrollProgress();
     initHeader();
@@ -435,5 +480,6 @@
     initRevealsAndPerformance();
     initMobileMenu();
     initNavScrollSpy();
+    initHeroAnimatic();
   }
 })();

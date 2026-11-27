@@ -1,87 +1,154 @@
-<!-- Balaji Mobile: Home Page (Warm Light Editorial Theme & Viewport-Fitted Architecture) -->
+<!-- Vouchcart: Home Page -->
 
-<!-- 1. Hero Section (Warm Light Background - Fits Viewport on Desktop) -->
-<section class="section--bg hero-section-fit section-viewport-fit">
-  <!-- Subtle Ambient Glow Mesh & Film Grain -->
+<!-- 1. Hero Section -->
+<section class="section--bg section-viewport-fit" style="position: relative; overflow: hidden; padding-top: clamp(28px, 4vh, 52px); padding-bottom: clamp(32px, 5vh, 60px);">
   <div class="hero-ambient" aria-hidden="true">
     <div class="hero-ambient__blob-crimson"></div>
     <div class="hero-ambient__blob-gold"></div>
-    <div class="hero-ambient__grain"></div>
   </div>
 
   <div class="container" style="position: relative; z-index: 1;">
     <div class="hero-layout-grid">
-      <!-- Left Partition: Headline, Copy & CTAs -->
+      <!-- Left Partition: Attractive & Informative Headline -->
       <div class="hero-text-partition">
-        <!-- Eyebrow Chip -->
         <div class="hero-eyebrow">
-          <span style="color: var(--color-crimson); font-size: 10px;">●</span>
-          <span>Mobile &middot; Utilities &middot; Gift Cards</span>
+          <span>Curated Catalog &middot; Direct Enquiries</span>
         </div>
 
-        <!-- Headline: Balanced Viewport Fit with Fraunces Display -->
-        <h1 style="font-size: var(--text-hero); line-height: 1.18; margin-bottom: clamp(12px, 1.8vh, 20px); color: var(--color-ink);">
-          <span class="hero-word-mask"><span class="hero-word"><%= business.brandName %>:</span></span>
+        <h1 style="font-size: var(--text-hero); line-height: 1.14; margin-bottom: clamp(14px, 2vh, 22px); color: var(--color-ink);">
           <span class="hero-word-mask"><span class="hero-word">Smart</span></span>
           <span class="hero-word-mask"><span class="hero-word">Devices,</span></span>
-          <br class="hero-br">
-          <span class="hero-word-mask"><span class="hero-word">Instant</span></span>
-          <span class="hero-word-mask"><span class="hero-word">Bills</span></span>
-          <span class="hero-word-mask"><span class="hero-word">&amp;</span></span>
           <span class="hero-word-mask">
             <span class="hero-word hero-gold-underline">
               Vouchers
               <svg viewBox="0 0 240 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M4 10 Q120 2, 236 10" stroke="url(#heroGoldUnderlineGrad)" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M4 10 Q120 2, 236 10" stroke="url(#vcUnderlineGrad)" stroke-width="3.5" stroke-linecap="round"/>
                 <defs>
-                  <linearGradient id="heroGoldUnderlineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#B8122A" />
-                    <stop offset="60%" stop-color="#E0A526" />
-                    <stop offset="100%" stop-color="#FDF3D6" />
+                  <linearGradient id="vcUnderlineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#DFC27D" />
+                    <stop offset="65%" stop-color="#B68F40" />
+                    <stop offset="100%" stop-color="#203023" />
                   </linearGradient>
                 </defs>
               </svg>
             </span>
           </span>
+          <span class="hero-word-mask"><span class="hero-word">&amp;</span></span>
+          <span class="hero-word-mask"><span class="hero-word">Essential</span></span>
+          <span class="hero-word-mask"><span class="hero-word">Services</span></span>
         </h1>
 
-        <!-- Subline from dealsIn -->
-        <p class="hero-subline" style="font-size: var(--text-base); color: var(--color-ink-soft); line-height: var(--leading-normal); margin-bottom: clamp(16px, 2.5vh, 28px); max-width: 520px;">
-          Your authorized retail destination in Maur Mandi for <%= business.dealsIn.join(', ').toLowerCase() %>, official utility bill clearance, and digital brand gift cards.
+        <p class="hero-subline" style="font-size: var(--text-base); color: var(--color-ink-soft); line-height: var(--leading-normal); margin-bottom: clamp(18px, 2.8vh, 28px); max-width: 540px;">
+          Explore flagship and everyday smartphones by brand, browse digital gift cards organized by category, and reach our desk directly for product availability or utility service guidance.
         </p>
 
-        <!-- Hero CTAs with Spring Scale Animation -->
         <div class="hero-actions">
           <a href="/mobile" class="btn btn--primary btn--magnetic">
-            <span>Explore Phones</span>
+            <span>Browse Mobile Phones</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
 
-          <% if (hasValue(business.phone.tel)) { %>
-            <a href="tel:<%= business.phone.tel.replace(/^tel:/, '') %>" class="btn btn--secondary btn--magnetic">
-              <span aria-hidden="true" style="display: inline-flex; align-items: center;">
-                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              </span>
-              <span>Call <%= business.phone.display %></span>
-            </a>
-          <% } %>
+          <a href="/gift-cards" class="btn btn--secondary btn--magnetic">
+            <span>Explore Gift Cards</span>
+          </a>
 
-          <a href="/utilities" class="btn btn--ghost">
-            <span>Pay Bills</span>
+          <a href="/contact" class="btn btn--ghost">
+            <span>Send Enquiry</span>
           </a>
         </div>
       </div>
 
-      <!-- Right Partition: Animated Mobile UI & 3D Interactive Stage -->
+      <!-- Right Partition: Animatic Services Ecosystem Visual -->
       <div class="hero-ui-partition">
-        <div class="hero-phone-stage" style="width: 100%; position: relative;">
-          <!-- 3D Smartphone Video Showcase (Clean Display with Zero Badges) -->
-          <div class="hero-video-wrapper">
-            <!-- Hidden native video element as stream source -->
-            <video id="hero-source-video" src="/videos/hero-video.mp4" autoplay loop muted playsinline preload="auto" class="hero-video-media" aria-label="श्री Bala Ji Mobile smartphone video showcase"></video>
+        <div class="vc-animatic-stage" id="vc-animatic-stage" aria-label="Vouchcart services animation">
+          <!-- Animated SVG Conduit Network -->
+          <svg class="vc-animatic-svg" viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="vcFlowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#DFC27D"/>
+                <stop offset="100%" stop-color="#B68F40"/>
+              </linearGradient>
+              <radialGradient id="vcHubGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#DFC27D" stop-opacity="0.28"/>
+                <stop offset="70%" stop-color="#B68F40" stop-opacity="0.06"/>
+                <stop offset="100%" stop-color="#B68F40" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
 
-            <!-- Real-time Chroma-Keyed Transparent Canvas -->
-            <canvas id="hero-chroma-canvas" class="hero-chroma-canvas" aria-hidden="true"></canvas>
+            <!-- Soft Hub Aura -->
+            <circle cx="260" cy="195" r="145" fill="url(#vcHubGlow)"/>
+            <circle cx="260" cy="195" r="78" stroke="#B68F40" stroke-opacity="0.14" stroke-width="1.2" stroke-dasharray="4 6" class="vc-orbit-ring"/>
+            <circle cx="260" cy="195" r="118" stroke="#DFC27D" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 8" class="vc-orbit-ring-reverse"/>
+
+            <!-- Animated Service Conduits from Hub (260,195) to 4 Corners -->
+            <path d="M260 195 C 210 195, 165 130, 122 92" stroke="#D4C7AE" stroke-width="1.5"/>
+            <path d="M260 195 C 210 195, 165 130, 122 92" stroke="url(#vcFlowGrad)" stroke-width="2.2" stroke-dasharray="8 14" class="vc-flow-line vc-flow-1"/>
+
+            <path d="M260 195 C 310 195, 355 130, 398 92" stroke="#D4C7AE" stroke-width="1.5"/>
+            <path d="M260 195 C 310 195, 355 130, 398 92" stroke="url(#vcFlowGrad)" stroke-width="2.2" stroke-dasharray="8 14" class="vc-flow-line vc-flow-2"/>
+
+            <path d="M260 195 C 210 195, 165 260, 122 298" stroke="#D4C7AE" stroke-width="1.5"/>
+            <path d="M260 195 C 210 195, 165 260, 122 298" stroke="url(#vcFlowGrad)" stroke-width="2.2" stroke-dasharray="8 14" class="vc-flow-line vc-flow-3"/>
+
+            <path d="M260 195 C 310 195, 355 260, 398 298" stroke="#D4C7AE" stroke-width="1.5"/>
+            <path d="M260 195 C 310 195, 355 260, 398 298" stroke="url(#vcFlowGrad)" stroke-width="2.2" stroke-dasharray="8 14" class="vc-flow-line vc-flow-4"/>
+          </svg>
+
+          <!-- Central Vouchcart Core Node -->
+          <div class="vc-animatic-hub">
+            <div class="vc-hub-pulse"></div>
+            <div class="vc-hub-core">
+              <img src="/images/brand/favicon.svg" alt="Vouchcart Hub" width="38" height="38">
+            </div>
+            <span class="vc-hub-label">Vouchcart</span>
+          </div>
+
+          <!-- 4 Animated Service Nodes -->
+          <a href="/mobile" class="vc-animatic-node vc-node-tl is-spotlight" data-anim-step="0">
+            <div class="vc-node-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <div class="vc-node-body">
+              <strong>Mobile Catalog</strong>
+              <span>Flagship &amp; Everyday Models</span>
+            </div>
+          </a>
+
+          <a href="/gift-cards" class="vc-animatic-node vc-node-tr" data-anim-step="1">
+            <div class="vc-node-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </div>
+            <div class="vc-node-body">
+              <strong>Brand Gift Cards</strong>
+              <span>Retail, Dining &amp; Travel</span>
+            </div>
+          </a>
+
+          <a href="/utilities" class="vc-animatic-node vc-node-bl" data-anim-step="2">
+            <div class="vc-node-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div class="vc-node-body">
+              <strong>Utility Support</strong>
+              <span>Power, Gas, DTH &amp; Telecom</span>
+            </div>
+          </a>
+
+          <a href="/contact" class="vc-animatic-node vc-node-br" data-anim-step="3">
+            <div class="vc-node-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="vc-node-body">
+              <strong>Direct Enquiry</strong>
+              <span>Routed to Registered Mail</span>
+            </div>
+          </a>
+
+          <!-- Animatic Live Caption Footer Strip -->
+          <div class="vc-animatic-ticker-bar">
+            <span class="vc-live-dot" aria-hidden="true"></span>
+            <span id="vc-animatic-caption" class="vc-animatic-caption">Explore smartphones across top brands and request availability</span>
+            <div class="vc-animatic-progress" aria-hidden="true"><span id="vc-animatic-bar"></span></div>
           </div>
         </div>
       </div>
@@ -89,133 +156,88 @@
   </div>
 </section>
 
-<!-- 2. Logo & Brand Deal Categories Marquee Ticker (Compact 72px Band on --color-bg-alt) -->
-<div class="brand-ticker" role="region" aria-label="Store deal categories ticker">
+<!-- 2. Brand & Category Marquee Ticker -->
+<div class="brand-ticker" role="region" aria-label="Catalog categories">
   <div class="marquee-track">
-    <!-- Duplicate track 4 times for seamless continuous marquee loop -->
     <% for(let loop = 0; loop < 4; loop++) { %>
-      <span class="ticker-item">
-        <span>New 5G Handsets</span>
-        <span class="ticker-dot" aria-hidden="true"></span>
-      </span>
-      <span class="ticker-item">
-        <span>Mobile Screen Glass</span>
-        <span class="ticker-dot" aria-hidden="true"></span>
-      </span>
-      <span class="ticker-item">
-        <span>Fancy Protective Covers</span>
-        <span class="ticker-dot" aria-hidden="true"></span>
-      </span>
-      <span class="ticker-item">
-        <span>Fast Chargers &amp; Accessories</span>
-        <span class="ticker-dot" aria-hidden="true"></span>
-      </span>
-      <span class="ticker-item">
-        <span>Mobile &amp; DTH Recharge</span>
-        <span class="ticker-dot" aria-hidden="true"></span>
-      </span>
-      <span class="ticker-item">
-        <span>Digital Brand Gift Cards</span>
-        <span class="ticker-dot" aria-hidden="true"></span>
-      </span>
-      <span class="ticker-item">
-        <span>Electricity &amp; Gas Bills</span>
-        <span class="ticker-dot" aria-hidden="true"></span>
-      </span>
+      <span class="ticker-item"><span>Apple iPhone</span><span class="ticker-dot" aria-hidden="true"></span></span>
+      <span class="ticker-item"><span>Samsung Galaxy</span><span class="ticker-dot" aria-hidden="true"></span></span>
+      <span class="ticker-item"><span>OnePlus Nord</span><span class="ticker-dot" aria-hidden="true"></span></span>
+      <span class="ticker-item"><span>Vivo Smartphones</span><span class="ticker-dot" aria-hidden="true"></span></span>
+      <span class="ticker-item"><span>Oppo Reno &amp; A-Series</span><span class="ticker-dot" aria-hidden="true"></span></span>
+      <span class="ticker-item"><span>Realme 5G</span><span class="ticker-dot" aria-hidden="true"></span></span>
+      <span class="ticker-item"><span>Redmi (Xiaomi)</span><span class="ticker-dot" aria-hidden="true"></span></span>
+      <span class="ticker-item"><span>Digital Brand Gift Cards</span><span class="ticker-dot" aria-hidden="true"></span></span>
     <% } %>
   </div>
 </div>
 
-<!-- 3. Core Services Portfolio (Minimal, Professional, Zero Extra Badges) -->
+<!-- 3. Services Portfolio (Clean Glass Cards, Zero Extra Badges) -->
 <%
   const serviceMeta = {
     electricity: {
       icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
-      bg: 'rgba(217, 119, 6, 0.08)',
-      color: '#D97706',
-      border: 'rgba(217, 119, 6, 0.18)'
+      bg: 'rgba(182, 143, 64, 0.08)',
+      color: '#B68F40',
+      border: 'rgba(182, 143, 64, 0.2)'
     },
     mobile_recharge: {
       icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
-      bg: 'rgba(37, 99, 235, 0.08)',
-      color: '#2563EB',
-      border: 'rgba(37, 99, 235, 0.18)'
+      bg: 'rgba(216, 185, 115, 0.12)',
+      color: '#9C782F',
+      border: 'rgba(216, 185, 115, 0.28)'
     },
     dth: {
       icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>',
-      bg: 'rgba(124, 58, 237, 0.08)',
-      color: '#7C3AED',
-      border: 'rgba(124, 58, 237, 0.18)'
+      bg: 'rgba(32, 48, 35, 0.06)',
+      color: '#203023',
+      border: 'rgba(32, 48, 35, 0.16)'
     },
     gas: {
       icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
-      bg: 'rgba(220, 38, 38, 0.08)',
-      color: '#DC2626',
-      border: 'rgba(220, 38, 38, 0.18)'
+      bg: 'rgba(182, 143, 64, 0.08)',
+      color: '#B68F40',
+      border: 'rgba(182, 143, 64, 0.2)'
     },
     water: {
       icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
-      bg: 'rgba(8, 145, 178, 0.08)',
-      color: '#0891B2',
-      border: 'rgba(8, 145, 178, 0.18)'
+      bg: 'rgba(216, 185, 115, 0.12)',
+      color: '#9C782F',
+      border: 'rgba(216, 185, 115, 0.28)'
     },
     insurance: {
       icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>',
-      bg: 'rgba(5, 150, 105, 0.08)',
-      color: '#059669',
-      border: 'rgba(5, 150, 105, 0.18)'
+      bg: 'rgba(32, 48, 35, 0.06)',
+      color: '#203023',
+      border: 'rgba(32, 48, 35, 0.16)'
     },
     fastag: {
       icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>',
-      bg: 'rgba(234, 88, 12, 0.08)',
-      color: '#EA580C',
-      border: 'rgba(234, 88, 12, 0.18)'
+      bg: 'rgba(182, 143, 64, 0.08)',
+      color: '#B68F40',
+      border: 'rgba(182, 143, 64, 0.2)'
     },
     municipal: {
       icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="21" x2="21" y2="21"/><line x1="3" y1="10" x2="21" y2="10"/><polygon points="12 3 2 10 22 10 12 3"/><line x1="6" y1="10" x2="6" y2="21"/><line x1="10" y1="10" x2="10" y2="21"/><line x1="14" y1="10" x2="14" y2="21"/><line x1="18" y1="10" x2="18" y2="21"/></svg>',
-      bg: 'rgba(79, 70, 229, 0.08)',
-      color: '#4F46E5',
-      border: 'rgba(79, 70, 229, 0.18)'
+      bg: 'rgba(32, 48, 35, 0.06)',
+      color: '#203023',
+      border: 'rgba(32, 48, 35, 0.16)'
     }
   };
 %>
 <section id="services" class="section--bg section-viewport-fit" style="padding: clamp(48px, 6vh, 80px) 0;">
   <div class="container">
-    <div class="section-header reveal" style="max-width: 760px; margin-bottom: clamp(28px, 4vh, 44px);">
-      <span class="section-eyebrow">Services Portfolio</span>
-      <h2 class="section-title">Our Essential Services</h2>
-      <p class="section-lead">Instant utility bill clearance, branded digital gift cards, merchant analytics, and dedicated support designed for everyday customers and business partners.</p>
+    <div class="section-header reveal" style="max-width: 720px; margin-bottom: clamp(28px, 4vh, 44px);">
+      <span class="section-eyebrow">Information &amp; Support</span>
+      <h2 class="section-title">Services Overview</h2>
+      <p class="section-lead">Review supported utility categories, brand gift card lines, and handset availability. Submit an enquiry directly to our registered support desk for assistance.</p>
     </div>
 
-    <div class="services-minimal-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: clamp(16px, 2vw, 24px);">
-      <!-- 1-8. Utility Bill Clearance Services -->
-      <% if (typeof services !== 'undefined' && services && services.length > 0) { %>
-        <% services.forEach(function(svc, idx) { %>
-          <% const meta = serviceMeta[svc.id] || serviceMeta.electricity; %>
-          <div class="service-minimal-card reveal reveal--delay-<%= (idx % 3) + 1 %>">
-            <div class="service-minimal-top">
-              <div class="service-minimal-icon-box" style="background: <%= meta.bg %>; color: <%= meta.color %>; border-color: <%= meta.border %>;" aria-hidden="true">
-                <%- meta.icon %>
-              </div>
-              <h3 class="service-minimal-title"><%= svc.title %></h3>
-              <p class="service-minimal-desc">
-                <%= svc.description %>
-              </p>
-            </div>
-            <div class="service-minimal-action-wrap">
-              <button type="button" class="service-minimal-action" style="background: none; border: none; cursor: pointer; padding: 0; width: 100%; text-align: left; font-family: inherit;" data-enquiry-trigger data-type="utility" data-title="<%= svc.title %>" data-brand="<%= (svc.popularBillers && svc.popularBillers[0]) || '' %>">
-                <span>Pay / Enquire</span>
-                <span aria-hidden="true">&rarr;</span>
-              </button>
-            </div>
-          </div>
-        <% }); %>
-      <% } %>
-
-      <!-- 9. Digital Brand Gift Cards -->
+    <div class="services-minimal-grid" style="grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: clamp(16px, 2vw, 24px);">
+      <!-- 1. Digital Gift Cards -->
       <div class="service-minimal-card reveal reveal--delay-1">
         <div class="service-minimal-top">
-          <div class="service-minimal-icon-box" style="background: rgba(190, 24, 93, 0.08); color: #BE185D; border-color: rgba(190, 24, 93, 0.18);" aria-hidden="true">
+          <div class="service-minimal-icon-box" style="background: rgba(216, 185, 115, 0.12); color: #B68F40; border-color: rgba(182, 143, 64, 0.22);" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="5" width="20" height="14" rx="2"></rect>
               <line x1="2" y1="10" x2="22" y2="10"></line>
@@ -223,7 +245,7 @@
           </div>
           <h3 class="service-minimal-title">Digital Gift Cards</h3>
           <p class="service-minimal-desc">
-            Instant electronic prepaid vouchers across 200+ top Indian retail and dining brands with real-time delivery.
+            Explore prepaid brand vouchers across retail, dining, travel, and lifestyle categories. Enquire for single or bulk allocations.
           </p>
         </div>
         <div class="service-minimal-action-wrap">
@@ -234,10 +256,54 @@
         </div>
       </div>
 
-      <!-- 10. Analytics & Reports -->
+      <!-- 2. Mobile Handset Catalog -->
       <div class="service-minimal-card reveal reveal--delay-2">
         <div class="service-minimal-top">
-          <div class="service-minimal-icon-box" style="background: rgba(2, 132, 199, 0.08); color: #0284C7; border-color: rgba(2, 132, 199, 0.18);" aria-hidden="true">
+          <div class="service-minimal-icon-box" style="background: rgba(32, 48, 35, 0.06); color: #203023; border-color: rgba(32, 48, 35, 0.16);" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+          </div>
+          <h3 class="service-minimal-title">Mobile Handset Catalog</h3>
+          <p class="service-minimal-desc">
+            Review categorized models across Apple, Samsung, OnePlus, Vivo, Oppo, Realme, and Redmi (Xiaomi), and send a model enquiry.
+          </p>
+        </div>
+        <div class="service-minimal-action-wrap">
+          <a href="/mobile" class="service-minimal-action">
+            <span>Browse Mobile Phones</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3-10. Utility Services -->
+      <% if (typeof services !== 'undefined' && services && services.length > 0) { %>
+        <% services.forEach(function(svc, idx) { %>
+          <% const meta = serviceMeta[svc.id] || serviceMeta.electricity; %>
+          <div class="service-minimal-card reveal reveal--delay-<%= ((idx + 2) % 3) + 1 %>">
+            <div class="service-minimal-top">
+              <div class="service-minimal-icon-box" style="background: <%= meta.bg %>; color: <%= meta.color %>; border-color: <%= meta.border %>;" aria-hidden="true">
+                <%- meta.icon %>
+              </div>
+              <h3 class="service-minimal-title"><%= svc.title %></h3>
+              <p class="service-minimal-desc"><%= svc.description %></p>
+            </div>
+            <div class="service-minimal-action-wrap">
+              <button type="button" class="service-minimal-action" style="background: none; border: none; cursor: pointer; padding: 0; width: 100%; text-align: left; font-family: inherit;" data-enquiry-trigger data-type="utility" data-title="<%= svc.title %>" data-brand="<%= (svc.popularBillers && svc.popularBillers[0]) || '' %>">
+                <span>Enquiry</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </div>
+        <% }); %>
+      <% } %>
+
+      <!-- 11. Analytics & Reports -->
+      <div class="service-minimal-card reveal reveal--delay-1">
+        <div class="service-minimal-top">
+          <div class="service-minimal-icon-box" style="background: rgba(182, 143, 64, 0.08); color: #B68F40; border-color: rgba(182, 143, 64, 0.2);" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="18" y1="20" x2="18" y2="10"></line>
               <line x1="12" y1="20" x2="12" y2="4"></line>
@@ -246,33 +312,33 @@
           </div>
           <h3 class="service-minimal-title">Analytics &amp; Reports</h3>
           <p class="service-minimal-desc">
-            Real-time transaction ledgers, merchant commission insights, billing reconciliation, and exportable statements.
+            Structured enquiry logs, voucher tracking summaries, reconciliation insights, and exportable reporting support for partners.
           </p>
         </div>
         <div class="service-minimal-action-wrap">
           <a href="/contact" class="service-minimal-action">
-            <span>Talk to us</span>
+            <span>Enquiry</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
       </div>
 
-      <!-- 11. Dedicated Support Services -->
-      <div class="service-minimal-card reveal reveal--delay-3">
+      <!-- 12. Dedicated Support Services -->
+      <div class="service-minimal-card reveal reveal--delay-2">
         <div class="service-minimal-top">
-          <div class="service-minimal-icon-box" style="background: rgba(15, 118, 110, 0.08); color: #0F766E; border-color: rgba(15, 118, 110, 0.18);" aria-hidden="true">
+          <div class="service-minimal-icon-box" style="background: rgba(32, 48, 35, 0.06); color: #203023; border-color: rgba(32, 48, 35, 0.16);" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
             </svg>
           </div>
           <h3 class="service-minimal-title">Dedicated Support Services</h3>
           <p class="service-minimal-desc">
-            Personal counter desk assistance, quick dispute resolution, and store helpline for retail shoppers and partner desks.
+            Direct enquiry desk assistance, prompt follow-ups via registered mail, and personalized support for retail and corporate requests.
           </p>
         </div>
         <div class="service-minimal-action-wrap">
           <a href="/contact" class="service-minimal-action">
-            <span>Contact Support</span>
+            <span>Enquiry</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
@@ -281,97 +347,89 @@
   </div>
 </section>
 
-
-<!-- 4. Smartphone Brands Showcase (Copied from Travel_GC content, Refined Balaji Editorial UI) -->
+<!-- 4. Top Mobile Brand Phones Showcase (12 Top Models with View Button redirecting to /mobile?brand=...) -->
 <section id="brands" class="section--bg-alt section-viewport-fit">
   <div class="container">
     <div class="section-header reveal" style="text-align: center; max-width: 720px; margin-left: auto; margin-right: auto;">
-      <span class="section-eyebrow" style="justify-content: center;">Smartphone Brands</span>
-      <h2 class="section-title">Top Mobile Brands Showcase</h2>
-      <p class="section-lead" style="margin-left: auto; margin-right: auto;">Explore genuine 5G smartphones from leading manufacturers with official warranty, verified B2B dealer quotes, and store pickup in Maur Mandi.</p>
+      <span class="section-eyebrow" style="justify-content: center;">Smartphones Showcase</span>
+      <h2 class="section-title">Top Mobile Brand Phones</h2>
+      <p class="section-lead" style="margin-left: auto; margin-right: auto;">Explore flagship and popular handsets across our top smartphone brands. Click View to open the filtered brand catalog.</p>
     </div>
 
-    <div class="brands-editorial-grid">
-      <% if (typeof mobileBrands !== 'undefined' && mobileBrands && mobileBrands.length > 0) { %>
-        <% mobileBrands.forEach(function(brand, idx) { %>
-          <div class="brand-editorial-card reveal reveal--delay-<%= (idx % 4) + 1 %>">
-            <div class="brand-card-header">
-              <div class="brand-emblem-circle" aria-hidden="true">
-                <% if (brand.svg) { %>
-                  <svg viewBox="0 0 24 24" width="22" height="22" class="brand-emblem-svg">
-                    <%- brand.svg %>
-                  </svg>
-                <% } else { %>
-                  <span class="brand-emblem-text"><%= brand.letter || brand.name.charAt(0) %></span>
-                <% } %>
-              </div>
-              <div class="brand-card-meta">
-                <h3 class="brand-card-name"><%= brand.name %></h3>
-              </div>
-            </div>
-
-            <p class="brand-card-tagline"><%= brand.tagline %></p>
-
-            <div class="brand-models-row">
-              <% (brand.popularModels || []).forEach(function(model) { %>
-                <span class="brand-model-chip"><%= model %></span>
-              <% }); %>
-            </div>
-
-            <div class="brand-perk-row">
-              <span class="brand-perk-check" aria-hidden="true">&#10003;</span>
-              <span class="brand-perk-text"><%= brand.perk %></span>
-            </div>
-
-            <div class="brand-card-action-wrap">
-              <button type="button" class="btn btn--outline brand-enquire-btn" data-enquiry-trigger data-type="mobile" data-brand="<%= brand.name %>" data-title="<%= brand.name %> Handset Inquiry">
-                Enquire Handset <span aria-hidden="true">&rarr;</span>
-              </button>
-            </div>
+    <div class="vc-phones-grid" style="margin-top: var(--space-6);">
+      <% (featuredPhones || []).forEach(function(phone, idx) { %>
+        <article class="vc-phone-card reveal reveal--delay-<%= (idx % 4) + 1 %>">
+          <div class="vc-phone-img-wrap">
+            <img
+              src="<%= phone.image %>"
+              alt="<%= phone.brand %> <%= phone.model %>"
+              class="vc-phone-img"
+              loading="lazy"
+              decoding="async">
           </div>
-        <% }); %>
-      <% } %>
+
+          <div class="vc-phone-meta">
+            <span class="vc-phone-brand"><%= phone.brand %></span>
+            <h3 class="vc-phone-title"><%= phone.model %></h3>
+
+            <a
+              href="/mobile?brand=<%= encodeURIComponent(phone.brand) %>"
+              class="vc-enquire-btn"
+              aria-label="View <%= phone.brand %> mobile phones">
+              <span>View</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+
+    <div style="text-align: center; margin-top: var(--space-8);" class="reveal">
+      <a href="/mobile" class="btn btn--primary btn--lg btn--magnetic">
+        <span>View All Mobile Phones</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- 5. Why Visit / Local Commitment Section (One Viewport on Desktop) -->
+<!-- 5. Why Vouchcart Section -->
 <section class="section--bg section-viewport-fit">
   <div class="container">
     <div class="section-header reveal">
-      <span class="section-eyebrow">Local Commitment</span>
-      <h2 class="section-title">Why Choose श्री Bala Ji Mobile</h2>
-      <p class="section-lead">A trusted physical store in Maur Mandi dedicated to honest pricing, genuine products, and personalized customer care.</p>
+      <span class="section-eyebrow">Platform Approach</span>
+      <h2 class="section-title">How Vouchcart Works</h2>
+      <p class="section-lead">A straightforward information and enquiry portal built to connect buyers and businesses directly with our team.</p>
     </div>
 
     <div class="why-cards-grid">
       <div class="card reveal reveal--delay-1">
-        <div style="display: flex; align-items: center; margin-bottom: clamp(8px, 1.2vh, 14px); color: var(--color-crimson);" aria-hidden="true">
-          <svg class="ui-icon" style="width: 32px; height: 32px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <div style="display: flex; align-items: center; margin-bottom: 12px; color: var(--color-primary);" aria-hidden="true">
+          <svg class="ui-icon" style="width: 30px; height: 30px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
         </div>
-        <h3 style="font-size: var(--text-lg); color: var(--color-ink); margin-bottom: 6px; font-family: var(--font-display);">Authorised Local Shop</h3>
+        <h3 style="font-size: var(--text-lg); color: var(--color-ink); margin-bottom: 6px;">Structured Product Directory</h3>
         <p style="color: var(--color-ink-soft); font-size: var(--text-sm); line-height: var(--leading-normal); margin: 0;">
-          Conveniently located on Bus Stand Road, Near Darshan Diary. Visit us in person for live device hands-on, bill payments, and friendly local assistance.
+          Compare categorized smartphones and brand gift cards in a clean catalog without checkout distractions or pricing clutter.
         </p>
       </div>
 
       <div class="card reveal reveal--delay-2">
-        <div style="display: flex; align-items: center; margin-bottom: clamp(8px, 1.2vh, 14px); color: var(--color-crimson);" aria-hidden="true">
-          <svg class="ui-icon" style="width: 32px; height: 32px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        <div style="display: flex; align-items: center; margin-bottom: 12px; color: var(--color-primary);" aria-hidden="true">
+          <svg class="ui-icon" style="width: 30px; height: 30px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         </div>
-        <h3 style="font-size: var(--text-lg); color: var(--color-ink); margin-bottom: 6px; font-family: var(--font-display);">100% Genuine Products</h3>
+        <h3 style="font-size: var(--text-lg); color: var(--color-ink); margin-bottom: 6px;">Direct Mail &amp; Sheet Routing</h3>
         <p style="color: var(--color-ink-soft); font-size: var(--text-sm); line-height: var(--leading-normal); margin: 0;">
-          Every handset and accessory is backed by official manufacturer warranties, authentic packaging, and certified bill documentation.
+          Every submitted enquiry is logged with a unique tracking reference and delivered straight to our registered email address.
         </p>
       </div>
 
       <div class="card reveal reveal--delay-3">
-        <div style="display: flex; align-items: center; margin-bottom: clamp(8px, 1.2vh, 14px); color: var(--color-crimson);" aria-hidden="true">
-          <svg class="ui-icon" style="width: 32px; height: 32px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <div style="display: flex; align-items: center; margin-bottom: 12px; color: var(--color-primary);" aria-hidden="true">
+          <svg class="ui-icon" style="width: 30px; height: 30px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
         </div>
-        <h3 style="font-size: var(--text-lg); color: var(--color-ink); margin-bottom: 6px; font-family: var(--font-display);">Personalized Service</h3>
+        <h3 style="font-size: var(--text-lg); color: var(--color-ink); margin-bottom: 6px;">Verified Retail &amp; Bulk Support</h3>
         <p style="color: var(--color-ink-soft); font-size: var(--text-sm); line-height: var(--leading-normal); margin: 0;">
-          From clean tempered screen glass application without bubbles to instant utility bill clearance, we prioritize quick and dependable service.
+          Whether you are looking for a single handset model or corporate gift card quantities, our team responds with accurate availability.
         </p>
       </div>
     </div>
@@ -379,242 +437,161 @@
 </section>
 
 <!-- 6. Frequently Asked Questions Section -->
-<section id="faq" class="section--bg-alt section-faq" style="padding: clamp(48px, 6vh, 84px) 0;" aria-labelledby="faq-heading">
+<section id="faq" class="section--bg-alt section-faq" style="padding: clamp(48px, 6vh, 80px) 0;" aria-labelledby="faq-heading">
   <div class="container">
-    <div class="section-header reveal" style="text-align: center; max-width: 720px; margin-left: auto; margin-right: auto; margin-bottom: clamp(28px, 4vh, 48px);">
+    <div class="section-header reveal" style="text-align: center; max-width: 720px; margin-left: auto; margin-right: auto; margin-bottom: clamp(28px, 4vh, 44px);">
       <span class="section-eyebrow" style="justify-content: center;">Questions &amp; Answers</span>
       <h2 id="faq-heading" class="section-title">Frequently Asked Questions</h2>
-      <p class="section-lead" style="margin-left: auto; margin-right: auto;">Clear, straightforward details about our new 5G smartphones, instant utility bill clearance, brand gift vouchers, and retail store services in Maur Mandi.</p>
+      <p class="section-lead" style="margin-left: auto; margin-right: auto;">Clear details on how Vouchcart catalogs smartphones, gift cards, and handles product enquiries.</p>
     </div>
 
     <div class="faq-accordion-list">
-      <!-- FAQ 1 -->
       <div class="faq-item reveal">
         <details class="faq-details" name="faq-accordion" open>
           <summary class="faq-summary">
-            <h3 class="faq-question">What mobile handset brands and accessories do you sell at श्री Bala Ji Mobile?</h3>
+            <h3 class="faq-question">Does Vouchcart process online payments or direct checkout?</h3>
             <span class="faq-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
             </span>
           </summary>
           <div class="faq-answer">
-            <p>We are an authorized retailer stocking new 5G and 4G smartphones from leading brands including Apple, Samsung, OnePlus, Xiaomi, Vivo, Oppo, and Realme. Every handset is 100% brand-new, sealed pack, and backed by official manufacturer warranties with genuine GST tax-paid bills. We also offer original fast chargers, heavy-duty data cables, premium fancy back covers, and professional on-site tempered glass application without bubbles.</p>
+            <p>No. Vouchcart is an informational catalog and enquiry platform. You can browse smartphones, brand gift cards, and utility services, then submit an enquiry form. No payment or card details are collected on the website.</p>
           </div>
         </details>
       </div>
 
-      <!-- FAQ 2 -->
       <div class="faq-item reveal">
         <details class="faq-details" name="faq-accordion">
           <summary class="faq-summary">
-            <h3 class="faq-question">How quickly are electricity and utility bill payments cleared?</h3>
+            <h3 class="faq-question">How do I enquire about a specific smartphone model?</h3>
             <span class="faq-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
             </span>
           </summary>
           <div class="faq-answer">
-            <p>All utility payments—including Punjab State Power Corporation (PSPCL) electricity bills, municipal water, piped gas, mobile post-paid/pre-paid recharges (Jio, Airtel, Vi), DTH television, and FASTag—are cleared instantly through authorized banking corridors with official operator UTR references and stamped digital receipts. There are zero hidden convenience surcharges.</p>
+            <p>Visit the <a href="/mobile" style="font-weight: 600;">Mobile Phones</a> catalog, filter by brand on the left sidebar (Apple, Samsung, OnePlus, Oppo, Realme, Redmi, or Vivo), and click the <strong>Enquire</strong> button on any model card. Your request is routed directly to our registered email with a tracking reference.</p>
           </div>
         </details>
       </div>
 
-      <!-- FAQ 3 -->
       <div class="faq-item reveal">
         <details class="faq-details" name="faq-accordion">
           <summary class="faq-summary">
-            <h3 class="faq-question">What digital brand gift cards are available, and how are they delivered?</h3>
+            <h3 class="faq-question">How are gift cards organized and requested?</h3>
             <span class="faq-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
             </span>
           </summary>
           <div class="faq-answer">
-            <p>We provide instant digital brand gift cards and vouchers for India's leading platforms including Amazon Shopping &amp; Pay, Flipkart, Zomato, Swiggy, MakeMyTrip, Myntra, Uber, and bookmyshow. You can purchase them directly over the counter or place an enquiry online. Codes and security PINs are dispatched immediately via WhatsApp and SMS/email with full redemption instructions.</p>
+            <p>Our <a href="/gift-cards" style="font-weight: 600;">Gift Cards</a> section features a vertical category filter on the left side covering Travel, Food &amp; Dining, E-Commerce, Fashion, Jewellery, Electronics, Entertainment, and more. Select any brand tile to pick a denomination and submit an enquiry.</p>
           </div>
         </details>
       </div>
 
-      <!-- FAQ 4 -->
       <div class="faq-item reveal">
         <details class="faq-details" name="faq-accordion">
           <summary class="faq-summary">
-            <h3 class="faq-question">Can I check price quotes or reserve a smartphone before visiting the store?</h3>
+            <h3 class="faq-question">Where does my submitted enquiry go?</h3>
             <span class="faq-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
             </span>
           </summary>
           <div class="faq-answer">
-            <p>Yes! You can submit an enquiry form directly on this website, call our store counter at <a href="tel:9417024178" style="color: var(--color-crimson); font-weight: 700;">94170-24178</a>, or message us on WhatsApp. Our desk confirms color availability, storage capacity options, and our best Maur Mandi in-store discount within 15–30 minutes.</p>
+            <p>All enquiry submissions are validated, assigned a unique <code>VC-</code> reference ID, logged securely via Google Apps Script, and dispatched immediately to our registered enquiry email so our desk can follow up promptly.</p>
           </div>
         </details>
-      </div>
-
-      <!-- FAQ 5 -->
-      <div class="faq-item reveal">
-        <details class="faq-details" name="faq-accordion">
-          <summary class="faq-summary">
-            <h3 class="faq-question">What payment methods are accepted at the store?</h3>
-            <span class="faq-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            </span>
-          </summary>
-          <div class="faq-answer">
-            <p>We support all modern and traditional payment channels: UPI QR (Google Pay, PhonePe, Paytm, BHIM), all major Credit/Debit Cards (Visa, MasterCard, RuPay), Net Banking settlements, and Cash at our Maur Mandi counter.</p>
-          </div>
-        </details>
-      </div>
-
-      <!-- FAQ 6 -->
-      <div class="faq-item reveal">
-        <details class="faq-details" name="faq-accordion">
-          <summary class="faq-summary">
-            <h3 class="faq-question">Where is your store located, and what are the opening hours?</h3>
-            <span class="faq-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            </span>
-          </summary>
-          <div class="faq-answer">
-            <p>Our showroom is located on <strong>Bus Stand Road, Near Darshan Diary, Maur Mandi, Punjab 151509</strong>. We are open all 7 days of the week from <strong>9:00 AM to 8:30 PM</strong>, offering friendly, personalized in-person assistance and instant service.</p>
-          </div>
-        </details>
-      </div>
-
-      <!-- FAQ 7 -->
-      <div class="faq-item reveal">
-        <details class="faq-details" name="faq-accordion">
-          <summary class="faq-summary">
-            <h3 class="faq-question">How can local retail partners collaborate with श्री Bala Ji Mobile?</h3>
-            <span class="faq-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            </span>
-          </summary>
-          <div class="faq-answer">
-            <p>Local shopkeepers, CSC centers, and digital service agents in the Maur Mandi and Bathinda area can partner with us for handset bulk supplies, utility payments, and digital vouchers. Contact our store team directly at 94170-24178 or visit our showroom at Bus Stand Road, Maur Mandi.</p>
-          </div>
-        </details>
-      </div>
-    </div>
-
-    <!-- Quick Help Contact Card -->
-    <div class="faq-support-card reveal">
-      <div class="faq-support-info">
-        <div class="faq-support-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-        </div>
-        <div>
-          <h4 class="faq-support-title">Still have questions?</h4>
-          <p class="faq-support-desc">Our customer desk is ready to assist with device inquiries, bills, or brand vouchers.</p>
-        </div>
-      </div>
-      <div class="faq-support-actions">
-        <% if (hasValue(business.phone.whatsapp)) { %>
-          <a href="https://wa.me/<%= business.phone.whatsapp %>" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--secondary" style="gap: 6px;">
-            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-            <span>WhatsApp</span>
-          </a>
-        <% } %>
-        <% if (hasValue(business.phone.tel)) { %>
-          <a href="tel:<%= business.phone.tel.replace(/^tel:/, '') %>" class="btn btn--sm btn--primary" style="gap: 6px;">
-            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-            <span>Call 94170-24178</span>
-          </a>
-        <% } %>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 7. Unified Contact Section (Travel_GC UI Architecture with Balaji Mobile Editorial Theme) -->
+<!-- 7. Contact & Enquiry Section -->
 <section id="contact" class="home-contact-section" aria-labelledby="contact-heading">
   <div class="container">
     <div class="home-contact-grid">
-      <!-- Left Column: Eyebrow, Heading, Subtitle, Contact Details -->
+      <!-- Left Column -->
       <div class="home-contact-info-col reveal">
         <div class="contact-eyebrow">
           <span class="contact-eyebrow-line" aria-hidden="true"></span>
-          <span>Contact Showroom</span>
+          <span>Enquiry Desk</span>
         </div>
-        <h2 id="contact-heading" class="home-contact-title">Ready to connect with श्री Bala Ji Mobile?</h2>
-        <p class="home-contact-subtitle">Visit our Maur Mandi store or share your requirements below and our team will get in touch with you promptly.</p>
+        <h2 id="contact-heading" class="home-contact-title">Connect with the Vouchcart team</h2>
+        <p class="home-contact-subtitle">Share your smartphone, brand gift card, or utility service requirements and our desk will respond directly.</p>
 
         <div class="contact-details-list">
-          <!-- 1. Store Address -->
+          <% if (hasValue(business.contactPerson && business.contactPerson.name)) { %>
+            <div class="contact-detail-item">
+              <span class="contact-detail-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+              </span>
+              <div class="contact-detail-text">
+                <span class="contact-detail-label"><%= business.contactPerson.role || 'Leadership' %></span>
+                <span class="contact-detail-val"><%= business.contactPerson.name %></span>
+                <span style="font-size: 0.8rem; color: var(--color-ink-soft); margin-top: 2px;">Executive &amp; Partner Enquiry Desk</span>
+              </div>
+            </div>
+          <% } %>
+
+          <% if (hasValue(business.phone && business.phone.display)) { %>
+            <div class="contact-detail-item">
+              <span class="contact-detail-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </span>
+              <div class="contact-detail-text">
+                <span class="contact-detail-label">Direct Phone</span>
+                <a href="tel:<%= business.phone.tel %>" class="contact-detail-link"><%= business.phone.display %></a>
+                <span style="font-size: 0.8rem; color: var(--color-ink-soft); margin-top: 2px;"><%= business.hours %></span>
+              </div>
+            </div>
+          <% } %>
+
           <div class="contact-detail-item">
             <span class="contact-detail-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
               </svg>
             </span>
             <div class="contact-detail-text">
-              <span class="contact-detail-label">Store Location</span>
-              <address class="contact-detail-val">
-                <% const homeAddress = getAddressParts(); %>
-                <strong><%= homeAddress[0] || 'Bus Stand Road' %></strong><br>
-                <%= homeAddress.slice(1).join(', ') || 'Maur Mandi, Punjab 151509' %>
-              </address>
+              <span class="contact-detail-label">Official Email</span>
+              <a href="mailto:<%= business.email %>" class="contact-detail-link"><%= business.email %></a>
+              <span style="font-size: 0.8rem; color: var(--color-ink-soft); margin-top: 2px;">All enquiries are routed here immediately</span>
             </div>
           </div>
 
-          <!-- 2. Direct Phone -->
-          <div class="contact-detail-item">
-            <span class="contact-detail-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-              </svg>
-            </span>
-            <div class="contact-detail-text">
-              <span class="contact-detail-label">Direct Helpline &amp; WhatsApp</span>
-              <% if (hasValue(business.phone.tel)) { %>
-                <a href="tel:<%= business.phone.tel.replace(/^tel:/, '') %>" class="contact-detail-link"><%= business.phone.display %></a>
-              <% } else { %>
-                <span class="contact-detail-val"><%= business.phone.display %></span>
-              <% } %>
-              <span style="font-size: 0.8rem; color: var(--color-ink-soft); margin-top: 2px;">Monday – Sunday &middot; 9:00 AM – 9:00 PM</span>
+          <% const homeAddr = getAddressParts(); %>
+          <% if (homeAddr.length > 0) { %>
+            <div class="contact-detail-item">
+              <span class="contact-detail-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </span>
+              <div class="contact-detail-text">
+                <span class="contact-detail-label">Office Address</span>
+                <address class="contact-detail-val"><%= homeAddr.join(', ') %></address>
+                <span style="font-size: 0.8rem; color: var(--color-ink-soft); margin-top: 2px;">Smartphones, Gift Cards &amp; Utility Information</span>
+              </div>
             </div>
-          </div>
-
-          <!-- 3. Authorized Business -->
-          <div class="contact-detail-item">
-            <span class="contact-detail-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="7" width="20" height="14" rx="2" />
-                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-              </svg>
-            </span>
-            <div class="contact-detail-text">
-              <span class="contact-detail-label">Registered Enterprise</span>
-              <span class="contact-detail-val"><%= business.legalName %></span>
-              <span style="font-size: 0.8rem; color: var(--color-ink-soft); margin-top: 2px;">Authorized Retail, B2B Device Quotes &amp; Gifting Desk</span>
-            </div>
-          </div>
-
-          <!-- 4. Warranty & Quality -->
-          <div class="contact-detail-item">
-            <span class="contact-detail-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              </svg>
-            </span>
-            <div class="contact-detail-text">
-              <span class="contact-detail-label">Official Assurance</span>
-              <span class="contact-detail-val">100% Genuine Box Packs</span>
-              <span style="font-size: 0.8rem; color: var(--color-ink-soft); margin-top: 2px;">Manufacturer Warranty, BBPS Receipt Reference &amp; Instant Clearance</span>
-            </div>
-          </div>
+          <% } %>
         </div>
       </div>
 
       <!-- Right Column: Enquiry Form Card -->
       <div class="home-contact-form-col reveal reveal--delay-2">
         <div class="hero-contact-card">
-          <!-- Active Form State -->
           <div class="hero-form-inner" id="contact-form-inner">
             <div class="hero-card-header">
-              <h3 id="hero-card-title" class="hero-card-title">Talk to our store team</h3>
-              <p class="hero-card-subtitle">Tell us what you need and we will call or WhatsApp you directly.</p>
+              <h3 id="hero-card-title" class="hero-card-title">Send an Enquiry</h3>
+              <p class="hero-card-subtitle">Submit your requirement and it will be delivered directly to our registered email.</p>
             </div>
 
-            <!-- Global Error Banner -->
             <div id="contact-form-error" class="form-global-error" role="alert" style="display: none;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" />
@@ -625,7 +602,6 @@
             </div>
 
             <form id="contact-main-form" class="hero-form-body" novalidate>
-              <!-- Row 1: Name fields -->
               <div class="form-grid-2col">
                 <div class="form-floating-group">
                   <input type="text" id="contact-firstname" name="firstName" class="form-floating-input" placeholder=" " required autocomplete="given-name" />
@@ -637,7 +613,6 @@
                 </div>
               </div>
 
-              <!-- Row 2: Mobile & Email -->
               <div class="form-grid-2col">
                 <div class="form-floating-group">
                   <span class="field-phone-prefix">+91</span>
@@ -650,41 +625,36 @@
                 </div>
               </div>
 
-              <!-- Row 3: User Type & Business Name -->
               <div class="form-grid-2col">
                 <div class="form-floating-group has-value">
                   <select id="contact-usertype" name="userType" class="form-floating-select">
-                    <option value="Customer">Retail Customer</option>
-                    <option value="Retailer">Merchant / Retailer</option>
-                    <option value="Wholesale">Wholesale Partner</option>
+                    <option value="Individual">Individual</option>
+                    <option value="Retailer">Retailer / Partner</option>
+                    <option value="Corporate">Corporate / Bulk</option>
                   </select>
-                  <label for="contact-usertype" class="form-floating-label">I am a *</label>
+                  <label for="contact-usertype" class="form-floating-label">Enquiry Type *</label>
                 </div>
                 <div class="form-floating-group">
                   <input type="text" id="contact-business" name="businessName" class="form-floating-input" placeholder=" " />
-                  <label for="contact-business" class="form-floating-label">Shop / Business</label>
+                  <label for="contact-business" class="form-floating-label">Organization (Optional)</label>
                 </div>
               </div>
 
-              <!-- Row 4: Service Interested In -->
               <div class="form-floating-group has-value">
                 <select id="contact-interest" name="serviceInterest" class="form-floating-select">
-                  <option value="5G Mobile Handsets">New 5G Mobile Handsets</option>
-                  <option value="Utility Bill Clearance">Utility Bill Clearance &amp; Recharges</option>
-                  <option value="Digital Gift Cards">Digital Brand Gift Cards</option>
-                  <option value="Screen Glass & Accessories">Screen Protection Glass &amp; Accessories</option>
-                  <option value="Retailer Partnership">B2B Retailer Partnership</option>
+                  <option value="Mobile Handsets">Mobile Handsets</option>
+                  <option value="Digital Gift Cards">Digital Gift Cards</option>
+                  <option value="Utility Services">Utility Services</option>
+                  <option value="Bulk / Corporate Enquiry">Bulk / Corporate Enquiry</option>
                 </select>
-                <label for="contact-interest" class="form-floating-label">Interested in *</label>
+                <label for="contact-interest" class="form-floating-label">Category *</label>
               </div>
 
-              <!-- Row 5: Message -->
               <div class="form-floating-group">
-                <textarea id="contact-message" name="message" class="form-floating-input" style="height: 74px; padding-top: 24px; resize: none;" rows="2" placeholder=" "></textarea>
-                <label for="contact-message" class="form-floating-label">Your Message or Query (Optional)</label>
+                <textarea id="contact-message" name="message" class="form-floating-input" style="height: 76px; padding-top: 24px; resize: none;" rows="2" placeholder=" "></textarea>
+                <label for="contact-message" class="form-floating-label">Model, Brand, or Notes (Optional)</label>
               </div>
 
-              <!-- Consent Checkbox -->
               <div class="form-checkbox-group">
                 <label class="custom-checkbox-wrapper">
                   <input type="checkbox" id="contact-consent" name="consent" checked required class="custom-checkbox-input" />
@@ -694,27 +664,25 @@
                     </svg>
                   </span>
                   <span class="custom-checkbox-label">
-                    I agree to receive a callback and enquiry updates from श्री Bala Ji Mobile team.
+                    I agree to receive a response from Vouchcart regarding this enquiry.
                   </span>
                 </label>
               </div>
 
-              <!-- Submit Button -->
               <button type="submit" id="contact-submit-btn" class="btn btn--primary btn-block form-submit-btn">
-                <span>Request a Callback &rarr;</span>
+                <span>Submit Enquiry &rarr;</span>
               </button>
             </form>
           </div>
 
-          <!-- Success State -->
           <div id="contact-form-success" class="form-success-card" style="display: none;" role="region" aria-live="polite">
             <div class="success-icon-wrap" aria-hidden="true">&#10003;</div>
-            <h3 class="success-title">Thank you! We've received your enquiry.</h3>
+            <h3 class="success-title">Enquiry Sent Successfully</h3>
             <p class="success-desc">
-              Your tracking reference: <strong id="contact-success-ref" style="color: var(--color-crimson);">BM-2026-CONFIRMED</strong>
+              Tracking Reference: <strong id="contact-success-ref" style="color: var(--color-primary);">VC-2026-CONFIRMED</strong>
             </p>
             <p style="font-size: 0.85rem; color: var(--color-ink-soft); margin-bottom: 20px;">
-              Our store desk in Maur Mandi has received your request and will call or WhatsApp you shortly.
+              Your enquiry has been dispatched to our registered mail. Our team will get back to you shortly.
             </p>
             <button type="button" id="contact-reset-btn" class="btn btn--secondary btn--sm">
               Submit Another Enquiry

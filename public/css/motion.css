@@ -1,28 +1,23 @@
 /**
- * Balaji Mobile - Motion & Animation System (Warm Light Editorial Theme)
- * GPU-accelerated: transforms, opacity, and custom properties only.
- * Full prefers-reduced-motion support.
+ * Vouchcart - Motion & Animation System
+ * GPU-accelerated transitions, glass sheen sweeps, and accessible scroll reveals.
  */
 
-/* ==========================================================================
-   1. Scroll Progress Bar (Top of Viewport)
-   ========================================================================== */
+/* 1. Top Scroll Progress Bar */
 .scroll-progress-bar {
   position: fixed;
   top: 0;
   left: 0;
   height: 2.5px;
   width: 0%;
-  background: var(--color-crimson);
+  background: var(--grad-brand);
   z-index: 10000;
   pointer-events: none;
   transition: width 60ms linear;
-  box-shadow: 0 1px 4px rgba(184, 18, 42, 0.3);
+  box-shadow: 0 1px 6px rgba(195, 164, 99, 0.45);
 }
 
-/* ==========================================================================
-   2. Hero Section Subtle Ambient Mesh (Light & Soft)
-   ========================================================================== */
+/* 2. Hero Ambient Glow */
 .hero-ambient {
   position: absolute;
   inset: 0;
@@ -33,121 +28,101 @@
 
 .hero-ambient__blob-crimson {
   position: absolute;
-  top: -10%;
-  left: 15%;
-  width: 45vw;
-  height: 45vw;
-  max-width: 550px;
-  max-height: 550px;
-  background: radial-gradient(circle, rgba(184, 18, 42, 0.04) 0%, rgba(184, 18, 42, 0.01) 50%, transparent 70%);
+  top: -12%;
+  left: 10%;
+  width: 44vw;
+  height: 44vw;
+  max-width: 560px;
+  max-height: 560px;
+  background: radial-gradient(circle, rgba(223, 194, 125, 0.18) 0%, rgba(195, 164, 99, 0.05) 55%, transparent 72%);
   border-radius: 50%;
-  filter: blur(50px);
-  transform: translate3d(0, 0, 0);
+  filter: blur(55px);
   animation: blobDrift 20s ease-in-out infinite alternate;
   will-change: transform;
 }
 
 .hero-ambient__blob-gold {
   position: absolute;
-  bottom: -5%;
-  right: 10%;
+  bottom: -10%;
+  right: 8%;
   width: 40vw;
   height: 40vw;
-  max-width: 480px;
-  max-height: 480px;
-  background: radial-gradient(circle, rgba(224, 165, 38, 0.04) 0%, rgba(224, 165, 38, 0.01) 50%, transparent 70%);
+  max-width: 500px;
+  max-height: 500px;
+  background: radial-gradient(circle, rgba(195, 164, 99, 0.16) 0%, rgba(32, 48, 35, 0.04) 55%, transparent 72%);
   border-radius: 50%;
-  filter: blur(45px);
-  transform: translate3d(0, 0, 0);
-  animation: blobDrift 25s ease-in-out infinite alternate-reverse;
+  filter: blur(50px);
+  animation: blobDrift 24s ease-in-out infinite alternate-reverse;
   will-change: transform;
 }
 
 @keyframes blobDrift {
   0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(20px, -15px, 0) scale(1.05); }
-  100% { transform: translate3d(-15px, 20px, 0) scale(0.96); }
+  50% { transform: translate3d(24px, -18px, 0) scale(1.06); }
+  100% { transform: translate3d(-18px, 22px, 0) scale(0.95); }
 }
 
-/* Film Grain Overlay */
 .hero-ambient__grain {
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.025'/%3E%3C/svg%3E");
-  pointer-events: none;
-  opacity: 0.5;
-  mix-blend-mode: multiply;
+  display: none;
 }
 
-/* ==========================================================================
-   3. Hero Intro Sequence Elements
-   ========================================================================== */
-
-/* Eyebrow chip entrance */
+/* 3. Hero Intro Animations */
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: 5px 14px;
-  background: var(--color-crimson-tint);
-  border: 1px solid rgba(184, 18, 42, 0.18);
+  padding: 6px 14px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(195, 164, 99, 0.35);
   border-radius: var(--radius-pill);
-  color: var(--color-crimson);
+  color: var(--color-primary-hover);
   font-size: var(--text-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  margin-bottom: clamp(18px, 2.5vh, 28px);
+  margin-bottom: clamp(16px, 2.2vh, 24px);
+  box-shadow: var(--shadow-sm);
   animation: eyebrowEntrance 500ms var(--ease-out) forwards;
 }
 
 @keyframes eyebrowEntrance {
-  0% {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  0% { opacity: 0; transform: translateY(-8px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 
-/* Headline Word Mask Rise */
 .hero-word-mask {
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
   margin-right: 0.2em;
-  padding-top: 0.12em;
-  margin-top: -0.12em;
+  padding-top: 0.1em;
+  margin-top: -0.1em;
 }
 
 .hero-word {
   display: inline-block;
   transform: translateY(105%);
-  animation: wordRise 550ms var(--ease-out) forwards;
+  animation: wordRise 540ms var(--ease-out) forwards;
 }
 
-.hero-word:nth-child(1) { animation-delay: 60ms; }
-.hero-word:nth-child(2) { animation-delay: 120ms; }
-.hero-word:nth-child(3) { animation-delay: 180ms; }
-.hero-word:nth-child(4) { animation-delay: 240ms; }
-.hero-word:nth-child(5) { animation-delay: 300ms; }
-.hero-word:nth-child(6) { animation-delay: 360ms; }
-.hero-word:nth-child(7) { animation-delay: 420ms; }
-.hero-word:nth-child(8) { animation-delay: 480ms; }
+.hero-word:nth-child(1) { animation-delay: 50ms; }
+.hero-word:nth-child(2) { animation-delay: 100ms; }
+.hero-word:nth-child(3) { animation-delay: 150ms; }
+.hero-word:nth-child(4) { animation-delay: 200ms; }
+.hero-word:nth-child(5) { animation-delay: 250ms; }
+.hero-word:nth-child(6) { animation-delay: 300ms; }
+.hero-word:nth-child(7) { animation-delay: 350ms; }
 
 @keyframes wordRise {
-  to {
-    transform: translateY(0);
-  }
+  to { transform: translateY(0); }
 }
 
-/* Headline Gold Underline Stroke Draw-in */
 .hero-gold-underline {
   position: relative;
   display: inline-block;
-  color: var(--color-ink);
+  color: var(--color-primary);
 }
 
 .hero-gold-underline svg {
@@ -162,97 +137,41 @@
 .hero-gold-underline path {
   stroke-dasharray: 240;
   stroke-dashoffset: 240;
-  animation: drawUnderline 600ms 450ms var(--ease-out) forwards;
+  animation: drawUnderline 650ms 420ms var(--ease-out) forwards;
 }
 
 @keyframes drawUnderline {
-  to {
-    stroke-dashoffset: 0;
-  }
+  to { stroke-dashoffset: 0; }
 }
 
-/* Hero Subline Fade In */
 .hero-subline {
   opacity: 0;
-  animation: fadeInText 500ms 500ms var(--ease-out) forwards;
+  animation: fadeInText 500ms 380ms var(--ease-out) forwards;
 }
 
 @keyframes fadeInText {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* Hero CTAs Scale & Spring */
 .hero-actions {
   display: flex;
   gap: var(--space-3);
   align-items: center;
   flex-wrap: wrap;
   opacity: 0;
-  transform: scale(0.96);
-  animation: ctaSpring 500ms 550ms var(--ease-spring) forwards;
+  transform: scale(0.97);
+  animation: ctaSpring 500ms 450ms var(--ease-spring) forwards;
 }
 
 @keyframes ctaSpring {
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  to { opacity: 1; transform: scale(1); }
 }
 
-/* ==========================================================================
-   4. Hero Phone Mockup Stage
-   ========================================================================== */
-.hero-phone-stage {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  z-index: 1;
-  width: 100%;
-}
-
-.hero-phone-wrapper {
-  position: relative;
-  width: 100%;
-  max-width: min(340px, 42vh);
-  will-change: transform;
-  filter: drop-shadow(0 16px 36px rgba(28, 27, 31, 0.12));
-  animation: phoneEntrance 700ms 300ms var(--ease-spring) backwards;
-}
-
-@keyframes phoneEntrance {
-  from {
-    opacity: 0;
-    transform: translateY(32px) scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* Subtle Idle Float on Touch / Viewport */
-@media (hover: none) or (pointer: coarse) {
-  .hero-phone-wrapper {
-    animation: phoneIdleFloat 6s ease-in-out infinite alternate !important;
-  }
-
-  @keyframes phoneIdleFloat {
-    0% { transform: translateY(0px); }
-    100% { transform: translateY(-6px); }
-  }
-}
-
-/* ==========================================================================
-   5. Scroll Reveals (Intersection Observer - Toned Down for Fast Fluid Feel)
-   ========================================================================== */
+/* 4. Scroll Reveals */
 .js .reveal {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 450ms var(--ease-out), transform 450ms var(--ease-out);
+  transform: translateY(18px);
+  transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
   will-change: transform, opacity;
 }
 
@@ -266,14 +185,14 @@
 .reveal--delay-3 { transition-delay: 180ms; }
 .reveal--delay-4 { transition-delay: 240ms; }
 
-/* ==========================================================================
-   6. Deal Categories Marquee Ticker (Light Theme on --color-bg-alt)
-   ========================================================================== */
+/* 5. Marquee Ticker */
 .brand-ticker {
-  background-color: var(--color-bg-alt);
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--color-line);
   border-bottom: 1px solid var(--color-line);
-  height: clamp(64px, 8vh, 88px);
+  height: 64px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -287,26 +206,26 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 60px;
+  width: 64px;
   z-index: 2;
   pointer-events: none;
 }
 
 .brand-ticker::before {
   left: 0;
-  background: linear-gradient(90deg, var(--color-bg-alt) 0%, transparent 100%);
+  background: linear-gradient(90deg, var(--color-bg) 0%, transparent 100%);
 }
 
 .brand-ticker::after {
   right: 0;
-  background: linear-gradient(270deg, var(--color-bg-alt) 0%, transparent 100%);
+  background: linear-gradient(270deg, var(--color-bg) 0%, transparent 100%);
 }
 
 .marquee-track {
   display: inline-flex;
   gap: var(--space-8);
   align-items: center;
-  animation: marqueeScroll 26s linear infinite;
+  animation: marqueeScroll 30s linear infinite;
   will-change: transform;
 }
 
@@ -327,79 +246,33 @@
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--color-ink);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .ticker-dot {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background-color: var(--color-crimson);
+  background: var(--grad-brand);
 }
 
-/* ==========================================================================
-   7. Service Pillar & Interactive Cards (Light Theme Hover)
-   ========================================================================== */
-.card--spotlight {
-  position: relative;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
-}
-
-.card--spotlight:hover {
-  transform: translateY(-4px);
-  border-color: var(--color-line-strong);
-  box-shadow: var(--shadow-md);
-  background-color: var(--color-surface-tint);
-}
-
-.card--spotlight .card__icon-wrapper {
-  transition: transform var(--transition-spring);
-}
-
-.card--spotlight:hover .card__icon-wrapper {
-  transform: scale(1.06);
-}
-
-.card--spotlight .card__arrow {
-  transition: transform var(--transition-base), color var(--transition-base);
-}
-
-.card--spotlight:hover .card__arrow {
-  transform: translateX(4px);
-  color: var(--color-crimson);
-}
-
-/* ==========================================================================
-   8. Magnetic CTAs (Desktop Only)
-   ========================================================================== */
+/* 6. Magnetic CTA */
 @media (hover: hover) and (pointer: fine) {
   .btn--magnetic {
-    transition: transform 120ms ease-out;
+    transition: transform 140ms ease-out;
     will-change: transform;
   }
 }
 
-/* ==========================================================================
-   9. Button Press Feedback
-   ========================================================================== */
 .btn:active:not(:disabled) {
   transform: scale(0.97) !important;
 }
 
-/* ==========================================================================
-   10. Reduced Motion Strict Mode
-   ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   .hero-ambient__blob-crimson,
   .hero-ambient__blob-gold,
   .marquee-track,
-  .hero-phone-wrapper,
   .hero-word,
   .hero-actions,
   .hero-eyebrow,
@@ -409,27 +282,15 @@
     opacity: 1 !important;
     transition: none !important;
   }
-
   .hero-gold-underline path {
     stroke-dashoffset: 0 !important;
     animation: none !important;
   }
-
   .js .reveal {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
   }
-
-  .card--spotlight:hover {
-    transform: none !important;
-  }
-
-  .card--spotlight .card__icon-wrapper,
-  .card--spotlight .card__arrow {
-    transform: none !important;
-  }
-
   .btn--magnetic {
     transform: none !important;
   }

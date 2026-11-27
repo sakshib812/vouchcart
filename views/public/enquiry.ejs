@@ -1,12 +1,12 @@
-<!-- Balaji Mobile: Dedicated B2B Product Enquiry Page (/enquiry) -->
+<!-- Vouchcart: Dedicated Product Enquiry Page (/enquiry) -->
 
-<section style="padding: var(--space-12) 0 var(--space-8) 0; background: linear-gradient(180deg, #FFFFFF 0%, var(--color-bg) 100%); border-bottom: 1px solid var(--color-line);">
+<section style="padding: var(--space-12) 0 var(--space-8) 0; background: linear-gradient(180deg, rgba(255,255,255,0.85) 0%, transparent 100%); border-bottom: 1px solid var(--color-line);">
   <div class="container">
     <div style="max-width: 760px; margin: 0 auto; text-align: center;" class="reveal">
-      <span class="badge badge--crimson" style="margin-bottom: var(--space-2);">Direct Showroom &amp; B2B Desk</span>
+      <span class="section-eyebrow" style="justify-content: center;">Enquiry Form</span>
       <h1 style="font-family: var(--font-display); margin-bottom: var(--space-2);">Product &amp; Handset Enquiry</h1>
       <p style="color: var(--color-ink-soft); font-size: var(--text-base); margin: 0;">
-        Submit your required contact details below. Our Maur Mandi team will verify current distributor inventory and connect with you directly.
+        Submit your details below. Your enquiry will be forwarded directly to our registered email for availability and pricing confirmation.
       </p>
     </div>
   </div>
@@ -16,29 +16,26 @@
   <div class="container">
     <div style="max-width: 600px; margin: 0 auto;">
       <div class="card reveal" style="padding: clamp(20px, 4vw, 36px);">
-        
-        <!-- Active Form View -->
+
         <div id="page-enquiry-form-view">
           <form id="standalone-enquiry-form" novalidate>
             <input type="hidden" name="type" value="mobile">
 
-            <!-- Selected Handset Banner -->
-            <div style="background: var(--color-gold-tint); border: 1px solid rgba(224, 165, 38, 0.4); border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: var(--space-5); display: flex; align-items: center; gap: 12px;">
-              <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--color-surface); color: var(--color-crimson); display: flex; align-items: center; justify-content: center;" aria-hidden="true">
+            <div style="background: var(--color-primary-tint); border: 1px solid rgba(3, 121, 193, 0.25); border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: var(--space-5); display: flex; align-items: center; gap: 12px;">
+              <div style="width: 34px; height: 34px; border-radius: 50%; background: var(--color-surface); color: var(--color-primary); display: flex; align-items: center; justify-content: center;" aria-hidden="true">
                 <svg class="ui-icon" style="width: 18px; height: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
               </div>
               <div style="flex: 1;">
-                <span style="font-size: 11px; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; color: var(--color-ink-soft);">Handset Selection</span>
+                <span style="font-size: 11px; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; color: var(--color-ink-soft);">Selected Model</span>
                 <div style="font-weight: 700; font-size: 15px; color: var(--color-ink);">
-                  <%= selectedPhone ? selectedPhone.model : 'All Brands 5G Smartphone' %>
+                  <%= selectedPhone ? selectedPhone.model : 'Smartphone Enquiry' %>
                 </div>
                 <div style="font-size: 12px; color: var(--color-ink-soft);">
-                  <%= selectedPhone ? (selectedPhone.brand + ' · Official Warranty · Store Pickup Maur Mandi') : 'Inquire about any model or brand' %>
+                  <%= selectedPhone ? (selectedPhone.brand + ' · Information & Availability Enquiry') : 'Select any model from the catalog below' %>
                 </div>
               </div>
             </div>
 
-            <!-- Handset Model Selector if not pre-selected or to switch -->
             <div class="form-group">
               <label for="page-model-select" class="label">Select Handset Model</label>
               <select id="page-model-select" name="itemTitle" class="select">
@@ -46,7 +43,7 @@
                   <option
                     value="<%= phone.model %>"
                     data-brand="<%= phone.brand %>"
-                    data-variants='<%- JSON.stringify(phone.variants.map(function(v){ return { storage: v.storage, ram: v.ram }; })) %>'
+                    data-variants='<%- JSON.stringify(phone.variants || []) %>'
                     <%= selectedPhone && selectedPhone.id === phone.id ? 'selected' : '' %>>
                     <%= phone.brand %> - <%= phone.model %>
                   </option>
@@ -54,12 +51,11 @@
               </select>
             </div>
 
-            <!-- Storage and Quantity Preferences -->
             <div class="form-group" style="display: grid; grid-template-columns: 2fr 1fr; gap: 12px;">
               <div>
-                <label for="page-variant-select" class="label">Preferred Storage</label>
+                <label for="page-variant-select" class="label">Preferred Variant</label>
                 <select id="page-variant-select" name="variant" class="select">
-                  <% if (selectedPhone && selectedPhone.variants) { %>
+                  <% if (selectedPhone && selectedPhone.variants && selectedPhone.variants.length) { %>
                     <% selectedPhone.variants.forEach(function(v) { %>
                       <option value="<%= v.storage %>"><%= v.storage %><%= v.ram ? ' · ' + v.ram : '' %></option>
                     <% }); %>
@@ -69,85 +65,89 @@
                 </select>
               </div>
               <div>
-                <label for="page-quantity-input" class="label">Units</label>
+                <label for="page-quantity-input" class="label">Quantity</label>
                 <input type="number" id="page-quantity-input" name="quantity" class="input" value="1" min="1" max="1000">
               </div>
             </div>
 
             <div style="border-top: 1px solid var(--color-line); margin: var(--space-4) 0; padding-top: var(--space-2);">
-              <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--color-ink-soft); letter-spacing: 0.05em; display: block; margin-bottom: 10px;">Required Contact Details</span>
+              <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--color-ink-soft); letter-spacing: 0.05em; display: block; margin-bottom: 10px;">Contact Information</span>
             </div>
 
-            <!-- Required Contact Details ONLY -->
             <div class="form-group">
               <label for="page-customer-name" class="label">
                 Full Name <span class="label__required">*</span>
               </label>
-              <input type="text" id="page-customer-name" name="customerName" class="input" placeholder="e.g. Gurpreet Singh" required autocomplete="name">
+              <input type="text" id="page-customer-name" name="customerName" class="input" placeholder="Enter your full name" required autocomplete="name">
               <span id="page-name-error" class="form-error" style="display: none;">Please provide your name.</span>
             </div>
 
-            <div class="form-group">
-              <label for="page-customer-phone" class="label">
-                10-Digit Mobile Number (WhatsApp / Call) <span class="label__required">*</span>
-              </label>
-              <input type="tel" id="page-customer-phone" name="customerPhone" class="input" placeholder="94170xxxxx" maxlength="10" required autocomplete="tel">
-              <span id="page-phone-error" class="form-error" style="display: none;">Please provide a valid 10-digit mobile number.</span>
+            <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+              <div>
+                <label for="page-customer-phone" class="label">
+                  Mobile Number <span class="label__required">*</span>
+                </label>
+                <input type="tel" id="page-customer-phone" name="customerPhone" class="input" placeholder="10-digit mobile" maxlength="10" required autocomplete="tel">
+                <span id="page-phone-error" class="form-error" style="display: none;">Please provide a valid 10-digit mobile number.</span>
+              </div>
+              <div>
+                <label for="page-customer-email" class="label">
+                  Email <span style="font-weight: 400; color: var(--color-ink-soft); font-size: 12px;">(Optional)</span>
+                </label>
+                <input type="email" id="page-customer-email" name="email" class="input" placeholder="name@example.com" autocomplete="email">
+              </div>
             </div>
 
             <div class="form-group">
               <label for="page-customer-shop" class="label">
-                Business / Shop Name <span style="font-weight: 400; color: var(--color-ink-soft); font-size: 12px;">(Optional)</span>
+                Notes / Organization <span style="font-weight: 400; color: var(--color-ink-soft); font-size: 12px;">(Optional)</span>
               </label>
-              <input type="text" id="page-customer-shop" name="message" class="input" placeholder="e.g. Maur Telecom / Retail Store">
+              <input type="text" id="page-customer-shop" name="message" class="input" placeholder="Any specific notes or organization name">
             </div>
 
             <div style="margin-bottom: var(--space-5);">
               <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--color-ink-soft); cursor: pointer;">
-                <input type="checkbox" id="page-consent" name="consent" checked required style="width: 16px; height: 16px; accent-color: var(--color-crimson);">
-                <span>I agree to receive price quotes and booking confirmation from श्री Bala Ji Mobile.</span>
+                <input type="checkbox" id="page-consent" name="consent" checked required style="width: 16px; height: 16px; accent-color: var(--color-primary);">
+                <span>I agree to receive a response from Vouchcart regarding this enquiry.</span>
               </label>
-              <span id="page-consent-error" class="form-error" style="display: none;">Please agree to receive callback.</span>
+              <span id="page-consent-error" class="form-error" style="display: none;">Please agree to proceed.</span>
             </div>
 
             <div id="page-submit-error" class="alert alert--error" style="display: none; margin-bottom: 12px;">
               <div class="alert__content" style="font-size: 13px;">
-                Unable to submit your enquiry right now. Please call us directly at 94170-24178.
+                Unable to submit your enquiry right now. Please try again shortly.
               </div>
             </div>
 
             <button type="submit" id="page-submit-btn" class="btn btn--primary btn--full btn--lg" style="font-weight: 700;">
-              Submit B2B Enquiry &amp; Request Callback &rarr;
+              Submit Enquiry &rarr;
             </button>
           </form>
         </div>
 
-        <!-- Success Confirmation State -->
         <div id="page-enquiry-success-view" style="display: none; text-align: center; padding: var(--space-6) 0;">
-          <div style="width: 64px; height: 64px; border-radius: var(--radius-full); background: var(--color-success-bg); color: var(--color-success); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-4) auto; border: 1.5px solid rgba(17, 122, 61, 0.3);" aria-hidden="true">
+          <div style="width: 64px; height: 64px; border-radius: var(--radius-full); background: var(--color-success-bg); color: var(--color-success); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-4) auto; border: 1.5px solid rgba(15, 118, 110, 0.3);" aria-hidden="true">
             <svg class="ui-icon" style="width: 32px; height: 32px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
-          <h2 style="font-family: var(--font-display); font-size: var(--text-2xl); margin-bottom: var(--space-2); color: var(--color-ink);">Enquiry Received!</h2>
+          <h2 style="font-family: var(--font-display); font-size: var(--text-2xl); margin-bottom: var(--space-2); color: var(--color-ink);">Enquiry Submitted</h2>
           <p style="color: var(--color-ink-soft); font-size: var(--text-base); margin-bottom: var(--space-4);">
-            Thank you. Your B2B handset request has been sent to our showroom desk. We will contact you shortly with wholesale/dealer rates.
+            Your request has been forwarded to our registered email. Our team will reach out with availability details.
           </p>
 
           <div style="background: var(--color-bg-alt); border: 1px dashed var(--color-line-strong); border-radius: var(--radius-md); padding: 12px 24px; display: inline-block; margin-bottom: var(--space-6);">
             <span style="font-size: 12px; color: var(--color-ink-soft); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;">Tracking Reference</span>
-            <div id="page-success-ref" style="font-family: var(--font-mono); font-size: 22px; font-weight: 700; color: var(--color-crimson); margin-top: 4px;">
-              BM-MOB-2026-1001
+            <div id="page-success-ref" style="font-family: var(--font-mono); font-size: 22px; font-weight: 700; color: var(--color-primary); margin-top: 4px;">
+              VC-MOB-2026-1001
             </div>
           </div>
 
           <div style="display: flex; gap: var(--space-3); justify-content: center; flex-wrap: wrap;">
             <a href="/mobile" class="btn btn--secondary">
-              &larr; Back to Handsets
+              &larr; Back to Mobile Phones
             </a>
-            <% if (hasValue(business.phone.tel)) { %>
-              <a href="tel:<%= business.phone.tel.replace(/^tel:/, '') %>" class="btn btn--primary">
-                Call Showroom Directly
-              </a>
-            <% } %>
+            <a href="/gift-cards" class="btn btn--primary">
+              Browse Gift Cards
+            </a>
           </div>
         </div>
 
@@ -194,6 +194,7 @@
         e.preventDefault();
         const nameInput = document.getElementById('page-customer-name');
         const phoneInput = document.getElementById('page-customer-phone');
+        const emailInput = document.getElementById('page-customer-email');
         const consentInput = document.getElementById('page-consent');
         const nameError = document.getElementById('page-name-error');
         const phoneError = document.getElementById('page-phone-error');
@@ -235,6 +236,7 @@
           type: 'mobile',
           customerName: nameInput.value.trim(),
           customerPhone: cleanPhone,
+          email: emailInput ? emailInput.value.trim() : '',
           itemTitle: modelSelect ? modelSelect.value : '',
           brand: brand,
           variant: variantSelect ? variantSelect.value : '',
@@ -252,17 +254,16 @@
           if (res.ok && data.success) {
             formView.style.display = 'none';
             successView.style.display = 'block';
-            successRef.innerText = data.reference || 'BM-MOB-SUCCESS';
+            successRef.innerText = data.reference || 'VC-MOB-SUCCESS';
           } else {
             throw new Error(data.message || 'Error occurred');
           }
         } catch(err) {
           submitBtn.disabled = false;
-          submitBtn.innerText = 'Submit B2B Enquiry & Request Callback →';
+          submitBtn.innerText = 'Submit Enquiry →';
           submitError.style.display = 'block';
         }
       });
     }
   })();
 </script>
-

@@ -1,28 +1,32 @@
 {
-  "brandName": "श्री Bala Ji Mobile",
-  "legalName": "M/s. श्री Bala Ji Mobile",
-  "tagline": "",
+  "brandName": "Vouchcart",
+  "legalName": "Vouchcart",
+  "tagline": "Curated smartphones, digital brand gift cards, and utility service enquiries.",
+  "contactPerson": {
+    "name": "Preet Choudhary",
+    "role": "Chief Executive Officer"
+  },
   "phone": {
-    "display": "94170-24178",
-    "international": "+91 94170 24178",
-    "tel": "+919417024178",
-    "whatsapp": ""
+    "display": "+91 9324139662",
+    "international": "+91 9324139662",
+    "tel": "+919324139662",
+    "whatsapp": "919324139662"
   },
-  "email": "",
+  "email": "Preet.c@vouchcart.in",
   "address": {
-    "line1": "Bus Stand Road",
-    "line2": "Near Darshan Diary",
-    "area": "Maur Mandi (BTI)",
-    "city": "",
-    "state": "",
-    "postalCode": ""
+    "line1": "Plot-14, Vagish Colony",
+    "line2": "",
+    "area": "",
+    "city": "Hanumangarh",
+    "state": "Rajasthan",
+    "postalCode": "335512"
   },
-  "hours": "",
+  "hours": "Mon - Sat · 9:30 AM - 7:00 PM IST",
   "dealsIn": [
-    "New mobile handsets",
-    "Mobile glass",
-    "Fancy covers",
-    "Accessories"
+    "Smartphones",
+    "Digital gift cards",
+    "Utility services",
+    "Enterprise enquiries"
   ],
   "legal": {
     "gst": "",

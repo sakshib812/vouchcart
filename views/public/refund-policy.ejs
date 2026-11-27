@@ -1,72 +1,44 @@
-<div class="container" style="padding-top: var(--space-8); padding-bottom: var(--space-16);">
-  <article style="max-width: 840px; margin: 0 auto; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-10) var(--space-8); box-shadow: var(--shadow-sm); line-height: 1.7; font-size: var(--text-sm); color: var(--color-text);">
-    
-    <header style="margin-bottom: var(--space-8); border-bottom: 2px solid var(--color-border-subtle); padding-bottom: var(--space-4);">
-      <h1 style="font-size: var(--text-2xl); font-weight: 900; color: var(--color-brand); margin-bottom: var(--space-2);">
-        Refund & Cancellation Policy
+<div class="container" style="padding-top: var(--space-10); padding-bottom: var(--space-16);">
+  <article class="card" style="max-width: 840px; margin: 0 auto; padding: var(--space-10) var(--space-8); line-height: 1.7; font-size: var(--text-sm); color: var(--color-ink-soft);">
+
+    <header style="margin-bottom: var(--space-8); border-bottom: 2px solid var(--color-line); padding-bottom: var(--space-4);">
+      <h1 style="font-size: var(--text-2xl); font-weight: 700; color: var(--color-ink); margin-bottom: var(--space-2);">
+        Enquiry &amp; Service Policy
       </h1>
-      <div style="font-size: var(--text-xs); color: var(--color-text-muted);">
-        Effective Date: November 2026 | Legal Entity: <strong><%= business.legalName %></strong> (<%= business.brandName %>)
+      <div style="font-size: var(--text-xs); color: var(--color-mute);">
+        Effective Date: November 2026 | Entity: <strong><%= business.legalName %></strong>
       </div>
     </header>
 
     <section style="margin-bottom: var(--space-6);">
-      <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-brand); margin-bottom: var(--space-2);">
-        1. Mobile Handset Purchases & Store Pickups
+      <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-primary); margin-bottom: var(--space-2);">
+        1. Informational Catalog &amp; No Online Checkout
       </h2>
       <p>
-        All brand-new mobile smartphones sold at <strong><%= business.brandName %></strong> (including Apple, Samsung, OnePlus, Xiaomi, Vivo, Oppo, Realme, and others) are 100% genuine, brand-sealed, and backed by their respective manufacturer warranties across India.
+        <strong><%= business.brandName %></strong> operates strictly as an informational showcase and enquiry portal. No direct payments, wallet charges, or card transactions are processed on this website.
       </p>
-      <ul style="padding-left: var(--space-5); margin-top: var(--space-2);">
-        <li><strong>Physical Inspection:</strong> Customers are encouraged to thoroughly inspect seal integrity, box contents, and phone physical condition during store counter pickup.</li>
-        <li><strong>Manufacturing Defects:</strong> Any DOA (Dead on Arrival) or technical hardware faults identified post-unboxing are serviced directly through authorized brand service centers under standard 1-year brand warranty.</li>
-        <li><strong>Enquiry Cancellations:</strong> Web reservation and price enquiries carry no cancellation penalty prior to billing.</li>
-      </ul>
     </section>
 
     <section style="margin-bottom: var(--space-6);">
-      <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-brand); margin-bottom: var(--space-2);">
-        2. Utility Bill Payment Settlement & Failed Transactions
+      <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-primary); margin-bottom: var(--space-2);">
+        2. Enquiry Cancellation &amp; Modifications
       </h2>
       <p>
-        Utility bill payments (Electricity, Water, Piped Gas, Mobile Postpaid/Prepaid, DTH, FASTag, Insurance) are routed to relevant utility boards (such as PSPCL, DHBVN, Telecom operators).
+        Submitting an enquiry form creates a non-binding reference ID for follow-up. You may modify or cancel any enquiry at no cost by replying to our confirmation contact or writing to <a href="mailto:<%= business.email %>" style="font-weight: 600;"><%= business.email %></a>.
       </p>
-      <ul style="padding-left: var(--space-5); margin-top: var(--space-2);">
-        <li><strong>Successful Payments:</strong> Once an operator transaction acknowledgement or UTR receipt reference is issued, bill settlements cannot be revoked or refunded.</li>
-        <li><strong>Failed Transactions:</strong> If an operator rejects a transaction (e.g. invalid consumer account, operator server timeout), the retailer virtual wallet hold is immediately released with ₹0 deduction.</li>
-        <li><strong>Double Payment Settlement:</strong> In case an amount is deducted but not reflected at the operator end, a resolution or wallet credit is provided within 24 to 48 business hours upon bank reconciliation.</li>
-      </ul>
     </section>
 
     <section style="margin-bottom: var(--space-6);">
-      <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-brand); margin-bottom: var(--space-2);">
-        3. Digital Brand Gift Cards & Vouchers
+      <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-primary); margin-bottom: var(--space-2);">
+        3. Product Warranty &amp; Brand Terms
       </h2>
       <p>
-        Due to the instant, digital nature of electronic gift cards (Amazon Pay, Flipkart, Myntra, Croma, Swiggy, etc.):
-      </p>
-      <ul style="padding-left: var(--space-5); margin-top: var(--space-2);">
-        <li>Vouchers once issued and delivered with visible secret PIN codes are non-refundable and non-exchangeable for physical cash.</li>
-        <li>In the rare event of an unredeemed code demonstrating invalid credentials upon initial delivery, our desk will verify the log with the issuer and replace the voucher code promptly.</li>
-      </ul>
-    </section>
-
-    <section style="margin-bottom: var(--space-6);">
-      <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-brand); margin-bottom: var(--space-2);">
-        4. Retailer Virtual Wallet Settlements
-      </h2>
-      <p>
-        Partner merchant wallet balances are stored as virtual ledger credits for bill payment settlements. Unutilized retailer wallet balances can be refunded to the registered partner upon written request and account reconciliation at our Maur Mandi store.
+        Any offline or direct fulfillment confirmed after enquiry is governed by the respective smartphone manufacturer's official warranty or the respective gift card issuer's redemption terms.
       </p>
     </section>
-
-    <div style="background: #F8FAFC; border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: var(--space-4); margin-top: var(--space-6); text-align: center;">
-      Questions regarding payments or refunds? Call our support desk at <a href="tel:<%= business.phone.tel %>" style="color: var(--color-brand); font-weight: 700;"><%= business.phone.display %></a>.
-    </div>
 
     <div style="text-align: center; margin-top: var(--space-8);">
-      <a href="/" class="btn btn--secondary">← Return to Home</a>
+      <a href="/" class="btn btn--secondary">&larr; Return to Home</a>
     </div>
-
   </article>
 </div>

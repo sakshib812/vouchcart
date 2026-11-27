@@ -1,14 +1,13 @@
 /**
- * Balaji Mobile - Design Tokens
- * Direction: Warm Light Editorial Theme
- * Self-Hosted Fonts: Fraunces (500, 600, 700) & DM Sans (400, 500, 600, 700)
+ * Vouchcart - Design Tokens
+ * Theme: Minimal Neutral Ivory + Royal Gold (#C3A463 / #B89347) & Deep Forest Contrast (#203023)
+ * Self-Hosted Fonts: Manrope (400..700) & DM Sans (400..700)
  */
 
 /* ==========================================================================
    1. Self-Hosted Web Fonts (Zero Third-Party Requests)
    ========================================================================== */
 
-/* DM Sans (Body & UI, Variable Normal 400..700) */
 @font-face {
   font-family: 'DM Sans';
   font-style: normal;
@@ -18,61 +17,101 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Fraunces (Display & Headings, Variable Optical Size 9..144, 500..700) */
 @font-face {
-  font-family: 'Fraunces';
+  font-family: 'Manrope';
   font-style: normal;
-  font-weight: 500 700;
+  font-weight: 400;
   font-display: swap;
-  src: url('/fonts/fraunces-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url('/fonts/manrope-400-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/manrope-500-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/manrope-600-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/manrope-700-latin.woff2') format('woff2');
 }
 
 /* ==========================================================================
-   2. Design Tokens Root
+   2. Design Tokens Root (Vouchcart Royal Gold & Forest Contrast)
    ========================================================================== */
 :root {
   /* Layout Dimensions */
-  --header-h: 74px;
+  --header-h: 76px;
+  --header-height: 76px;
 
-  /* Base Surfaces (Light Theme) */
-  --color-bg: #FAF7F2;              /* Warm off-white page background */
-  --color-bg-alt: #F3EEE6;          /* Alternate section background, subtle sand tint */
-  --color-surface: #FFFFFF;         /* Cards and elevated panels */
-  --color-surface-tint: #FFFBF5;    /* Featured or hover card surface */
-  --color-line: #E7DED0;            /* Dividers and borders on off-white */
-  --color-line-strong: #CFC4B2;     /* Input borders and focus-adjacent borders */
+  /* Neutral Ivory & Warm Alabaster Surfaces */
+  --color-bg: #FAF8F4;              /* Warm neutral ivory page canvas */
+  --color-bg-alt: #F3EFE6;          /* Soft champagne-sand alternate section */
+  --color-surface: #FFFFFF;         /* Pure card surface */
+  --color-surface-tint: #FBF6EA;    /* Subtle royal gold hover tint */
+  --color-line: #E8E1D3;            /* Hairline champagne-neutral divider */
+  --color-line-strong: #D4C7AE;     /* Input borders and outlines */
 
-  /* Text & Typography (High Contrast WCAG AA/AAA) */
-  --color-ink: #1C1B1F;             /* Primary headings and body text (16.0:1 contrast) */
-  --color-ink-soft: #3F3D45;        /* Secondary body text (10.0:1 contrast) */
-  --color-mute: #5F5B66;            /* Captions and helper text (5.7:1 - 6.2:1 contrast) */
+  /* Glassmorphism Tokens (Neutral + Warm Gold Sheen) */
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-bg-strong: rgba(255, 255, 255, 0.90);
+  --glass-border: rgba(255, 255, 255, 0.95);
+  --glass-edge: rgba(195, 164, 99, 0.22);
+  --glass-blur: blur(18px) saturate(160%);
+  --glass-shadow: 0 10px 30px -12px rgba(32, 48, 35, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --glass-shadow-hover: 0 18px 40px -12px rgba(184, 147, 71, 0.24), inset 0 1px 0 rgba(255, 255, 255, 1);
 
-  /* Brand Accents (Balaji Card Identity) */
-  --color-crimson: #B8122A;         /* Primary brand color, primary buttons, key links */
-  --color-crimson-hover: #9A0F22;   /* Hover and pressed states */
-  --color-crimson-tint: #FBE9EC;    /* Soft crimson chip/badge background */
-  --color-gold: #E0A526;            /* Decorative only: underlines, dividers, icon accents */
-  --color-gold-tint: #FDF3D6;       /* Soft gold chip backgrounds */
+  /* Typography Ink Hierarchy (Extracted from Logo Background #203023 / #283E31) */
+  --color-ink: #1C2B20;             /* Deep Forest Charcoal primary headings */
+  --color-ink-soft: #3D4D42;        /* Neutral slate-forest body text */
+  --color-mute: #6B786F;            /* Neutral captions & helper text */
+
+  /* Royal Gold Primary Accents (Highlighted More Than Green) */
+  --color-primary: #B68F40;         /* Rich Royal Gold primary accent */
+  --color-primary-hover: #9C782F;   /* Deep Burnished Gold hover state */
+  --color-primary-tint: #FBF4E2;    /* Warm Champagne Gold active pill tint */
+  --color-sky: #D8B973;             /* Luminous Champagne Gold highlight */
+  --color-navy: #203023;            /* Deep Logo Forest contrast anchor */
+  --color-navy-tint: #ECF1ED;       /* Subtle forest tint */
+
+  /* Semantic Aliases */
+  --color-crimson: var(--color-primary);
+  --color-crimson-hover: var(--color-primary-hover);
+  --color-crimson-tint: var(--color-primary-tint);
+  --color-gold: #C3A463;
+  --color-gold-tint: var(--color-primary-tint);
 
   /* Functional Status Colors */
-  --color-success: #117A3D;
-  --color-success-bg: #E8F5E9;
-  --color-success-text: #117A3D;
+  --color-success: #20523A;
+  --color-success-bg: #EAF4EE;
+  --color-success-text: #20523A;
 
-  --color-warning: #9A5B00;
-  --color-warning-bg: #FFF3E0;
-  --color-warning-text: #9A5B00;
+  --color-warning: #A67C1E;
+  --color-warning-bg: #FDF5DF;
+  --color-warning-text: #A67C1E;
 
-  --color-error: #B3261E;
-  --color-error-bg: #FFEBEE;
-  --color-error-text: #B3261E;
+  --color-error: #B83232;
+  --color-error-bg: #FDF2F2;
+  --color-error-text: #B83232;
 
-  --color-info: #1D4ED8;
-  --color-info-bg: #EFF6FF;
-  --color-info-text: #1D4ED8;
+  --color-info: #B68F40;
+  --color-info-bg: #FBF4E2;
+  --color-info-text: #8F6D25;
 
-  /* Backward Compatibility Aliases for Phase 1 / Shared Components */
+  /* Backward Compatibility Aliases */
   --color-obsidian: var(--color-ink);
   --color-carbon: var(--color-surface);
   --color-graphite: var(--color-line);
@@ -81,10 +120,10 @@
   --color-mist: var(--color-mute);
   --color-line-light: var(--color-line);
 
-  --color-brand: var(--color-crimson);
-  --color-accent: var(--color-crimson);
-  --color-accent-hover: var(--color-crimson-hover);
-  --color-accent-glow: var(--color-gold);
+  --color-brand: var(--color-primary);
+  --color-accent: var(--color-primary);
+  --color-accent-hover: var(--color-primary-hover);
+  --color-accent-glow: var(--color-sky);
   --color-surface-hover: var(--color-surface-tint);
   --color-text: var(--color-ink);
   --color-text-strong: var(--color-ink);
@@ -94,42 +133,44 @@
   --color-border-card: var(--color-line);
 
   /* Gradients */
-  --grad-ember: linear-gradient(135deg, var(--color-crimson) 0%, var(--color-crimson-hover) 100%);
-  --grad-gold: linear-gradient(135deg, #E0A526 0%, #C99018 100%);
-  --grad-surface: linear-gradient(180deg, #FFFFFF 0%, #FAF7F2 100%);
-  --grad-tint: linear-gradient(180deg, var(--color-surface-tint) 0%, var(--color-bg) 100%);
+  --grad-brand: linear-gradient(135deg, #DFC27D 0%, #C3A463 55%, #A6833A 100%);
+  --grad-navy: linear-gradient(135deg, #283E31 0%, #203023 100%);
+  --grad-ember: var(--grad-brand);
+  --grad-gold: var(--grad-brand);
+  --grad-surface: linear-gradient(180deg, #FFFFFF 0%, #FAF8F4 100%);
+  --grad-tint: linear-gradient(180deg, #FBF6EA 0%, #FAF8F4 100%);
 
   /* Typography Families */
-  --font-display: 'Fraunces', Georgia, serif;
+  --font-display: 'Manrope', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Fluid Modular Type Scale */
-  --text-hero: clamp(1.85rem, 1.35rem + 1.8vw, 3.15rem);   /* 30px - 50px viewport fit */
-  --text-display: clamp(1.85rem, 1.45rem + 1.8vw, 3.25rem); /* 30px - 52px */
-  --text-4xl: clamp(1.65rem, 1.25rem + 1.5vw, 2.5rem);     /* 26px - 40px */
-  --text-3xl: clamp(1.4rem, 1.15rem + 1.2vw, 2rem);        /* 22px - 32px */
-  --text-2xl: clamp(1.2rem, 1.05rem + 0.8vw, 1.5rem);      /* 19px - 24px */
-  --text-xl: clamp(1.05rem, 0.98rem + 0.4vw, 1.25rem);     /* 17px - 20px */
-  --text-lg: clamp(0.95rem, 0.92rem + 0.2vw, 1.05rem);     /* 15px - 17px */
-  --text-base: 0.9375rem;                                   /* 15px */
-  --text-sm: 0.84375rem;                                    /* 13.5px */
-  --text-xs: 0.75rem;                                       /* 12px */
+  --text-hero: clamp(1.7rem, 1.3rem + 1.4vw, 2.55rem);
+  --text-display: clamp(1.6rem, 1.25rem + 1.3vw, 2.4rem);
+  --text-4xl: clamp(1.45rem, 1.15rem + 1.1vw, 2.05rem);
+  --text-3xl: clamp(1.25rem, 1.05rem + 0.8vw, 1.65rem);
+  --text-2xl: clamp(1.08rem, 0.98rem + 0.5vw, 1.3rem);
+  --text-xl: clamp(0.98rem, 0.92rem + 0.25vw, 1.1rem);
+  --text-lg: clamp(0.9rem, 0.88rem + 0.15vw, 0.98rem);
+  --text-base: 0.875rem;
+  --text-sm: 0.8125rem;
+  --text-xs: 0.72rem;
 
   /* Line Heights */
   --leading-none: 1.0;
-  --leading-display: 1.08;
-  --leading-tight: 1.15;
-  --leading-snug: 1.35;
-  --leading-normal: 1.5;
-  --leading-relaxed: 1.6;
+  --leading-display: 1.12;
+  --leading-tight: 1.2;
+  --leading-snug: 1.38;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.65;
 
   /* Letter Spacing */
-  --tracking-display: -0.01em;
+  --tracking-display: -0.025em;
   --tracking-tight: -0.015em;
   --tracking-normal: 0em;
 
-  /* Spacing Scale (4px increments) */
+  /* Spacing Scale */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -145,9 +186,9 @@
 
   /* Corner Radii */
   --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
-  --radius-xl: 28px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
   --radius-pill: 999px;
   --radius-full: 9999px;
 
@@ -156,19 +197,19 @@
   --ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
 
-  --transition-micro: 140ms var(--ease-out);
-  --transition-base: 220ms var(--ease-out);
-  --transition-reveal: 450ms var(--ease-out);
-  --transition-spring: 300ms var(--ease-spring);
+  --transition-micro: 150ms var(--ease-out);
+  --transition-base: 240ms var(--ease-out);
+  --transition-reveal: 500ms var(--ease-out);
+  --transition-spring: 320ms var(--ease-spring);
 
-  /* Elevation Shadows (Soft Warm Low-Opacity) */
-  --shadow-sm: 0 1px 2px rgba(28, 27, 31, 0.06);
-  --shadow-md: 0 8px 24px -8px rgba(28, 27, 31, 0.14);
-  --shadow-lg: 0 24px 48px -16px rgba(28, 27, 31, 0.18);
-  --shadow-card: 0 4px 16px rgba(28, 27, 31, 0.05);
-  --shadow-hover: 0 12px 32px -6px rgba(28, 27, 31, 0.12);
+  /* Elevation Shadows */
+  --shadow-sm: 0 2px 6px rgba(32, 48, 35, 0.05);
+  --shadow-md: 0 10px 26px -8px rgba(32, 48, 35, 0.11);
+  --shadow-lg: 0 24px 48px -14px rgba(32, 48, 35, 0.15);
+  --shadow-card: 0 6px 20px rgba(32, 48, 35, 0.05);
+  --shadow-hover: 0 16px 36px -8px rgba(184, 147, 71, 0.22);
 
   /* Container */
-  --container-max: 1240px;
+  --container-max: 1280px;
   --container-pad: clamp(1rem, 0.5rem + 2vw, 2.5rem);
 }

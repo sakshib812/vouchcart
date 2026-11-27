@@ -1,20 +1,20 @@
 {
-  "name": "balaji-mobile",
+  "name": "vouchcart",
   "version": "1.0.0",
-  "description": "Balaji Mobile - Modern Retail & Utility Services Platform",
+  "description": "Vouchcart - Smartphones, Brand Gift Cards & Utility Information Platform",
   "main": "server/server.js",
   "scripts": {
     "start": "node server/server.js",
-    "dev": "node server/server.js",
+    "dev": "node --watch server/server.js",
     "test": "node --test --test-concurrency=1 tests/*.test.js"
   },
   "keywords": [
-    "balaji-mobile",
-    "retail",
-    "utilities",
-    "mobile"
+    "vouchcart",
+    "gift-cards",
+    "smartphones",
+    "enquiries"
   ],
-  "author": "Balaji Mobile Team",
+  "author": "Vouchcart",
   "license": "ISC",
   "dependencies": {
     "bcryptjs": "^3.0.3",

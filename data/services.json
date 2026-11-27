@@ -1,34 +1,33 @@
 [
   {
     "id": "electricity",
-    "title": "Electricity Bill Payment",
+    "title": "Electricity Bill Services",
     "category": "Power & Energy",
     "icon": "zap",
-    "badge": "Instant Receipt",
-    "description": "Clear your state electricity board and private discom bills seamlessly with instant digital receipt generation.",
+    "badge": "Power Boards",
+    "description": "Enquire about electricity bill settlement workflows across state power boards and private discoms.",
     "popularBillers": [
-      "Punjab State Power Corporation (PSPCL)",
+      "State Power Utilities",
       "Tata Power",
-      "Adani Electricity Mumbai",
-      "BSES Rajdhani & Yamuna Delhi",
-      "Uttar Pradesh Power Corp (UPPCL)",
+      "Adani Electricity",
+      "BSES Rajdhani & Yamuna",
       "Torrent Power"
     ],
     "requiredFields": [
-      { "label": "State / Board", "name": "biller", "type": "text", "placeholder": "e.g. PSPCL" },
-      { "label": "Consumer / Account Number", "name": "consumerNumber", "type": "text", "placeholder": "10-12 digit Consumer ID or K-Number" }
+      { "label": "State / Board", "name": "biller", "type": "text", "placeholder": "e.g. State Electricity Board" },
+      { "label": "Consumer / Account Number", "name": "consumerNumber", "type": "text", "placeholder": "10-12 digit Consumer ID" }
     ],
-    "turnaround": "Instant settlement with authorized UTR reference."
+    "turnaround": "Enquiry response with process details."
   },
   {
     "id": "mobile_recharge",
-    "title": "Mobile Recharge (Prepaid & Postpaid)",
+    "title": "Mobile Postpaid & Prepaid",
     "category": "Telecom",
     "icon": "phone",
-    "badge": "All Operators",
-    "description": "Instant 5G/4G top-ups, unlimited talktime, and postpaid bill settlements across all Indian telecom operators.",
+    "badge": "Telecom",
+    "description": "Information and bulk enquiry support for 5G/4G plans and postpaid billing across Indian telecom operators.",
     "popularBillers": [
-      "Reliance Jio Prepaid & Postpaid",
+      "Reliance Jio",
       "Bharti Airtel",
       "Vodafone Idea (Vi)",
       "BSNL Mobile"
@@ -37,17 +36,17 @@
       { "label": "10-Digit Mobile Number", "name": "consumerNumber", "type": "tel", "placeholder": "9876543210" },
       { "label": "Telecom Operator", "name": "biller", "type": "select", "options": ["Jio", "Airtel", "Vodafone Idea (Vi)", "BSNL"] }
     ],
-    "turnaround": "Credited in seconds with operator SMS confirmation."
+    "turnaround": "Prompt desk callback with plan details."
   },
   {
     "id": "dth",
-    "title": "DTH Digital TV Recharge",
+    "title": "DTH Television Services",
     "category": "Entertainment",
     "icon": "tv",
-    "badge": "No Interruption",
-    "description": "Instant channel pack top-up and account refresh across all leading satellite television networks.",
+    "badge": "DTH",
+    "description": "Channel pack information and subscription enquiries across major direct-to-home television providers.",
     "popularBillers": [
-      "Tata Play (formerly Tata Sky)",
+      "Tata Play",
       "Airtel Digital TV",
       "Dish TV",
       "D2H",
@@ -55,109 +54,106 @@
     ],
     "requiredFields": [
       { "label": "DTH Provider", "name": "biller", "type": "select", "options": ["Tata Play", "Airtel Digital TV", "Dish TV", "D2H", "Sun Direct"] },
-      { "label": "Subscriber ID / Smart Card No.", "name": "consumerNumber", "type": "text", "placeholder": "10-11 digit Subscriber ID" }
+      { "label": "Subscriber ID", "name": "consumerNumber", "type": "text", "placeholder": "10-11 digit Subscriber ID" }
     ],
-    "turnaround": "Reactivates disconnected TV signals within 5 minutes."
+    "turnaround": "Guided assistance from our support desk."
   },
   {
     "id": "gas",
-    "title": "Piped Gas & LPG Cylinder Booking",
+    "title": "Piped Gas & LPG Services",
     "category": "Fuel & Gas",
     "icon": "flame",
-    "badge": "Official Booking",
-    "description": "Pay piped natural gas (PNG) bills or book domestic LPG cooking gas cylinder refills effortlessly.",
+    "badge": "Gas Utility",
+    "description": "Enquiry assistance for piped natural gas (PNG) billing and domestic LPG cooking gas bookings.",
     "popularBillers": [
-      "Indane Gas (Indian Oil)",
-      "Bharat Gas (BPCL)",
-      "HP Gas (HPCL)",
+      "Indane Gas",
+      "Bharat Gas",
+      "HP Gas",
       "Indraprastha Gas (IGL)",
-      "Mahanagar Gas (MGL)",
-      "Gujarat Gas"
+      "Mahanagar Gas (MGL)"
     ],
     "requiredFields": [
       { "label": "Gas Provider", "name": "biller", "type": "text", "placeholder": "e.g. Indane Gas / IGL" },
-      { "label": "Customer ID / 17-digit LPG ID", "name": "consumerNumber", "type": "text", "placeholder": "Enter registered Customer Number" }
+      { "label": "Customer ID / LPG ID", "name": "consumerNumber", "type": "text", "placeholder": "Registered Customer Number" }
     ],
-    "turnaround": "Receipt generated instantly with supplier booking ID."
+    "turnaround": "Verified support response via registered mail."
   },
   {
     "id": "water",
-    "title": "Water Board Utility Bill",
+    "title": "Water Utility Services",
     "category": "Municipal",
     "icon": "droplet",
-    "badge": "Zero Penalty",
-    "description": "Timely clearance of domestic and commercial water consumption charges across municipal corporations.",
+    "badge": "Water Boards",
+    "description": "Information and enquiry support for domestic and commercial municipal water supply billing.",
     "popularBillers": [
-      "Municipal Corporation of Bathinda / Punjab",
+      "State Water Boards",
       "Delhi Jal Board (DJB)",
-      "Bangalore Water Supply (BWSSB)",
-      "Hyderabad Metropolitan Water (HMWSSB)",
+      "BWSSB",
+      "HMWSSB",
       "Chennai Metro Water"
     ],
     "requiredFields": [
-      { "label": "Water Authority / City", "name": "biller", "type": "text", "placeholder": "e.g. Punjab Municipal Water" },
+      { "label": "Water Authority / City", "name": "biller", "type": "text", "placeholder": "e.g. Municipal Water Board" },
       { "label": "Consumer / Connection No.", "name": "consumerNumber", "type": "text", "placeholder": "Connection or Meter ID" }
     ],
-    "turnaround": "Instant municipal payment confirmation acknowledgment."
+    "turnaround": "Prompt verification and guidance."
   },
   {
     "id": "insurance",
-    "title": "Life & Health Insurance Premiums",
+    "title": "Insurance Premium Support",
     "category": "Financial Services",
     "icon": "shield",
-    "badge": "Secure Settlement",
-    "description": "Never miss a renewal date. Pay your annual or monthly life and general insurance policy installments securely.",
+    "badge": "Insurance",
+    "description": "Enquiry desk for life and general insurance policy renewal assistance and premium schedules.",
     "popularBillers": [
-      "Life Insurance Corporation of India (LIC)",
-      "HDFC Life Insurance",
-      "SBI Life Insurance",
-      "ICICI Prudential Life",
-      "Max Life Insurance",
-      "Star Health Allied Insurance"
+      "LIC of India",
+      "HDFC Life",
+      "SBI Life",
+      "ICICI Prudential",
+      "Star Health"
     ],
     "requiredFields": [
       { "label": "Insurance Company", "name": "biller", "type": "text", "placeholder": "e.g. LIC of India" },
-      { "label": "Policy Number", "name": "consumerNumber", "type": "text", "placeholder": "9-digit policy number" }
+      { "label": "Policy Number", "name": "consumerNumber", "type": "text", "placeholder": "Policy number" }
     ],
-    "turnaround": "Official premium receipt with insurer authorization."
+    "turnaround": "Dedicated callback during business hours."
   },
   {
     "id": "fastag",
-    "title": "FASTag National Toll Recharge",
+    "title": "FASTag Services",
     "category": "Mobility",
     "icon": "car",
-    "badge": "NETC Verified",
-    "description": "Recharge NETC FASTag wallet instantly for smooth highway toll plaza drive-through without stopping.",
+    "badge": "NETC",
+    "description": "Information and enquiry support for NETC FASTag wallet assistance across issuing banks.",
     "popularBillers": [
       "SBI FASTag",
       "ICICI Bank FASTag",
       "HDFC Bank FASTag",
       "IDFC First Bank FASTag",
-      "Airtel Payments Bank FASTag"
+      "Airtel Payments Bank"
     ],
     "requiredFields": [
-      { "label": "FASTag Issuing Bank", "name": "biller", "type": "text", "placeholder": "e.g. ICICI Bank" },
-      { "label": "Vehicle Registration Number", "name": "consumerNumber", "type": "text", "placeholder": "e.g. PB03AB1234" }
+      { "label": "Issuing Bank", "name": "biller", "type": "text", "placeholder": "e.g. ICICI Bank" },
+      { "label": "Vehicle Registration Number", "name": "consumerNumber", "type": "text", "placeholder": "e.g. MH12AB1234" }
     ],
-    "turnaround": "Toll tag balance updated within 2 minutes."
+    "turnaround": "Fast response from our service desk."
   },
   {
     "id": "municipal",
-    "title": "Municipal Property Tax & Challans",
+    "title": "Municipal & Civic Services",
     "category": "Civic Services",
     "icon": "landmark",
-    "badge": "Government Portal",
-    "description": "Pay local municipal taxes, property assessments, and civic fees with verifiable municipal tax challans.",
+    "badge": "Civic",
+    "description": "Guidance and enquiry assistance for municipal property assessments and civic utility schedules.",
     "popularBillers": [
-      "Maur Mandi Municipal Council",
-      "Bathinda Municipal Corporation",
-      "Ludhiana Municipal Corporation",
-      "Municipal Corporation of Delhi (MCD)"
+      "Municipal Corporations",
+      "City Councils",
+      "Civic Authorities"
     ],
     "requiredFields": [
-      { "label": "Municipality", "name": "biller", "type": "text", "placeholder": "Maur Mandi / Bathinda MC" },
-      { "label": "Property Assessment / Receipt ID", "name": "consumerNumber", "type": "text", "placeholder": "Property UID or Challan ID" }
+      { "label": "Municipality", "name": "biller", "type": "text", "placeholder": "City Municipal Corporation" },
+      { "label": "Assessment / Receipt ID", "name": "consumerNumber", "type": "text", "placeholder": "Property UID or Reference" }
     ],
-    "turnaround": "Receipt issued with government stamp & transaction token."
+    "turnaround": "Assistance provided via email or callback."
   }
 ]

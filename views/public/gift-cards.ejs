@@ -1,31 +1,23 @@
-<!-- Balaji Mobile: Gift Cards & Brand Vouchers Catalog (/gift-cards) -->
+<!-- Vouchcart: Gift Cards Catalog (/gift-cards) - Vertical Category Sidebar UI -->
 
 <div class="giftcards-page-wrap">
 
-  <!-- Hero Headline & Trust Banner Section -->
-  <section class="gc-hero-headline-section" aria-label="Gift Cards Hero">
-    <div class="container gc-hero-container">
-
-      <!-- Main Headline matching Travel_GC UI with Balaji Mobile Crimson theme -->
-      <div class="gc-hero-text-block">
-        <h1 class="gc-hero-main-title">
-          <span class="gc-hero-crimson">Unlock instant rewards</span>
-          <span class="gc-hero-black">on 200+ brands with <span class="gc-gift-word"><span class="gc-gift-icon-box"
-                aria-hidden="true"><svg class="gc-gift-icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none"
-                  stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 12 20 22 4 22 4 12" />
-                  <rect x="2" y="7" width="20" height="5" />
-                  <line x1="12" y1="22" x2="12" y2="7" />
-                  <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
-                  <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
-                </svg></span>Gift cards</span></span>
+  <!-- Clean Hero & Search Header -->
+  <section class="vc-gc-hero" aria-label="Gift Cards Header">
+    <div class="container">
+      <div class="vc-gc-hero-inner">
+        <h1 class="vc-gc-title">
+          Brand <span>Gift Cards</span> &amp; Vouchers
         </h1>
+        <p class="vc-gc-subtitle">
+          Browse digital brand vouchers organized by category. Select any brand to view denominations and submit an enquiry.
+        </p>
 
-        <!-- Interactive Brand & Category Search Bar with Dropdown -->
-        <div class="gc-search-wrapper" role="search">
+        <!-- Search Bar with Live Dropdown -->
+        <div class="gc-search-wrapper" role="search" style="margin-top: 4px; margin-bottom: 0;">
           <div class="gc-search-box" id="gc-search-box">
             <span class="gc-search-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="8"/>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"/>
               </svg>
@@ -33,8 +25,8 @@
             <input type="text"
                    id="gc-hero-search-input"
                    class="gc-search-input"
-                   placeholder="Brand or category name (e.g. Amazon, Flipkart, Zomato)"
-                   aria-label="Search brands or categories"
+                   placeholder="Search brand name (e.g. Amazon, Flipkart, Zomato)"
+                   aria-label="Search gift card brands"
                    autocomplete="off" />
             <button type="button" id="gc-search-clear-btn" class="gc-search-clear-btn" aria-label="Clear search" style="display: none;">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -44,288 +36,235 @@
             </button>
           </div>
 
-          <!-- Dropdown Results Popover matching Travel_GC UI -->
           <div id="gc-search-dropdown" class="gc-search-dropdown" style="display: none;" role="listbox" aria-label="Search results">
             <div class="gc-dropdown-header">
-              <span id="gc-dropdown-count" class="gc-dropdown-count">200+ brands</span>
+              <span id="gc-dropdown-count" class="gc-dropdown-count">Brand Directory</span>
             </div>
-            <div id="gc-dropdown-list" class="gc-dropdown-list">
-              <!-- Dynamically populated by JS -->
-            </div>
+            <div id="gc-dropdown-list" class="gc-dropdown-list"></div>
           </div>
         </div>
-
-        <!-- CTA Action Buttons -->
-        <div class="gc-hero-cta-row">
-          <button type="button" id="btn-explore-brands" class="gc-pill-btn gc-pill-btn-dark">
-            Explore brands
-          </button>
-          <button type="button" id="btn-whats-giftcard" class="gc-pill-btn gc-pill-btn-light">
-            What's a gift card?
-          </button>
-        </div>
       </div>
-
     </div>
   </section>
 
-  <!-- Horizontal Single-Line Filter Bar with Sticky Solid Header Zone -->
-  <div class="gc-sticky-header-zone">
-    <div class="container gc-filter-container">
-      <div class="gc-filter-bar-card" role="region" aria-label="Gift card category filters">
-        <div class="gc-filter-track" id="gc-filter-track" role="tablist" aria-label="Categories">
-          
-          <button type="button" role="tab" id="tab-cat-all" class="gc-filter-item is-active" data-cat="all" aria-selected="true" title="All Brands">
-            <span class="gc-filter-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
-            </span>
-            <span class="gc-filter-subtitle">Browse</span>
-          </button>
-
-          <button type="button" role="tab" id="tab-cat-hot-deals" class="gc-filter-item" data-cat="hot-deals" aria-selected="false" title="Hot Deals">
-            <span class="gc-filter-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 3z"/></svg>
-            </span>
-            <span class="gc-filter-subtitle">Hot deals</span>
-          </button>
-
-          <button type="button" role="tab" id="tab-cat-travel" class="gc-filter-item" data-cat="travel" aria-selected="false" title="Travel & Transport">
-            <span class="gc-filter-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.3c.4-.2.6-.6.5-1.1z"/></svg>
-            </span>
-            <span class="gc-filter-subtitle">Travel</span>
-          </button>
-
-          <button type="button" role="tab" id="tab-cat-hotels" class="gc-filter-item" data-cat="hotels" aria-selected="false" title="Hotels & Resorts">
-            <span class="gc-filter-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v8h4"/><path d="M18 9h2a2 2 0 0 1 2 2v11h-4"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
-            </span>
-            <span class="gc-filter-subtitle">Hotels</span>
-          </button>
-
-          <button type="button" role="tab" id="tab-cat-food" class="gc-filter-item" data-cat="food" aria-selected="false" title="Food & Dining">
-            <span class="gc-filter-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
-            </span>
-            <span class="gc-filter-subtitle">Food</span>
-          </button>
-
-          <button type="button" role="tab" id="tab-cat-groceries" class="gc-filter-item" data-cat="groceries" aria-selected="false" title="Groceries & Essentials">
-            <span class="gc-filter-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 11 4-7"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8c.9 0 1.8-.7 2-1.6l1.6-7.4"/></svg>
-            </span>
-            <span class="gc-filter-subtitle">Grocery</span>
-          </button>
-
-          <button type="button" role="tab" id="tab-cat-shopping" class="gc-filter-item" data-cat="shopping" data-voucher-tab="E-Commerce" aria-selected="false" title="E-commerce & Shopping">
-            <span class="gc-filter-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-            </span>
-            <span class="gc-filter-subtitle">E-commerce</span>
-          </button>
-
-          <button type="button" role="tab" id="tab-cat-jewellery" class="gc-filter-item" data-cat="jewellery" aria-selected="false" title="Jewellery & Luxury">
-            <span class="gc-filter-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9Z"/><path d="M11 3 8 9l4 12 4-12-3-6"/><path d="M2 9h20"/></svg>
-            </span>
-            <span class="gc-filter-subtitle">Jewellery</span>
-          </button>
-
-          <button type="button" role="tab" id="tab-cat-fashion" class="gc-filter-item" data-cat="fashion" aria-selected="false" title="Fashion & Lifestyle">
-            <span class="gc-filter-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 16 10-6 10 6v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><circle cx="12" cy="7" r="3"/><path d="M12 4a3 3 0 0 0-3 3"/></svg>
-            </span>
-            <span class="gc-filter-subtitle">Fashion</span>
-          </button>
-
-          <button type="button" role="tab" id="tab-cat-electronics" class="gc-filter-item" data-cat="electronics" aria-selected="false" title="Electronics & Gadgets">
-            <span class="gc-filter-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
-            </span>
-            <span class="gc-filter-subtitle">Electronics</span>
-          </button>
-
-          <button type="button" role="tab" id="tab-cat-entertainment" class="gc-filter-item" data-cat="entertainment" aria-selected="false" title="Entertainment & Gaming">
-            <span class="gc-filter-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m3 9 2.4-6"/><path d="m6.6 3 3 6"/><path d="m10.2 3 3 6"/><path d="m13.8 3 3 6"/><path d="m17.4 3 2.6 5.4"/><path d="M3 9h18"/></svg>
-            </span>
-            <span class="gc-filter-subtitle">Entertainment</span>
-          </button>
-
-          <button type="button" role="tab" id="tab-cat-wellness" class="gc-filter-item" data-cat="wellness" aria-selected="false" title="Beauty & Wellness">
-            <span class="gc-filter-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
-            </span>
-            <span class="gc-filter-subtitle">Beauty</span>
-          </button>
-
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Popular Brands Section Divider -->
-  <div class="container" id="brands-grid-anchor">
-    <div class="gc-popular-divider">
-      <span class="gc-popular-divider-line"></span>
-      <span id="gc-popular-divider-title" class="gc-popular-divider-title">POPULAR BRANDS</span>
-      <span class="gc-popular-divider-line"></span>
-    </div>
-  </div>
-
-  <!-- Cards Grid Area -->
-  <main class="giftcards-page-container container" id="giftcards-main">
-    <div class="tab-swap-container">
-      <div id="giftcards-grid" class="giftcards-square-grid">
-
-        <!-- Standard Brand Tiles (206 Authentic Cards) -->
-        <% 
-          const safeCards = (typeof giftCards !== 'undefined' && Array.isArray(giftCards)) ? giftCards : ((typeof vouchers !== 'undefined' && Array.isArray(vouchers)) ? vouchers : []);
-          safeCards.forEach(function(card, idx) { 
-        %>
-          <% 
-            const imgPath = card.image ? card.image.replace(/^public\//, '/') : '';
-            const isAmazon = (card.name || '').toLowerCase().includes('amazon');
-            const isFlipkart = (card.name || '').toLowerCase().includes('flipkart');
-          %>
-          <a href="/gift-cards/<%= card.slug %>"
-             class="giftcard-square-tile"
-             data-slug="<%= card.slug %>"
-             data-name="<%= card.name %>"
-             data-category="<%= card.categorySlug %>"
-             data-voucher-tab="<%= card.categorySlug === 'shopping' ? 'E-Commerce' : card.categorySlug %>"
-             aria-label="<%= card.name %> gift card">
-            <div class="giftcard-square-frame">
-              <% if (imgPath) { %>
-                <img src="<%= imgPath %>" class="giftcard-square-img" alt="<%= card.name %> gift card" loading="lazy" decoding="async" />
-              <% } else { %>
-                <div class="giftcard-square-fallback">
-                  <span class="gc-fallback-name"><%= card.name %></span>
-                </div>
-              <% } %>
-            </div>
-            <span class="giftcard-brand-name">
-              <%= card.name %>
-              <% if (isFlipkart) { %><span class="sr-only">Flipkart Digital Voucher</span><% } %>
-              <% if (isAmazon && !card.name.includes('Pay')) { %><span class="sr-only">Amazon Pay Gift Card</span><% } %>
-            </span>
-          </a>
-        <% }); %>
-
-        <!-- Extra Dashed Tile in specific categories ("Need another brand?") -->
-        <div id="gc-dashed-tile" class="giftcard-square-tile giftcard-square-tile-dashed"
-             role="button" tabindex="0" aria-label="Request another brand"
-             data-enquiry-trigger
-             data-type="voucher"
-             data-title="Custom Brand Voucher Request"
-             data-brand="Custom Brand"
-             style="display: none;">
-          <div class="giftcard-square-frame giftcard-dashed-frame">
-            <div class="gc-dashed-content">
-              <span class="gc-dashed-icon" aria-hidden="true">+</span>
-              <span class="gc-dashed-title">Need another brand?</span>
-              <span class="gc-dashed-sub">Request it</span>
-            </div>
-          </div>
-          <span class="giftcard-brand-name">Custom Request</span>
-        </div>
-
-      </div>
-
-      <!-- Empty State for Search -->
-      <div id="gc-empty-state" class="card" style="display: none; text-align: center; max-width: 480px; margin: 40px auto; padding: 36px 20px;">
-        <h3 style="margin-bottom: 8px; font-family: var(--font-display);">No brands found</h3>
-        <p style="color: var(--color-ink-soft); font-size: 14px; margin-bottom: 16px;">
-          We couldn't find any gift card matching your search.
-        </p>
-        <button type="button" id="btn-reset-gc-search" class="btn btn--secondary">
-          Browse all brands
-        </button>
-      </div>
-
-    </div>
-  </main>
-
-  <!-- Educational "What's a gift card?" Modal -->
-  <div id="gc-info-modal-backdrop" class="gc-info-modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="wg-modal-title">
-    <div class="gc-info-modal-dialog">
-      <div class="gc-info-modal-header">
-        <div class="gc-info-modal-header-text">
-          <span class="badge badge--crimson" style="margin-bottom: 4px; font-size: 11px;">QUICK GUIDE</span>
-          <h2 id="wg-modal-title" class="gc-info-modal-title" style="font-family: var(--font-display); font-size: 22px; color: var(--color-ink); margin: 4px 0 0 0;">What is a Gift Card?</h2>
-        </div>
-        <button type="button" id="btn-close-info-modal" class="modal-close-btn" aria-label="Close dialog">&times;</button>
-      </div>
-      <div class="gc-info-modal-body" style="padding-top: 14px;">
-        <p class="gc-info-desc" style="color: var(--color-ink-soft); font-size: 14px; line-height: 1.5; margin-bottom: 20px;">
-          A digital gift card is an electronic prepaid brand voucher. It gives you instant access to spend value at your favourite brand outlets or online stores with guaranteed instant rewards.
-        </p>
-
-        <div class="gc-info-features-grid">
-          <div class="gc-info-feat">
-            <div class="gc-feat-icon-box gc-feat-zap">⚡</div>
-            <div class="gc-feat-content">
-              <h4 class="gc-feat-heading" style="font-size: 14px; font-weight: 700; color: var(--color-ink); margin-bottom: 2px;">Instant E-Delivery</h4>
-              <p class="gc-feat-text" style="font-size: 12.5px; color: var(--color-ink-soft); margin: 0; line-height: 1.4;">Get your voucher code &amp; PIN delivered to your screen, WhatsApp, and email within seconds.</p>
-            </div>
-          </div>
-          <div class="gc-info-feat">
-            <div class="gc-feat-icon-box gc-feat-save">💰</div>
-            <div class="gc-feat-content">
-              <h4 class="gc-feat-heading" style="font-size: 14px; font-weight: 700; color: var(--color-ink); margin-bottom: 2px;">Guaranteed Rewards &amp; Perks</h4>
-              <p class="gc-feat-text" style="font-size: 12.5px; color: var(--color-ink-soft); margin: 0; line-height: 1.4;">Enjoy exclusive upfront value and perks on 200+ top retail, dining, travel, and shopping brands.</p>
-            </div>
-          </div>
-          <div class="gc-info-feat">
-            <div class="gc-feat-icon-box gc-feat-store">🏬</div>
-            <div class="gc-feat-content">
-              <h4 class="gc-feat-heading" style="font-size: 14px; font-weight: 700; color: var(--color-ink); margin-bottom: 2px;">Online &amp; In-Store</h4>
-              <p class="gc-feat-text" style="font-size: 12.5px; color: var(--color-ink-soft); margin: 0; line-height: 1.4;">Apply voucher codes easily at checkout pages online, or show them at cash registers in retail stores.</p>
-            </div>
-          </div>
-          <div class="gc-info-feat">
-            <div class="gc-feat-icon-box gc-feat-shield">🛡️</div>
-            <div class="gc-feat-content">
-              <h4 class="gc-feat-heading" style="font-size: 14px; font-weight: 700; color: var(--color-ink); margin-bottom: 2px;">100% Genuine &amp; Safe</h4>
-              <p class="gc-feat-text" style="font-size: 12.5px; color: var(--color-ink-soft); margin: 0; line-height: 1.4;">Directly sourced through verified brand partners with full validity, zero hidden fees, and complete security.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="gc-info-modal-footer" style="padding-top: 16px; border-top: 1px solid var(--color-line); margin-top: 16px; text-align: right;">
-        <button type="button" id="btn-info-explore" class="btn btn--primary" style="font-weight: 700;">
-          Explore 200+ Brands &rsaquo;
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Corporate Bulk Gifting Banner (Balaji Mobile Editorial Theme) -->
-  <section style="padding: var(--space-10) 0 var(--space-16) 0; background: var(--color-bg-alt); border-top: 1px solid var(--color-line);">
+  <!-- 2-Column Workspace: Vertical Left Category Sidebar + Right Brand Grid -->
+  <section class="vc-gc-workspace" id="brands-grid-anchor">
     <div class="container">
-      <div class="card reveal" style="max-width: 820px; margin: 0 auto; padding: clamp(24px, 4vw, 36px); text-align: center; border: 1.5px solid var(--color-line); box-shadow: var(--shadow-sm);">
-        <span class="badge badge--crimson" style="margin-bottom: var(--space-2);">Corporate &amp; Festive Gifting</span>
-        <h2 style="font-family: var(--font-display); font-size: var(--text-2xl); margin-bottom: var(--space-2); color: var(--color-ink);">Bulk Gifting for Businesses &amp; Organizations</h2>
-        <p style="color: var(--color-ink-soft); max-width: 620px; margin: 0 auto var(--space-5) auto; font-size: var(--text-sm); line-height: var(--leading-normal);">
-          Looking for festive Diwali bonuses, client appreciation vouchers, or employee reward programs? श्री Bala Ji Mobile provides bulk voucher procurement across all 200+ brands with custom denominations and official GST invoicing.
-        </p>
+      <div class="vc-gc-layout">
 
-        <button
-          type="button"
-          class="btn btn--primary btn--lg"
-          data-enquiry-trigger
-          data-type="voucher"
-          data-title="Corporate Bulk Gifting Order"
-          data-brand="Multi-Brand Corporate">
-          Submit Corporate Bulk Enquiry &rarr;
-        </button>
+        <!-- Vertical Left Category Sidebar -->
+        <aside class="vc-gc-sidebar" aria-label="Gift card categories">
+          <h2 class="vc-gc-sidebar-title">Categories</h2>
+
+          <div class="vc-gc-cat-nav" id="gc-filter-track" role="tablist" aria-orientation="vertical" aria-label="Gift card category filters">
+            <button type="button" role="tab" id="tab-cat-all" class="vc-gc-cat-btn is-active" data-cat="all" aria-selected="true">
+              <span class="vc-gc-cat-btn-left">
+                <span class="vc-gc-cat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+                </span>
+                <span class="vc-gc-cat-label">All Brands</span>
+              </span>
+            </button>
+
+            <button type="button" role="tab" id="tab-cat-hot-deals" class="vc-gc-cat-btn" data-cat="hot-deals" aria-selected="false">
+              <span class="vc-gc-cat-btn-left">
+                <span class="vc-gc-cat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </span>
+                <span class="vc-gc-cat-label">Featured</span>
+              </span>
+            </button>
+
+            <button type="button" role="tab" id="tab-cat-shopping" class="vc-gc-cat-btn" data-cat="shopping" data-voucher-tab="E-Commerce" aria-selected="false">
+              <span class="vc-gc-cat-btn-left">
+                <span class="vc-gc-cat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                </span>
+                <span class="vc-gc-cat-label">E-Commerce</span>
+              </span>
+            </button>
+
+            <button type="button" role="tab" id="tab-cat-travel" class="vc-gc-cat-btn" data-cat="travel" aria-selected="false">
+              <span class="vc-gc-cat-btn-left">
+                <span class="vc-gc-cat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.3c.4-.2.6-.6.5-1.1z"/></svg>
+                </span>
+                <span class="vc-gc-cat-label">Travel &amp; Stay</span>
+              </span>
+            </button>
+
+            <button type="button" role="tab" id="tab-cat-hotels" class="vc-gc-cat-btn" data-cat="hotels" aria-selected="false">
+              <span class="vc-gc-cat-btn-left">
+                <span class="vc-gc-cat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v8h4"/><path d="M18 9h2a2 2 0 0 1 2 2v11h-4"/></svg>
+                </span>
+                <span class="vc-gc-cat-label">Hotels</span>
+              </span>
+            </button>
+
+            <button type="button" role="tab" id="tab-cat-food" class="vc-gc-cat-btn" data-cat="food" aria-selected="false">
+              <span class="vc-gc-cat-btn-left">
+                <span class="vc-gc-cat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg>
+                </span>
+                <span class="vc-gc-cat-label">Food &amp; Dining</span>
+              </span>
+            </button>
+
+            <button type="button" role="tab" id="tab-cat-groceries" class="vc-gc-cat-btn" data-cat="groceries" aria-selected="false">
+              <span class="vc-gc-cat-btn-left">
+                <span class="vc-gc-cat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 11 4-7"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8c.9 0 1.8-.7 2-1.6l1.6-7.4"/></svg>
+                </span>
+                <span class="vc-gc-cat-label">Groceries</span>
+              </span>
+            </button>
+
+            <button type="button" role="tab" id="tab-cat-fashion" class="vc-gc-cat-btn" data-cat="fashion" aria-selected="false">
+              <span class="vc-gc-cat-btn-left">
+                <span class="vc-gc-cat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+                </span>
+                <span class="vc-gc-cat-label">Fashion</span>
+              </span>
+            </button>
+
+            <button type="button" role="tab" id="tab-cat-jewellery" class="vc-gc-cat-btn" data-cat="jewellery" aria-selected="false">
+              <span class="vc-gc-cat-btn-left">
+                <span class="vc-gc-cat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9Z"/><path d="M2 9h20"/></svg>
+                </span>
+                <span class="vc-gc-cat-label">Jewellery</span>
+              </span>
+            </button>
+
+            <button type="button" role="tab" id="tab-cat-electronics" class="vc-gc-cat-btn" data-cat="electronics" aria-selected="false">
+              <span class="vc-gc-cat-btn-left">
+                <span class="vc-gc-cat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+                </span>
+                <span class="vc-gc-cat-label">Electronics</span>
+              </span>
+            </button>
+
+            <button type="button" role="tab" id="tab-cat-entertainment" class="vc-gc-cat-btn" data-cat="entertainment" aria-selected="false">
+              <span class="vc-gc-cat-btn-left">
+                <span class="vc-gc-cat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/></svg>
+                </span>
+                <span class="vc-gc-cat-label">Entertainment</span>
+              </span>
+            </button>
+
+            <button type="button" role="tab" id="tab-cat-wellness" class="vc-gc-cat-btn" data-cat="wellness" aria-selected="false">
+              <span class="vc-gc-cat-btn-left">
+                <span class="vc-gc-cat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+                </span>
+                <span class="vc-gc-cat-label">Beauty &amp; Wellness</span>
+              </span>
+            </button>
+
+            <button type="button" role="tab" id="tab-cat-home" class="vc-gc-cat-btn" data-cat="home" aria-selected="false">
+              <span class="vc-gc-cat-btn-left">
+                <span class="vc-gc-cat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                </span>
+                <span class="vc-gc-cat-label">Home &amp; Living</span>
+              </span>
+            </button>
+          </div>
+
+          <hr class="vc-sidebar-divider">
+
+          <div style="padding: 12px; border-radius: var(--radius-md); background: rgba(230, 245, 253, 0.7); border: 1px solid rgba(3, 121, 193, 0.16);">
+            <strong style="display: block; font-size: 0.84rem; color: var(--color-ink); margin-bottom: 4px;">Bulk &amp; Corporate Orders</strong>
+            <p style="font-size: 0.76rem; color: var(--color-ink-soft); margin-bottom: 10px; line-height: 1.4;">
+              Need multi-brand vouchers for teams or events?
+            </p>
+            <button
+              type="button"
+              class="btn btn--primary btn--sm"
+              style="width: 100%;"
+              data-enquiry-trigger
+              data-type="voucher"
+              data-title="Corporate Bulk Voucher Enquiry"
+              data-brand="Multi-Brand Corporate">
+              Enquire Now
+            </button>
+          </div>
+        </aside>
+
+        <!-- Right Main Content Area -->
+        <main id="giftcards-main">
+          <div class="vc-gc-main-header">
+            <h2 id="gc-popular-divider-title" class="vc-gc-active-heading">All Brands</h2>
+            <span id="gc-visible-count" class="vc-gc-active-count"></span>
+          </div>
+
+          <div class="tab-swap-container">
+            <div id="giftcards-grid" class="giftcards-square-grid">
+              <%
+                const safeCards = (typeof giftCards !== 'undefined' && Array.isArray(giftCards)) ? giftCards : ((typeof vouchers !== 'undefined' && Array.isArray(vouchers)) ? vouchers : []);
+                safeCards.forEach(function(card) {
+                  const imgPath = card.image ? card.image.replace(/^public\//, '/') : '';
+              %>
+                <a href="/gift-cards/<%= card.slug %>"
+                   class="giftcard-square-tile"
+                   data-slug="<%= card.slug %>"
+                   data-name="<%= card.name %>"
+                   data-category="<%= card.categorySlug %>"
+                   data-voucher-tab="<%= card.categorySlug === 'shopping' ? 'E-Commerce' : card.categorySlug %>"
+                   aria-label="<%= card.name %> gift card">
+                  <div class="giftcard-square-frame">
+                    <% if (imgPath) { %>
+                      <img src="<%= imgPath %>" class="giftcard-square-img" alt="<%= card.name %> gift card" loading="lazy" decoding="async" />
+                    <% } else { %>
+                      <div class="giftcard-square-fallback">
+                        <span class="gc-fallback-name"><%= card.name %></span>
+                      </div>
+                    <% } %>
+                  </div>
+                  <span class="giftcard-brand-name"><%= card.name %></span>
+                </a>
+              <% }); %>
+
+              <div id="gc-dashed-tile" class="giftcard-square-tile giftcard-square-tile-dashed"
+                   role="button" tabindex="0" aria-label="Request another brand"
+                   data-enquiry-trigger
+                   data-type="voucher"
+                   data-title="Custom Brand Voucher Enquiry"
+                   data-brand="Custom Brand"
+                   style="display: none;">
+                <div class="giftcard-square-frame giftcard-dashed-frame">
+                  <div class="gc-dashed-content">
+                    <span class="gc-dashed-icon" aria-hidden="true">+</span>
+                    <span class="gc-dashed-title">Other Brand</span>
+                    <span class="gc-dashed-sub">Enquire</span>
+                  </div>
+                </div>
+                <span class="giftcard-brand-name">Custom Request</span>
+              </div>
+            </div>
+
+            <div id="gc-empty-state" class="card" style="display: none; text-align: center; max-width: 480px; margin: 40px auto; padding: 36px 20px;">
+              <h3 style="margin-bottom: 8px;">No Brands Found</h3>
+              <p style="color: var(--color-ink-soft); font-size: 14px; margin-bottom: 16px;">
+                We couldn't find any gift card matching your filter.
+              </p>
+              <button type="button" id="btn-reset-gc-search" class="btn btn--secondary">
+                Browse All Brands
+              </button>
+            </div>
+          </div>
+        </main>
+
       </div>
     </div>
   </section>
 
 </div>
 
-<!-- Embed cards JSON for fast client search & tab switching -->
 <script id="gc-cards-data" type="application/json">
   <%- JSON.stringify((safeCards || []).map(function(c) {
     return {

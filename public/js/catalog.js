@@ -1,6 +1,5 @@
 /**
- * Balaji Mobile - Catalog Filtering & Interactive Enquiry Engine
- * Pure vanilla JavaScript with zero dependencies.
+ * Vouchcart - Catalog Filtering, View Switcher & Interactive Enquiry Engine
  */
 
 (function () {
@@ -21,55 +20,42 @@
 
     if (!modal || !form) return;
 
-    // Close Modal on any [data-modal-close] click (Cancel button, (X) button, Done button)
     document.addEventListener('click', function (e) {
       const closeBtn = e.target.closest('[data-modal-close]');
       if (!closeBtn) return;
       e.preventDefault();
-      if (typeof modal.close === 'function') {
-        modal.close();
-      }
+      if (typeof modal.close === 'function') modal.close();
     });
 
-    // Close Modal on Backdrop Click
     modal.addEventListener('click', function (e) {
-      if (e.target === modal && typeof modal.close === 'function') {
-        modal.close();
-      }
+      if (e.target === modal && typeof modal.close === 'function') modal.close();
     });
 
-    // Close Modal on Escape Key
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && modal.open && typeof modal.close === 'function') {
-        modal.close();
-      }
+      if (e.key === 'Escape' && modal.open && typeof modal.close === 'function') modal.close();
     });
 
-    // Open Modal from any element marked with [data-enquiry-trigger]
     document.addEventListener('click', function (e) {
       const trigger = e.target.closest('[data-enquiry-trigger]');
       if (!trigger) return;
 
       const type = trigger.getAttribute('data-type') || 'general';
-      const title = trigger.getAttribute('data-title') || 'श्री Bala Ji Mobile Service';
+      const title = trigger.getAttribute('data-title') || 'Vouchcart Enquiry';
       const brand = trigger.getAttribute('data-brand') || '';
       const itemId = trigger.getAttribute('data-id') || '';
 
-      // Reset Form State
       form.reset();
       formView.style.display = 'block';
       successView.style.display = 'none';
-      submitError.style.display = 'none';
+      if (submitError) submitError.style.display = 'none';
       submitBtn.disabled = false;
-      submitBtn.innerText = 'Submit Enquiry & Request Call';
+      submitBtn.innerText = 'Submit Enquiry';
 
-      // Set Hidden Values
       document.getElementById('enquiry-type').value = type;
       document.getElementById('enquiry-item-id').value = itemId;
       document.getElementById('enquiry-item-title').value = title;
       document.getElementById('enquiry-brand').value = brand;
 
-      // Update Modal Header & Banner
       const modalEyebrow = document.getElementById('modal-eyebrow');
       const modalTitle = document.getElementById('enquiry-modal-title');
       const bannerTitle = document.getElementById('modal-banner-title');
@@ -77,7 +63,6 @@
 
       bannerTitle.innerText = title;
 
-      // Dynamic Section Toggles
       const itemBanner = document.getElementById('modal-item-banner');
       const mobileFields = document.getElementById('mobile-specific-fields');
       const utilityFields = document.getElementById('utility-specific-fields');
@@ -90,12 +75,11 @@
       if (voucherFields) voucherFields.style.display = 'none';
 
       if (type === 'mobile') {
-        modalEyebrow.innerText = 'B2B Handset Enquiry';
-        modalTitle.innerText = 'Enquire for ' + title;
-        bannerSubtitle.innerText = 'Brand: ' + (brand || 'Handset') + ' · Direct Dealer Pricing · Maur Mandi';
+        modalEyebrow.innerText = 'Smartphone Enquiry';
+        modalTitle.innerText = title;
+        bannerSubtitle.innerText = (brand ? 'Brand: ' + brand + ' · ' : '') + 'Direct Enquiry to Registered Mail';
         if (mobileFields) mobileFields.style.display = 'block';
 
-        // Populate Variants WITHOUT Prices
         const variantSelect = document.getElementById('modal-variant-select');
         if (variantSelect) {
           variantSelect.innerHTML = '';
@@ -116,17 +100,16 @@
           }
         }
       } else if (type === 'utility') {
-        modalEyebrow.innerText = 'Utility Bill Settlement';
+        modalEyebrow.innerText = 'Utility Service Enquiry';
         modalTitle.innerText = title;
-        bannerSubtitle.innerText = 'Provider: ' + (brand || 'National Biller') + ' · Instant Receipt';
+        bannerSubtitle.innerText = 'Provider: ' + (brand || 'Utility Board') + ' · Information & Support';
         if (utilityFields) utilityFields.style.display = 'block';
       } else if (type === 'voucher') {
-        modalEyebrow.innerText = 'Brand Gift Card';
-        modalTitle.innerText = 'Order ' + title;
+        modalEyebrow.innerText = 'Brand Gift Card Enquiry';
+        modalTitle.innerText = title;
         if (itemBanner) itemBanner.style.display = 'none';
         if (voucherFields) voucherFields.style.display = 'block';
 
-        // Populate Denominations
         const denomSelect = document.getElementById('modal-denomination-select');
         if (denomSelect) {
           denomSelect.innerHTML = '';
@@ -142,28 +125,29 @@
               denomSelect.appendChild(opt);
             });
           } else {
-            denomSelect.innerHTML = '<option value="1000">₹1,000</option>';
+            ['500', '1000', '2000', '5000'].forEach(function (d) {
+              const opt = document.createElement('option');
+              opt.value = d;
+              opt.innerText = '₹' + Number(d).toLocaleString('en-IN');
+              denomSelect.appendChild(opt);
+            });
           }
 
           const selectedAmt = trigger.getAttribute('data-selected-amount');
-          if (selectedAmt) {
-            denomSelect.value = selectedAmt;
-          }
+          if (selectedAmt) denomSelect.value = selectedAmt;
         }
       } else {
-        modalEyebrow.innerText = 'Customer Desk';
-        modalTitle.innerText = 'General Store Enquiry';
-        bannerSubtitle.innerText = 'श्री Bala Ji Mobile Showroom · Maur Mandi';
+        modalEyebrow.innerText = 'General Enquiry';
+        modalTitle.innerText = 'Submit Enquiry';
+        bannerSubtitle.innerText = 'Vouchcart Enquiry Desk';
       }
 
-      // Show Modal
       if (typeof modal.showModal === 'function') {
         modal.showModal();
         modal._triggerElement = trigger;
       }
     });
 
-    // Handle Form Submission
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
 
@@ -175,7 +159,6 @@
       const phoneError = document.getElementById('phone-error');
       const consentError = document.getElementById('consent-error');
 
-      // Clear Errors
       if (nameError) nameError.style.display = 'none';
       if (phoneError) phoneError.style.display = 'none';
       if (consentError) consentError.style.display = 'none';
@@ -203,9 +186,8 @@
 
       if (!isValid) return;
 
-      // Submit Payload
       submitBtn.disabled = true;
-      submitBtn.innerText = 'Submitting Request...';
+      submitBtn.innerText = 'Submitting...';
 
       const formData = new FormData(form);
       const payload = Object.fromEntries(formData.entries());
@@ -226,144 +208,154 @@
         if (response.ok && data.success) {
           formView.style.display = 'none';
           successView.style.display = 'block';
-          if (successRef) successRef.innerText = data.reference || 'BM-REQ-SUCCESS';
+          if (successRef) successRef.innerText = data.reference || 'VC-REQ-CONFIRMED';
         } else {
           throw new Error(data.message || 'Server returned an error.');
         }
       } catch (err) {
         submitBtn.disabled = false;
-        submitBtn.innerText = 'Submit Enquiry & Request Call';
+        submitBtn.innerText = 'Submit Enquiry';
         if (submitError) submitError.style.display = 'flex';
-        if (submitErrorMsg) submitErrorMsg.innerText = 'Unable to send enquiry right now. Please call us directly at 94170-24178.';
+        if (submitErrorMsg) submitErrorMsg.innerText = err.message || 'Unable to submit enquiry right now. Please try again.';
       }
     });
   }
 
   // =========================================================================
-  // 2. Mobile Catalog Filter & Search Controller (/mobile)
+  // 2. SS Mobile-Inspired Catalog Controller (/mobile)
   // =========================================================================
   function initMobileCatalog() {
     const catalogGrid = document.getElementById('mobile-catalog-grid');
     if (!catalogGrid) return;
 
-    const brandButtons = document.querySelectorAll('[data-brand-filter]');
+    const brandCheckboxes = Array.from(document.querySelectorAll('.vc-brand-checkbox'));
     const sortSelect = document.getElementById('sort-filter');
     const searchInput = document.getElementById('catalog-search');
-    const cards = Array.from(catalogGrid.querySelectorAll('.b2b-phone-card, .phone-card'));
+    const cards = Array.from(catalogGrid.querySelectorAll('.vc-phone-card'));
     const emptyState = document.getElementById('catalog-empty-state');
     const countBadge = document.getElementById('catalog-count-badge');
+    const clearBtn = document.getElementById('vc-clear-filters');
+    const resetBtn = document.getElementById('catalog-reset-btn');
+    const accordionBtn = document.getElementById('vc-mobiles-accordion-btn');
+    const accordionBody = document.getElementById('vc-mobiles-accordion-body');
+    const gridViewBtn = document.getElementById('view-grid-btn');
+    const listViewBtn = document.getElementById('view-list-btn');
 
-    let activeBrand = 'all';
+    // Accordion Toggle
+    if (accordionBtn && accordionBody) {
+      accordionBtn.addEventListener('click', function () {
+        const expanded = accordionBtn.getAttribute('aria-expanded') === 'true';
+        accordionBtn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        accordionBody.style.display = expanded ? 'none' : 'block';
+      });
+    }
+
+    // Grid / List View Switcher
+    if (gridViewBtn && listViewBtn) {
+      gridViewBtn.addEventListener('click', function () {
+        catalogGrid.classList.remove('is-list-view');
+        gridViewBtn.classList.add('is-active');
+        listViewBtn.classList.remove('is-active');
+      });
+      listViewBtn.addEventListener('click', function () {
+        catalogGrid.classList.add('is-list-view');
+        listViewBtn.classList.add('is-active');
+        gridViewBtn.classList.remove('is-active');
+      });
+    }
+
+    // Card Image Thumbnail Switcher
+    catalogGrid.addEventListener('click', function (e) {
+      const dot = e.target.closest('.vc-thumb-dot');
+      if (!dot) return;
+      const card = dot.closest('.vc-phone-card');
+      const img = card ? card.querySelector('.vc-phone-img') : null;
+      const src = dot.getAttribute('data-thumb-src');
+      if (img && src) {
+        img.src = src;
+        card.querySelectorAll('.vc-thumb-dot').forEach(d => d.classList.remove('is-active'));
+        dot.classList.add('is-active');
+      }
+    });
 
     function filterAndSortCards() {
       const searchTerm = (searchInput ? searchInput.value : '').toLowerCase().trim();
       const sortValue = sortSelect ? sortSelect.value : 'popular';
+      const selectedBrands = brandCheckboxes
+        .filter(cb => cb.checked)
+        .map(cb => cb.value.toLowerCase().trim());
 
       let visibleCount = 0;
 
       cards.forEach(function (card) {
         const brand = (card.getAttribute('data-brand') || '').toLowerCase().trim();
         const model = (card.getAttribute('data-model') || '').toLowerCase().trim();
-        const text = (brand + ' ' + model).toLowerCase();
+        const text = brand + ' ' + model;
 
-        // Exact Brand Match (or all)
-        const targetBrand = activeBrand.toLowerCase().trim();
-        const matchesBrand = targetBrand === 'all' || brand === targetBrand;
-
-        // Search Match
+        const matchesBrand = selectedBrands.length === 0 || selectedBrands.includes(brand);
         const matchesSearch = !searchTerm || text.includes(searchTerm);
 
         const isVisible = matchesBrand && matchesSearch;
-        if (isVisible) {
-          card.classList.remove('is-hidden');
-          card.style.display = 'flex';
-          visibleCount++;
-        } else {
-          card.classList.add('is-hidden');
-          card.style.display = 'none';
-        }
+        card.style.display = isVisible ? 'flex' : 'none';
+        if (isVisible) visibleCount++;
       });
 
-      // Sorting
-      const visibleCards = cards.filter(c => !c.classList.contains('is-hidden'));
+      const visibleCards = cards.filter(c => c.style.display !== 'none');
       if (sortValue === 'model-asc') {
         visibleCards.sort((a, b) => (a.getAttribute('data-model') || '').localeCompare(b.getAttribute('data-model') || ''));
+      } else if (sortValue === 'model-desc') {
+        visibleCards.sort((a, b) => (b.getAttribute('data-model') || '').localeCompare(a.getAttribute('data-model') || ''));
       } else if (sortValue === 'brand-asc') {
         visibleCards.sort((a, b) => (a.getAttribute('data-brand') || '').localeCompare(b.getAttribute('data-brand') || ''));
       }
       visibleCards.forEach(card => catalogGrid.appendChild(card));
 
-      // Empty State & Count Badge
-      if (emptyState) {
-        emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
-      }
+      if (emptyState) emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
       if (countBadge) {
-        countBadge.innerText = visibleCount + ' Handsets Available';
+        const activeNames = brandCheckboxes.filter(cb => cb.checked).map(cb => cb.value);
+        if (searchTerm) {
+          countBadge.innerText = 'Search: "' + searchInput.value.trim() + '"';
+        } else if (activeNames.length > 0) {
+          countBadge.innerText = 'Brand: ' + activeNames.join(', ');
+        } else {
+          countBadge.innerText = 'All Mobile Phones';
+        }
       }
     }
 
-    // Bind Brand Tabs
-    brandButtons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        brandButtons.forEach(b => {
-          b.classList.remove('is-active', 'btn--primary');
-          b.classList.add('btn--secondary');
-          b.setAttribute('aria-selected', 'false');
-        });
-        btn.classList.add('is-active', 'btn--primary');
-        btn.classList.remove('btn--secondary');
-        btn.setAttribute('aria-selected', 'true');
-        activeBrand = btn.getAttribute('data-brand-filter');
-        filterAndSortCards();
-      });
-    });
-
+    brandCheckboxes.forEach(cb => cb.addEventListener('change', filterAndSortCards));
     if (sortSelect) sortSelect.addEventListener('change', filterAndSortCards);
     if (searchInput) searchInput.addEventListener('input', filterAndSortCards);
 
-    const resetBtn = document.getElementById('catalog-reset-btn');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', function () {
-        if (searchInput) searchInput.value = '';
-        if (sortSelect) sortSelect.value = 'popular';
-        const allBtn = document.querySelector('[data-brand-filter="all"]');
-        if (allBtn) allBtn.click();
+    function resetAllFilters() {
+      if (searchInput) searchInput.value = '';
+      if (sortSelect) sortSelect.value = 'popular';
+      brandCheckboxes.forEach(cb => { cb.checked = false; });
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', '/mobile');
+      }
+      filterAndSortCards();
+    }
+
+    if (clearBtn) clearBtn.addEventListener('click', resetAllFilters);
+    if (resetBtn) resetBtn.addEventListener('click', resetAllFilters);
+
+    // Pre-select brand from URL query (?brand=Apple)
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialBrand = urlParams.get('brand');
+    if (initialBrand) {
+      brandCheckboxes.forEach(cb => {
+        if (cb.value.toLowerCase() === initialBrand.toLowerCase()) {
+          cb.checked = true;
+        }
       });
     }
+
+    filterAndSortCards();
   }
 
-  // =========================================================================
-  // 3. Gift Cards Category Tabs Controller (/gift-cards)
-  // =========================================================================
-  function initVoucherCatalog() {
-    const voucherGrid = document.getElementById('voucher-catalog-grid');
-    if (!voucherGrid) return;
-
-    const tabButtons = document.querySelectorAll('[data-voucher-tab]');
-    const cards = voucherGrid.querySelectorAll('.voucher-card');
-
-    tabButtons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        tabButtons.forEach(b => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-
-        const targetCat = btn.getAttribute('data-voucher-tab');
-        cards.forEach(function (card) {
-          const cardCat = card.getAttribute('data-category');
-          if (targetCat === 'all' || cardCat === targetCat) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
-        });
-      });
-    });
-  }
-
-  // Initialize on DOM Ready
   document.addEventListener('DOMContentLoaded', function () {
     initEnquiryModal();
     initMobileCatalog();
-    initVoucherCatalog();
   });
 })();

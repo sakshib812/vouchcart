@@ -1,6 +1,5 @@
 /**
- * Balaji Mobile - Gift Cards Catalog Interactive Controller
- * Pure vanilla JavaScript with zero framework dependencies.
+ * Vouchcart - Gift Cards Vertical Sidebar & Search Controller
  */
 
 (function () {
@@ -17,18 +16,10 @@
     const emptyState = document.getElementById('gc-empty-state');
     const dashedTile = document.getElementById('gc-dashed-tile');
     const dividerTitle = document.getElementById('gc-popular-divider-title');
-    const filterTrack = document.getElementById('gc-filter-track');
-    const filterTabs = document.querySelectorAll('.gc-filter-item');
-    const exploreBtn = document.getElementById('btn-explore-brands');
+    const visibleCountEl = document.getElementById('gc-visible-count');
+    const filterTabs = document.querySelectorAll('.vc-gc-cat-btn');
     const resetSearchBtn = document.getElementById('btn-reset-gc-search');
 
-    // Educational Modal Elements
-    const infoModalBackdrop = document.getElementById('gc-info-modal-backdrop');
-    const btnWhatsGiftCard = document.getElementById('btn-whats-giftcard');
-    const btnCloseInfoModal = document.getElementById('btn-close-info-modal');
-    const btnInfoExplore = document.getElementById('btn-info-explore');
-
-    // Parse Cards Data
     let allCards = [];
     const dataEl = document.getElementById('gc-cards-data');
     if (dataEl) {
@@ -40,25 +31,22 @@
     }
 
     const cardTiles = Array.from(grid ? grid.querySelectorAll('.giftcard-square-tile:not(.giftcard-square-tile-dashed)') : []);
-
     let activeCategory = 'all';
 
-    // -----------------------------------------------------------------------
-    // Category Configuration
-    // -----------------------------------------------------------------------
     const categoryTitleMap = {
-      'all': 'POPULAR BRANDS',
-      'hot-deals': 'HOT DEALS',
-      'travel': 'TRAVEL & TRANSPORT',
-      'hotels': 'HOTELS & RESORTS',
-      'food': 'FOOD & DINING',
-      'groceries': 'GROCERIES & ESSENTIALS',
-      'shopping': 'E-COMMERCE & SHOPPING',
-      'jewellery': 'JEWELLERY & LUXURY',
-      'fashion': 'FASHION & LIFESTYLE',
-      'electronics': 'ELECTRONICS & GADGETS',
-      'entertainment': 'ENTERTAINMENT & GAMING',
-      'wellness': 'BEAUTY & WELLNESS'
+      'all': 'All Brands',
+      'hot-deals': 'Featured Brands',
+      'travel': 'Travel & Stay',
+      'hotels': 'Hotels & Resorts',
+      'food': 'Food & Dining',
+      'groceries': 'Groceries & Essentials',
+      'shopping': 'E-Commerce & Shopping',
+      'jewellery': 'Jewellery & Luxury',
+      'fashion': 'Fashion & Lifestyle',
+      'electronics': 'Electronics & Gadgets',
+      'entertainment': 'Entertainment & Gaming',
+      'wellness': 'Beauty & Wellness',
+      'home': 'Home & Living'
     };
 
     const hotSlugs = [
@@ -82,9 +70,6 @@
       return catSlug === targetCat;
     }
 
-    // -----------------------------------------------------------------------
-    // Filter Grid Cards
-    // -----------------------------------------------------------------------
     function updateGrid() {
       const query = (searchInput ? searchInput.value : '').toLowerCase().trim();
       let visibleCount = 0;
@@ -101,33 +86,27 @@
           visible = matchesCategory(slug, name, cat, activeCategory);
         }
 
-        tile.style.display = visible ? 'block' : 'none';
+        tile.style.display = visible ? 'flex' : 'none';
         if (visible) visibleCount++;
       });
 
-      // Show/Hide custom request dashed card
       if (dashedTile) {
-        dashedTile.style.display = (!query && activeCategory !== 'all') ? 'block' : 'none';
+        dashedTile.style.display = (!query && activeCategory !== 'all') ? 'flex' : 'none';
       }
 
-      // Show/Hide empty state
       if (emptyState) {
         emptyState.style.display = (visibleCount === 0) ? 'block' : 'none';
       }
 
-      // Update section divider title
       if (dividerTitle) {
-        if (query) {
-          dividerTitle.innerText = `SEARCH RESULTS (${visibleCount})`;
-        } else {
-          dividerTitle.innerText = categoryTitleMap[activeCategory] || 'POPULAR BRANDS';
-        }
+        dividerTitle.innerText = query ? 'Search Results' : (categoryTitleMap[activeCategory] || 'All Brands');
+      }
+
+      if (visibleCountEl) {
+        visibleCountEl.innerText = query ? 'Matching Brands' : 'Select a brand to enquire';
       }
     }
 
-    // -----------------------------------------------------------------------
-    // Category Tabs Logic
-    // -----------------------------------------------------------------------
     function setCategory(catSlug, updateUrl = true) {
       activeCategory = catSlug || 'all';
 
@@ -135,9 +114,6 @@
         const match = tab.getAttribute('data-cat') === activeCategory;
         tab.classList.toggle('is-active', match);
         tab.setAttribute('aria-selected', match ? 'true' : 'false');
-        if (match) {
-          tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-        }
       });
 
       if (updateUrl && window.history && window.history.replaceState) {
@@ -161,16 +137,13 @@
       });
     });
 
-    // -----------------------------------------------------------------------
-    // Live Search & Popover Dropdown
-    // -----------------------------------------------------------------------
     function renderDropdown(items) {
       if (!dropdownList) return;
       dropdownList.innerHTML = '';
 
       if (dropdownCount) {
         const q = (searchInput ? searchInput.value : '').trim();
-        dropdownCount.innerText = q ? `${items.length} brands found` : '200+ brands';
+        dropdownCount.innerText = q ? 'Matching Brands' : 'Featured Brands';
       }
 
       if (items.length === 0) {
@@ -186,7 +159,7 @@
         if (btnBrowse) {
           btnBrowse.addEventListener('click', function () {
             searchInput.value = '';
-            searchClearBtn.style.display = 'none';
+            if (searchClearBtn) searchClearBtn.style.display = 'none';
             closeSearchDropdown();
             setCategory('all', true);
           });
@@ -209,12 +182,7 @@
             <div class="gc-item-logo-circle">${imgHtml}</div>
             <div class="gc-item-info">
               <span class="gc-item-name">${escapeHtml(card.name)}</span>
-              <span class="gc-item-sub">
-                <svg class="gc-globe-icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10"/><line x1="21" y1="12" x2="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                </svg>
-                Redeem online & in-store
-              </span>
+              <span class="gc-item-sub">${escapeHtml(card.category || 'Gift Card')}</span>
             </div>
           </div>
           <div class="gc-item-right">
@@ -248,9 +216,7 @@
       searchInput.addEventListener('focus', openSearchDropdown);
       searchInput.addEventListener('input', function () {
         const val = searchInput.value.trim();
-        if (searchClearBtn) {
-          searchClearBtn.style.display = val ? 'inline-flex' : 'none';
-        }
+        if (searchClearBtn) searchClearBtn.style.display = val ? 'inline-flex' : 'none';
         openSearchDropdown();
         updateGrid();
       });
@@ -260,7 +226,6 @@
           closeSearchDropdown();
         } else if (e.key === 'Enter') {
           closeSearchDropdown();
-          scrollToBrands();
         }
       });
     }
@@ -286,77 +251,16 @@
       });
     }
 
-    // Close search dropdown on click outside
     document.addEventListener('click', function (e) {
       if (searchBox && !searchBox.contains(e.target) && searchDropdown && !searchDropdown.contains(e.target)) {
         closeSearchDropdown();
       }
     });
 
-    // -----------------------------------------------------------------------
-    // Scroll To Brands Anchor
-    // -----------------------------------------------------------------------
-    function scrollToBrands() {
-      const anchor = document.getElementById('brands-grid-anchor');
-      if (anchor) {
-        const headerOffset = 80;
-        const elementPosition = anchor.getBoundingClientRect().top + window.pageYOffset;
-        window.scrollTo({
-          top: elementPosition - headerOffset,
-          behavior: 'smooth'
-        });
-      }
-    }
-
-    if (exploreBtn) {
-      exploreBtn.addEventListener('click', scrollToBrands);
-    }
-
-    // -----------------------------------------------------------------------
-    // Educational "What's a gift card?" Modal
-    // -----------------------------------------------------------------------
-    function openInfoModal() {
-      if (infoModalBackdrop) {
-        infoModalBackdrop.style.display = 'flex';
-        document.body.style.overflow = 'hidden';
-      }
-    }
-
-    function closeInfoModal() {
-      if (infoModalBackdrop) {
-        infoModalBackdrop.style.display = 'none';
-        document.body.style.overflow = '';
-      }
-    }
-
-    if (btnWhatsGiftCard) {
-      btnWhatsGiftCard.addEventListener('click', openInfoModal);
-    }
-    if (btnCloseInfoModal) {
-      btnCloseInfoModal.addEventListener('click', closeInfoModal);
-    }
-    if (btnInfoExplore) {
-      btnInfoExplore.addEventListener('click', function () {
-        closeInfoModal();
-        scrollToBrands();
-      });
-    }
-    if (infoModalBackdrop) {
-      infoModalBackdrop.addEventListener('click', function (e) {
-        if (e.target === infoModalBackdrop) {
-          closeInfoModal();
-        }
-      });
-    }
-
-    // -----------------------------------------------------------------------
-    // Initialize Category from URL on Page Load
-    // -----------------------------------------------------------------------
     const urlParams = new URLSearchParams(window.location.search);
     const initialCat = urlParams.get('category') || 'all';
     setCategory(initialCat, false);
 
-    // Escape helper
     function escapeHtml(str) {
       if (!str) return '';
       return String(str)
@@ -368,4 +272,3 @@
     }
   });
 })();
-

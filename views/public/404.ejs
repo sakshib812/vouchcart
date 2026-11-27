@@ -1,31 +1,21 @@
-<!-- Balaji Mobile: 404 Page Not Found (Light Editorial Theme) -->
+<!-- Vouchcart: 404 Page Not Found -->
 <div class="section--bg section-viewport-fit" style="display: flex; align-items: center; justify-content: center; text-align: center; padding: clamp(32px, 6vh, 64px) 16px;">
-  <div class="container" style="max-width: 620px;">
-    <div class="card reveal" style="padding: clamp(28px, 5vh, 48px) clamp(24px, 4vw, 40px); border-radius: var(--radius-xl); box-shadow: var(--shadow-md);">
-      <div style="font-family: var(--font-display); font-size: clamp(60px, 10vw, 96px); font-weight: 700; color: var(--color-crimson); line-height: 1; margin-bottom: var(--space-2);">
+  <div class="container" style="max-width: 600px;">
+    <div class="card reveal" style="padding: clamp(28px, 5vh, 48px) clamp(24px, 4vw, 40px); border-radius: var(--radius-xl);">
+      <div style="font-family: var(--font-display); font-size: clamp(60px, 10vw, 92px); font-weight: 700; color: var(--color-primary); line-height: 1; margin-bottom: var(--space-2);">
         404
       </div>
-      <h1 style="font-family: var(--font-display); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 700; color: var(--color-ink); margin-bottom: var(--space-3); letter-spacing: var(--tracking-display);">
+      <h1 style="font-family: var(--font-display); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 700; color: var(--color-ink); margin-bottom: var(--space-3);">
         Page Not Found
       </h1>
       <p style="font-size: var(--text-base); color: var(--color-ink-soft); line-height: 1.6; margin-bottom: var(--space-6);">
-        The page you are looking for at <code><%= routePath %></code> does not exist or may have been relocated. You can navigate back to our main catalog or contact our Maur Mandi store.
+        The page at <code><%= routePath %></code> could not be found. Browse our mobile catalog, gift cards, or contact us directly.
       </p>
 
-      <div style="display: flex; justify-content: center; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-6);">
-        <a href="/" class="btn btn--primary btn--magnetic">
-          &larr; Back to Home
-        </a>
-        <a href="/mobile" class="btn btn--secondary btn--magnetic">
-          Browse Mobile Phones
-        </a>
-        <a href="/contact" class="btn btn--secondary btn--magnetic">
-          Contact Store
-        </a>
-      </div>
-
-      <div style="border-top: 1px solid var(--color-line); padding-top: var(--space-4); font-size: var(--text-xs); color: var(--color-mute);">
-        Need immediate assistance? Call us directly: <a href="tel:<%= business.phone.tel %>" style="color: var(--color-crimson); font-weight: 700;"><%= business.phone.display %></a> (Maur Mandi).
+      <div style="display: flex; justify-content: center; gap: var(--space-3); flex-wrap: wrap;">
+        <a href="/" class="btn btn--primary btn--magnetic">&larr; Back to Home</a>
+        <a href="/mobile" class="btn btn--secondary btn--magnetic">Mobile Phones</a>
+        <a href="/gift-cards" class="btn btn--secondary btn--magnetic">Gift Cards</a>
       </div>
     </div>
   </div>

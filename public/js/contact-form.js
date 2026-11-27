@@ -1,6 +1,6 @@
 /**
- * Balaji Mobile - Unified Contact & Enquiry Form Handler
- * Handles floating label states, input validation, and asynchronous submission to /api/enquiries
+ * Vouchcart - Contact & Enquiry Form Handler
+ * Handles floating label states, validation, and async submission to /api/enquiries
  */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -15,7 +15,6 @@ document.addEventListener('DOMContentLoaded', function () {
   const successRef = document.getElementById('contact-success-ref');
   const resetBtn = document.getElementById('contact-reset-btn');
 
-  // Floating label active state management
   const floatingInputs = form.querySelectorAll('.form-floating-input, .form-floating-select');
   floatingInputs.forEach(input => {
     function updateFloatingState() {
@@ -34,7 +33,6 @@ document.addEventListener('DOMContentLoaded', function () {
     updateFloatingState();
   });
 
-  // Mobile number formatter (10 digits only)
   const mobileInput = document.getElementById('contact-mobile');
   if (mobileInput) {
     mobileInput.addEventListener('input', function () {
@@ -42,7 +40,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Handle Form Submission
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
 
@@ -53,13 +50,12 @@ document.addEventListener('DOMContentLoaded', function () {
     const customerName = `${firstName} ${lastName}`.trim();
     const mobile = (form.mobile ? form.mobile.value : '').replace(/\D/g, '');
     const email = (form.email ? form.email.value : '').trim();
-    const userType = form.userType ? form.userType.value : 'Customer';
+    const userType = form.userType ? form.userType.value : 'Individual';
     const businessName = (form.businessName ? form.businessName.value : '').trim();
     const serviceInterest = form.serviceInterest ? form.serviceInterest.value : 'General';
     const message = (form.message ? form.message.value : '').trim();
     const consent = form.consent ? form.consent.checked : true;
 
-    // Validation
     if (!firstName) {
       showError('Please enter your first name.');
       if (form.firstName) form.firstName.focus();
@@ -73,20 +69,19 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     if (!consent) {
-      showError('Please agree to receive booking confirmation and callback.');
+      showError('Please check the consent box to proceed.');
       return;
     }
 
-    // Submit payload
     const payload = {
-      customerName: customerName || 'Valued Customer',
+      customerName: customerName || 'Customer',
       customerPhone: mobile,
       email: email || '',
       type: 'contact',
       userType: userType,
       businessName: businessName,
       serviceInterest: serviceInterest,
-      notes: message ? `[${serviceInterest}] (${userType}) ${message}` : `[${serviceInterest}] (${userType}) Enquiry from Contact Form`
+      notes: message ? `[${serviceInterest}] (${userType}) ${message}` : `[${serviceInterest}] (${userType}) Enquiry from Vouchcart`
     };
 
     setLoading(true);
@@ -105,22 +100,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
       if (response.ok && data.success) {
         if (formInner) formInner.style.display = 'none';
-        if (successRef) successRef.textContent = data.reference || 'BM-2026-CONFIRMED';
+        if (successRef) successRef.textContent = data.reference || 'VC-2026-CONFIRMED';
         if (successCard) successCard.style.display = 'block';
         form.reset();
         floatingInputs.forEach(i => i.closest('.form-floating-group')?.classList.remove('has-value'));
       } else {
-        showError(data.message || 'Unable to submit enquiry. Please try again or call 94170-24178.');
+        showError(data.message || 'Unable to submit enquiry. Please try again.');
       }
     } catch (err) {
       console.error('Submission error:', err);
-      showError('A network error occurred. Please check your connection or call us at 94170-24178.');
+      showError('A network error occurred. Please check your connection and try again.');
     } finally {
       setLoading(false);
     }
   });
 
-  // Reset Button
   if (resetBtn) {
     resetBtn.addEventListener('click', function () {
       if (successCard) successCard.style.display = 'none';
@@ -143,10 +137,9 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!submitBtn) return;
     submitBtn.disabled = loading;
     if (loading) {
-      submitBtn.innerHTML = '<span>Connecting with store team...</span>';
+      submitBtn.innerHTML = '<span>Sending enquiry...</span>';
     } else {
-      submitBtn.innerHTML = '<span>Request a Callback &rarr;</span>';
+      submitBtn.innerHTML = '<span>Submit Enquiry &rarr;</span>';
     }
   }
 });
-

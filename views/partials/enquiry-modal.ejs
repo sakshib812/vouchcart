@@ -1,46 +1,42 @@
-<!-- Unified Accessible Enquiry & Booking Modal (<dialog>) - Light Theme -->
+<!-- Unified Accessible Enquiry Modal (<dialog>) - Vouchcart Glass Theme -->
 <dialog id="enquiry-modal" class="modal-dialog modal-dialog--light" aria-labelledby="enquiry-modal-title">
   <div class="modal-content">
-    <!-- Header -->
     <div class="modal-header">
       <div>
-        <span id="modal-eyebrow" class="badge badge--crimson" style="margin-bottom: 4px; font-size: 11px; padding: 3px 8px;">
-          B2B Product Enquiry
+        <span id="modal-eyebrow" style="display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-primary); margin-bottom: 2px;">
+          Product Enquiry
         </span>
         <h3 id="enquiry-modal-title" class="modal-title">
-          Handset Enquiry
+          Submit Enquiry
         </h3>
       </div>
       <button type="button" class="modal-close-btn" data-modal-close aria-label="Close dialog">&times;</button>
     </div>
 
-    <!-- Active Form Container -->
     <div id="modal-form-view">
       <form id="enquiry-form" novalidate>
-        <!-- Hidden Inputs for Enquiry Metadata -->
         <input type="hidden" id="enquiry-type" name="type" value="mobile">
         <input type="hidden" id="enquiry-item-id" name="itemId" value="">
         <input type="hidden" id="enquiry-item-title" name="itemTitle" value="">
         <input type="hidden" id="enquiry-brand" name="brand" value="">
 
-        <!-- Selected Item Banner (Light Theme) -->
-        <div id="modal-item-banner">
-          <div class="alert__icon" aria-hidden="true" style="display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; color: var(--color-crimson);">
+        <div id="modal-item-banner" style="background: var(--color-primary-tint); border: 1px solid rgba(3, 121, 193, 0.22);">
+          <div class="alert__icon" aria-hidden="true" style="display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; color: var(--color-primary);">
             <svg class="ui-icon" style="width: 20px; height: 20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
           </div>
           <div class="alert__content" style="flex: 1;">
-            <strong id="modal-banner-title" style="display: block; font-size: 14px; color: var(--color-ink);">Selected Model</strong>
+            <strong id="modal-banner-title" style="display: block; font-size: 14px; color: var(--color-ink);">Selected Item</strong>
             <div id="modal-banner-subtitle" style="font-size: 12px; color: var(--color-ink-soft); margin-top: 2px;">
-              B2B Stock &bull; Direct Dealer Pricing
+              Direct Enquiry &bull; Vouchcart
             </div>
           </div>
         </div>
 
-        <!-- Dynamic Context-Specific Fields: Mobile Handsets -->
+        <!-- Mobile Handsets -->
         <div id="mobile-specific-fields">
           <div class="form-group" style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-bottom: 12px;">
             <div>
-              <label for="modal-variant-select" class="label">Storage Preference</label>
+              <label for="modal-variant-select" class="label">Variant Preference</label>
               <select id="modal-variant-select" name="variant" class="select">
                 <option value="Standard">Standard Model</option>
               </select>
@@ -52,27 +48,26 @@
           </div>
         </div>
 
-        <!-- Dynamic Context-Specific Fields: Utilities -->
+        <!-- Utilities -->
         <div id="utility-specific-fields" style="display: none;">
           <div class="form-group" style="margin-bottom: 12px;">
             <label for="modal-consumer-number" class="label">
               Consumer / Account ID <span class="label__required">*</span>
             </label>
-            <input type="text" id="modal-consumer-number" name="consumerNumber" class="input" placeholder="e.g. 10-digit Consumer or K-Number">
-            <span class="help-text">Found on your electricity bill, receipt, or SMS bill notice.</span>
+            <input type="text" id="modal-consumer-number" name="consumerNumber" class="input" placeholder="e.g. Consumer or Account Number">
           </div>
         </div>
 
-        <!-- Dynamic Context-Specific Fields: Gift Vouchers -->
+        <!-- Gift Vouchers -->
         <div id="voucher-specific-fields" style="display: none;">
           <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
             <div>
-              <label for="modal-denomination-select" class="label">Card Value (₹)</label>
+              <label for="modal-denomination-select" class="label">Denomination (&#8377;)</label>
               <select id="modal-denomination-select" name="denomination" class="select">
-                <option value="500">₹500</option>
-                <option value="1000" selected>₹1,000</option>
-                <option value="2000">₹2,000</option>
-                <option value="5000">₹5,000</option>
+                <option value="500">&#8377;500</option>
+                <option value="1000" selected>&#8377;1,000</option>
+                <option value="2000">&#8377;2,000</option>
+                <option value="5000">&#8377;5,000</option>
               </select>
             </div>
             <div>
@@ -82,75 +77,75 @@
           </div>
         </div>
 
-        <!-- Required Contact Details ONLY (Clean, Direct & Fast) -->
         <div class="form-group" style="margin-bottom: 12px;">
           <label for="modal-customer-name" class="label">
-            Contact Person Name <span class="label__required">*</span>
+            Full Name <span class="label__required">*</span>
           </label>
-          <input type="text" id="modal-customer-name" name="customerName" class="input" placeholder="e.g. Gurpreet Singh" required autocomplete="name">
+          <input type="text" id="modal-customer-name" name="customerName" class="input" placeholder="Enter your full name" required autocomplete="name">
           <span id="name-error" class="error-text" style="display: none; color: var(--color-error); font-size: 11px; margin-top: 3px;">Please provide your full name.</span>
         </div>
 
-        <div class="form-group" style="margin-bottom: 12px;">
-          <label for="modal-customer-phone" class="label">
-            10-Digit Mobile Number (WhatsApp / Call) <span class="label__required">*</span>
-          </label>
-          <input type="tel" id="modal-customer-phone" name="customerPhone" class="input" placeholder="94170xxxxx" maxlength="10" required autocomplete="tel">
-          <span id="phone-error" class="error-text" style="display: none; color: var(--color-error); font-size: 11px; margin-top: 3px;">Please enter a valid 10-digit mobile number.</span>
+        <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+          <div>
+            <label for="modal-customer-phone" class="label">
+              Mobile Number <span class="label__required">*</span>
+            </label>
+            <input type="tel" id="modal-customer-phone" name="customerPhone" class="input" placeholder="10-digit mobile" maxlength="10" required autocomplete="tel">
+            <span id="phone-error" class="error-text" style="display: none; color: var(--color-error); font-size: 11px; margin-top: 3px;">Enter a valid 10-digit mobile number.</span>
+          </div>
+          <div>
+            <label for="modal-customer-email" class="label">
+              Email <span style="font-weight: 400; color: var(--color-ink-soft); font-size: 12px;">(Optional)</span>
+            </label>
+            <input type="email" id="modal-customer-email" name="email" class="input" placeholder="name@example.com" autocomplete="email">
+          </div>
         </div>
 
         <div class="form-group" style="margin-bottom: 12px;">
           <label for="modal-customer-shop" class="label">
-            Shop / Business Name <span style="font-weight: 400; color: var(--color-ink-soft); font-size: 12px;">(Optional)</span>
+            Notes / Organization <span style="font-weight: 400; color: var(--color-ink-soft); font-size: 12px;">(Optional)</span>
           </label>
-          <input type="text" id="modal-customer-shop" name="message" class="input" placeholder="e.g. Maur Telecom / City">
+          <input type="text" id="modal-customer-shop" name="message" class="input" placeholder="Any specific requirement or business name">
         </div>
 
-        <!-- Simple Consent Checkbox -->
         <div style="margin-bottom: 14px;">
           <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--color-ink-soft); cursor: pointer;">
-            <input type="checkbox" id="modal-consent" name="consent" checked required style="margin: 0; width: 16px; height: 16px; accent-color: var(--color-crimson);">
-            <span>I agree to receive booking confirmation and callback from श्री Bala Ji Mobile team.</span>
+            <input type="checkbox" id="modal-consent" name="consent" checked required style="margin: 0; width: 16px; height: 16px; accent-color: var(--color-primary);">
+            <span>I agree to receive a response from the Vouchcart team regarding this enquiry.</span>
           </label>
           <span id="consent-error" class="error-text" style="display: none; color: var(--color-error); font-size: 11px; margin-top: 3px;">Please check the consent box to proceed.</span>
         </div>
 
-        <!-- Form Error Notice -->
         <div id="modal-submit-error" class="alert alert--error" style="display: none; margin-bottom: 12px; padding: 8px 12px;">
-          <div class="alert__icon" aria-hidden="true" style="display: flex; align-items: center;">
-            <svg class="ui-icon" style="width: 18px; height: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          </div>
           <div id="modal-submit-error-msg" class="alert__content" style="font-size: 12px;">
             Submission failed. Please check your inputs.
           </div>
         </div>
 
-        <!-- Footer Actions (Sticky & Always Accessible) -->
         <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 10px; padding-top: 14px; margin-top: 12px; border-top: 1px solid var(--color-line); position: sticky; bottom: -20px; background: var(--color-surface); z-index: 5;">
-          <button type="button" class="btn btn--secondary" data-modal-close style="padding: 10px 22px; font-size: 13px; font-weight: 600; cursor: pointer;">
+          <button type="button" class="btn btn--secondary" data-modal-close style="padding: 10px 20px; font-size: 13px; font-weight: 600;">
             Cancel
           </button>
-          <button type="submit" id="enquiry-submit-btn" class="btn btn--primary" style="font-weight: 700; padding: 10px 24px; font-size: 13px; cursor: pointer;">
-            Submit Enquiry &amp; Request Call
+          <button type="submit" id="enquiry-submit-btn" class="btn btn--primary" style="font-weight: 700; padding: 10px 22px; font-size: 13px;">
+            Submit Enquiry
           </button>
         </div>
       </form>
     </div>
 
-    <!-- Success Confirmation State (Displayed upon submission) -->
     <div id="modal-success-view" style="display: none; text-align: center; padding: var(--space-4) 0;">
-      <div style="width: 56px; height: 56px; border-radius: var(--radius-full); background: var(--color-success-bg); color: var(--color-success); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px auto; border: 1.5px solid rgba(17, 122, 61, 0.3);" aria-hidden="true">
+      <div style="width: 56px; height: 56px; border-radius: var(--radius-full); background: var(--color-success-bg); color: var(--color-success); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px auto; border: 1.5px solid rgba(15, 118, 110, 0.3);" aria-hidden="true">
         <svg class="ui-icon" style="width: 28px; height: 28px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
-      <h3 style="font-family: var(--font-display); font-size: var(--text-xl); margin-bottom: 4px; color: var(--color-ink);">Enquiry Received!</h3>
+      <h3 style="font-family: var(--font-display); font-size: var(--text-xl); margin-bottom: 4px; color: var(--color-ink);">Enquiry Submitted</h3>
       <p style="color: var(--color-ink-soft); font-size: 13px; margin-bottom: 14px;">
-        Thank you. Our Maur Mandi team has logged your B2B request and will contact you directly with pricing and allocation.
+        Your enquiry has been sent directly to our registered email. We will get back to you shortly.
       </p>
 
       <div style="background: var(--color-bg-alt); border: 1px dashed var(--color-line-strong); border-radius: var(--radius-md); padding: 10px 18px; display: inline-block; margin-bottom: 16px;">
         <span style="font-size: 11px; color: var(--color-ink-soft); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;">Tracking Reference</span>
-        <div id="modal-success-ref" style="font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--color-crimson); margin-top: 2px;">
-          BM-MOB-1001
+        <div id="modal-success-ref" style="font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--color-primary); margin-top: 2px;">
+          VC-MOB-1001
         </div>
       </div>
 

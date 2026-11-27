@@ -1,68 +1,44 @@
-<div class="container" style="padding-top: var(--space-8); padding-bottom: var(--space-16);">
-  <article style="max-width: 840px; margin: 0 auto; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-10) var(--space-8); box-shadow: var(--shadow-sm); line-height: 1.7; font-size: var(--text-sm); color: var(--color-text);">
-    
-    <header style="margin-bottom: var(--space-8); border-bottom: 2px solid var(--color-border-subtle); padding-bottom: var(--space-4);">
-      <h1 style="font-size: var(--text-2xl); font-weight: 900; color: var(--color-brand); margin-bottom: var(--space-2);">
-        Terms & Conditions
+<div class="container" style="padding-top: var(--space-10); padding-bottom: var(--space-16);">
+  <article class="card" style="max-width: 840px; margin: 0 auto; padding: var(--space-10) var(--space-8); line-height: 1.7; font-size: var(--text-sm); color: var(--color-ink-soft);">
+
+    <header style="margin-bottom: var(--space-8); border-bottom: 2px solid var(--color-line); padding-bottom: var(--space-4);">
+      <h1 style="font-size: var(--text-2xl); font-weight: 700; color: var(--color-ink); margin-bottom: var(--space-2);">
+        Terms of Use
       </h1>
-      <div style="font-size: var(--text-xs); color: var(--color-text-muted);">
-        Effective Date: November 2026 | Legal Entity: <strong><%= business.legalName %></strong> (<%= business.brandName %>)
+      <div style="font-size: var(--text-xs); color: var(--color-mute);">
+        Effective Date: November 2026 | Entity: <strong><%= business.legalName %></strong>
       </div>
     </header>
 
     <section style="margin-bottom: var(--space-6);">
-      <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-brand); margin-bottom: var(--space-2);">
-        1. Agreement to Terms
+      <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-primary); margin-bottom: var(--space-2);">
+        1. Acceptance of Terms
       </h2>
       <p>
-        By accessing or using the services provided by <strong><%= business.brandName %></strong> (<em><%= business.legalName %></em>), including our customer website, retail store services at Maur Mandi (BTI), B2B Retailer & Merchant Management Portal, and automated gift card verification software, you agree to be bound by these Terms and Conditions and all applicable laws of India.
+        By browsing or submitting an enquiry on <strong><%= business.brandName %></strong>, you agree to these Terms of Use.
       </p>
     </section>
 
     <section style="margin-bottom: var(--space-6);">
-      <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-brand); margin-bottom: var(--space-2);">
-        2. Mobile Phone Sales & Retail Products
-      </h2>
-      <ul style="padding-left: var(--space-5); margin-top: var(--space-2);">
-        <li>All product specifications, pricing, and availability displayed on this website represent current estimates and stock visibility at our store point.</li>
-        <li>Submitting an enquiry or booking does not constitute a legally binding sales contract until confirmed by our sales counter and billed with valid GST/retail invoices.</li>
-        <li>All brand warranty, servicing, and replacement terms are governed by the respective equipment manufacturers (e.g., Apple, Samsung, OnePlus, Xiaomi).</li>
-      </ul>
-    </section>
-
-    <section style="margin-bottom: var(--space-6);">
-      <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-brand); margin-bottom: var(--space-2);">
-        3. B2B Partner Portal & Merchant Virtual Wallet
-      </h2>
-      <ul style="padding-left: var(--space-5); margin-top: var(--space-2);">
-        <li>Partner login credentials are non-transferable and strictly confidential. Retailers are solely responsible for all actions conducted under their authenticated session.</li>
-        <li>Bill payments submitted through the portal must correspond to authentic customer utility requirements. Double-spending or fraudulent requests will result in account suspension.</li>
-        <li>Commissions are calculated based on approved category slabs and credited simultaneously with settlement confirmation.</li>
-      </ul>
-    </section>
-
-    <section style="margin-bottom: var(--space-6);">
-      <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-brand); margin-bottom: var(--space-2);">
-        4. Gift Card Balance Software Usage
-      </h2>
-      <ul style="padding-left: var(--space-5); margin-top: var(--space-2);">
-        <li>Our balance software provides automated query and validity verification. Card balance values are subject to the respective issuer's terms and conditions.</li>
-        <li>Bulk upload functionality is intended for legitimate merchant voucher verification. Users may not use automated scripts or scraping to abuse the gateway.</li>
-      </ul>
-    </section>
-
-    <section style="margin-bottom: var(--space-6);">
-      <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-brand); margin-bottom: var(--space-2);">
-        5. Governing Law & Jurisdiction
+      <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-primary); margin-bottom: var(--space-2);">
+        2. Catalog Information &amp; Availability
       </h2>
       <p>
-        These terms are governed by and construed in accordance with the laws of India. Any disputes arising out of or related to our platform shall be subject to the exclusive jurisdiction of the competent courts in Bathinda District, Punjab.
+        Smartphone models, brand gift cards, and utility categories listed on this platform are provided for informational reference. Availability, denominations, and commercial terms are confirmed directly by our team following your enquiry.
+      </p>
+    </section>
+
+    <section style="margin-bottom: var(--space-6);">
+      <h2 style="font-size: var(--text-lg); font-weight: 700; color: var(--color-primary); margin-bottom: var(--space-2);">
+        3. Acceptable Use
+      </h2>
+      <p>
+        Enquiry forms are intended for genuine customer, retailer, and corporate requests. Automated spam or misuse of the submission endpoints is prohibited.
       </p>
     </section>
 
     <div style="text-align: center; margin-top: var(--space-8);">
-      <a href="/" class="btn btn--secondary">← Return to Home</a>
+      <a href="/" class="btn btn--secondary">&larr; Return to Home</a>
     </div>
-
   </article>
 </div>

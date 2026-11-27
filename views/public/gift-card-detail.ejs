@@ -1,5 +1,5 @@
-<!-- Balaji Mobile: Gift Card Detail Page (/gift-cards/:slug) -->
-<% 
+<!-- Vouchcart: Gift Card Detail Page (/gift-cards/:slug) -->
+<%
   const currentCard = typeof giftCard !== 'undefined' ? giftCard : {};
   const cardName = currentCard.name || 'Brand Voucher';
   const cardSlug = currentCard.slug || '';
@@ -9,167 +9,135 @@
 %>
 
 <div class="giftcard-detail-page">
-
   <div class="container giftcard-detail-container">
 
-    <!-- Header Block: Breadcrumb & Title -->
     <header class="detail-header-block">
       <nav aria-label="Breadcrumb" class="detail-breadcrumb">
         <a href="/">Home</a>
         <span class="sep" aria-hidden="true">&rsaquo;</span>
         <a href="/gift-cards">Gift Cards</a>
         <span class="sep" aria-hidden="true">&rsaquo;</span>
-        <a href="/gift-cards?category=<%= catSlug %>">
-          <%= catName %>
-        </a>
+        <a href="/gift-cards?category=<%= catSlug %>"><%= catName %></a>
         <span class="sep" aria-hidden="true">&rsaquo;</span>
-        <span class="current">
-          <%= cardName %>
-        </span>
+        <span class="current"><%= cardName %></span>
       </nav>
-      <h1 class="detail-brand-title">
-        <%= cardName %> Gift Card
-      </h1>
+      <h1 class="detail-brand-title"><%= cardName %> Gift Card</h1>
     </header>
 
-    <!-- 2 Columns Layout: Left Voucher Card Image, Right Value Selection Panel -->
     <div class="giftcard-detail-columns">
-
-      <!-- Left Column: Voucher Card Image (~16:10 ratio with clean rounded corners) -->
+      <!-- Left Column: Voucher Card Preview -->
       <div class="detail-image-column">
         <div class="detail-image-box" aria-label="<%= cardName %> gift card preview">
           <% const heroImg = (currentCard.voucherImage || currentCard.image || '').replace(/^public\//, '/'); %>
-            <% if (heroImg) { %>
-              <img src="<%= heroImg %>" class="detail-voucher-img" alt="<%= cardName %> gift card" loading="eager"
-                decoding="async" />
-              <% } else { %>
-                <div class="giftcard-square-fallback detail-fallback-box">
-                  <span class="gc-fallback-name" style="font-size: 24px;">
-                    <%= cardName %>
-                  </span>
-                </div>
-                <% } %>
+          <% if (heroImg) { %>
+            <img src="<%= heroImg %>" class="detail-voucher-img" alt="<%= cardName %> gift card" loading="eager" decoding="async" />
+          <% } else { %>
+            <div class="giftcard-square-fallback detail-fallback-box">
+              <span class="gc-fallback-name" style="font-size: 24px;"><%= cardName %></span>
+            </div>
+          <% } %>
         </div>
       </div>
 
-      <!-- Right Column: Value Selection Panel -->
-      <aside class="detail-panel-column" aria-label="Select Gift Card Value">
+      <!-- Right Column: Enquiry Denomination Panel -->
+      <aside class="detail-panel-column" aria-label="Gift Card Enquiry">
         <div class="detail-value-panel">
 
           <div class="panel-heading-row">
             <h2 class="panel-title">Gift card value</h2>
             <div class="panel-avatar-circle" aria-hidden="true">
               <% const avatarImg = (currentCard.image || '').replace(/^public\//, '/'); %>
-                <% if (avatarImg) { %>
-                  <img src="<%= avatarImg %>" alt="<%= cardName %> logo" />
-                  <% } else { %>
-                    <span>
-                      <%= cardName.slice(0, 2) %>
-                    </span>
-                    <% } %>
+              <% if (avatarImg) { %>
+                <img src="<%= avatarImg %>" alt="<%= cardName %> logo" />
+              <% } else { %>
+                <span><%= cardName.slice(0, 2) %></span>
+              <% } %>
             </div>
           </div>
 
-          <p class="panel-instruction">Select an amount to request callback:</p>
+          <p class="panel-instruction">Select a denomination to submit your enquiry:</p>
 
-          <!-- Amount Chips (Radio Group) -->
           <% const amounts = currentCard.amounts || [500, 1000, 2000, 5000, 10000]; %>
-            <div class="amount-chips-group" id="amount-chips-group" role="radiogroup" aria-label="Available amounts">
-              <% amounts.forEach(function(amt, idx) { %>
-                <button type="button" role="radio" class="amount-chip-btn <%= idx === 0 ? 'is-active' : '' %>"
-                  data-amount="<%= amt %>" aria-checked="<%= idx === 0 ? 'true' : 'false' %>"
-                  tabindex="<%= idx === 0 ? 0 : -1 %>">
-                  &#8377;<%= amt.toLocaleString('en-IN') %>
-                </button>
-                <% }); %>
-            </div>
+          <div class="amount-chips-group" id="amount-chips-group" role="radiogroup" aria-label="Available amounts">
+            <% amounts.forEach(function(amt, idx) { %>
+              <button type="button" role="radio" class="amount-chip-btn <%= idx === 0 ? 'is-active' : '' %>"
+                data-amount="<%= amt %>" aria-checked="<%= idx === 0 ? 'true' : 'false' %>"
+                tabindex="<%= idx === 0 ? 0 : -1 %>">
+                &#8377;<%= amt.toLocaleString('en-IN') %>
+              </button>
+            <% }); %>
+          </div>
 
-            <!-- Dynamic Selected Value Summary -->
-            <div class="selected-amount-summary" aria-live="polite">
-              <span class="summary-label">Selected value:</span>
-              <span id="summary-value" class="summary-value">&#8377;<%= amounts[0].toLocaleString('en-IN') %></span>
-            </div>
+          <div class="selected-amount-summary" aria-live="polite">
+            <span class="summary-label">Selected denomination:</span>
+            <span id="summary-value" class="summary-value">&#8377;<%= amounts[0].toLocaleString('en-IN') %></span>
+          </div>
 
-            <!-- Action Button (Triggers Balaji Mobile Unified Enquiry Modal) -->
-            <button type="button" id="btn-get-card" class="detail-action-btn btn btn--primary btn--full btn--lg"
-              data-enquiry-trigger data-type="voucher" data-id="<%= currentCard.id || cardSlug %>"
-              data-title="<%= cardName %> Gift Card" data-brand="<%= cardName %>"
-              data-denominations='<%- JSON.stringify(amounts) %>'
-              aria-label="Get this <%= cardName %> card valued at <%= amounts[0] %> rupees">
-              Get this card &rarr;
-            </button>
+          <button type="button" id="btn-get-card" class="detail-action-btn btn btn--primary btn--full btn--lg"
+            data-enquiry-trigger data-type="voucher" data-id="<%= currentCard.id || cardSlug %>"
+            data-title="<%= cardName %> Gift Card" data-brand="<%= cardName %>"
+            data-denominations='<%- JSON.stringify(amounts) %>'
+            aria-label="Enquire for <%= cardName %> gift card valued at <%= amounts[0] %> rupees">
+            Enquire for This Card &rarr;
+          </button>
 
-            <!-- Friendly Note -->
-            <p class="panel-note-text">
-              <span>&#10003;</span> We will confirm brand availability, validity and voucher delivery with you.
-            </p>
-
+          <p class="panel-note-text">
+            <span>&#10003;</span> Informational enquiry only. Submitted requests go directly to our registered mail for confirmation.
+          </p>
         </div>
       </aside>
-
     </div>
 
-    <!-- How It Works Strip -->
     <section class="detail-how-it-works-strip" aria-label="How gift cards work">
       <div class="how-step">
         <div class="how-step-num">1</div>
         <div class="how-step-body">
           <h3 class="how-step-title">Select &amp; Enquire</h3>
-          <p class="how-step-desc">Pick your brand and desired denomination.</p>
+          <p class="how-step-desc">Choose your preferred brand and denomination.</p>
         </div>
       </div>
       <div class="how-step">
         <div class="how-step-num">2</div>
         <div class="how-step-body">
-          <h3 class="how-step-title">Quick Callback</h3>
-          <p class="how-step-desc">Our sales team calls you with confirmed terms.</p>
+          <h3 class="how-step-title">Direct Mail Routing</h3>
+          <p class="how-step-desc">Your request is logged and forwarded to our team.</p>
         </div>
       </div>
       <div class="how-step">
         <div class="how-step-num">3</div>
         <div class="how-step-body">
-          <h3 class="how-step-title">Instant Digital Delivery</h3>
-          <p class="how-step-desc">Receive valid codes via SMS, WhatsApp, and email.</p>
+          <h3 class="how-step-title">Team Follow-Up</h3>
+          <p class="how-step-desc">We confirm availability, terms, and delivery details.</p>
         </div>
       </div>
     </section>
 
-    <!-- More in Category Row -->
     <% if (relatedCards && relatedCards.length > 0) { %>
       <section class="detail-more-section" aria-label="More cards in this category">
-        <h2 class="more-section-title">More in <%= catName %>
-        </h2>
+        <h2 class="more-section-title">More in <%= catName %></h2>
         <div class="giftcards-square-grid">
           <% relatedCards.forEach(function(card) { %>
-            <% const mImg=card.image ? card.image.replace(/^public\//, '/' ) : '' ; %>
-              <a href="/gift-cards/<%= card.slug %>" class="giftcard-square-tile"
-                aria-label="<%= card.name %> gift card">
-                <div class="giftcard-square-frame">
-                  <% if (mImg) { %>
-                    <img src="<%= mImg %>" class="giftcard-square-img" alt="<%= card.name %> gift card"
-                      loading="lazy" />
-                    <% } else { %>
-                      <div class="giftcard-square-fallback">
-                        <span class="gc-fallback-name">
-                          <%= card.name %>
-                        </span>
-                      </div>
-                      <% } %>
-                </div>
-                <span class="giftcard-brand-name">
-                  <%= card.name %>
-                </span>
-              </a>
-              <% }); %>
+            <% const mImg = card.image ? card.image.replace(/^public\//, '/') : ''; %>
+            <a href="/gift-cards/<%= card.slug %>" class="giftcard-square-tile" aria-label="<%= card.name %> gift card">
+              <div class="giftcard-square-frame">
+                <% if (mImg) { %>
+                  <img src="<%= mImg %>" class="giftcard-square-img" alt="<%= card.name %> gift card" loading="lazy" />
+                <% } else { %>
+                  <div class="giftcard-square-fallback">
+                    <span class="gc-fallback-name"><%= card.name %></span>
+                  </div>
+                <% } %>
+              </div>
+              <span class="giftcard-brand-name"><%= card.name %></span>
+            </a>
+          <% }); %>
         </div>
       </section>
-      <% } %>
+    <% } %>
 
   </div>
-
 </div>
 
-<!-- Client interaction script for detail page -->
 <script>
   (function () {
     const chipBtns = document.querySelectorAll('.amount-chip-btn');
@@ -191,7 +159,7 @@
         if (summaryVal) summaryVal.innerText = '₹' + amt.toLocaleString('en-IN');
         if (actionBtn) {
           actionBtn.setAttribute('data-selected-amount', amt);
-          actionBtn.setAttribute('aria-label', 'Get this card valued at ' + amt + ' rupees');
+          actionBtn.setAttribute('aria-label', 'Enquire for this card valued at ' + amt + ' rupees');
         }
       });
     });

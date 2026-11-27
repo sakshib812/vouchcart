@@ -1,282 +1,1420 @@
 [
   {
+    "id": "apple-iphone-13",
+    "slug": "apple-iphone-13",
+    "brand": "Apple",
+    "model": "iPhone 13",
+    "is5G": true,
+    "image": "/images/mobiles/11.jpg",
+    "images": [
+      "/images/mobiles/11.jpg",
+      "/images/mobiles/569fd658938e2ff1f59a62621485f3f6.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "apple-iphone-14",
+    "slug": "apple-iphone-14",
+    "brand": "Apple",
+    "model": "iPhone 14",
+    "is5G": true,
+    "image": "/images/mobiles/14.jpg",
+    "images": [
+      "/images/mobiles/14.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "apple-iphone-15",
+    "slug": "apple-iphone-15",
+    "brand": "Apple",
+    "model": "iPhone 15",
+    "is5G": true,
+    "image": "/images/mobiles/c00e0d272131d624c78874d23739c859.jpg",
+    "images": [
+      "/images/mobiles/c00e0d272131d624c78874d23739c859.jpg",
+      "/images/mobiles/f6f7a72ee69bfcb5cbbe0cb52c741c22.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "apple-iphone-15-pro",
+    "slug": "apple-iphone-15-pro",
+    "brand": "Apple",
+    "model": "iPhone 15 Pro",
+    "is5G": true,
+    "image": "/images/mobiles/940e62ee221470bc188f748b90c9da39.jpg",
+    "images": [
+      "/images/mobiles/940e62ee221470bc188f748b90c9da39.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "apple-iphone-16",
+    "slug": "apple-iphone-16",
+    "brand": "Apple",
+    "model": "iPhone 16",
+    "is5G": true,
+    "image": "/images/mobiles/0c0787612bdce847b38e9fcb0e4011e0.jpg",
+    "images": [
+      "/images/mobiles/0c0787612bdce847b38e9fcb0e4011e0.jpg",
+      "/images/mobiles/d67e1272491e27a986b154c77169118e.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
     "id": "apple-iphone-16-pro",
     "slug": "apple-iphone-16-pro",
     "brand": "Apple",
     "model": "iPhone 16 Pro",
-    "tagline": "Titanium design with A18 Pro chip and 48MP Fusion camera",
-    "priceStarting": 119900,
-    "priceDisplay": "₹1,19,900 - ₹1,69,900",
     "is5G": true,
-    "badge": "New Launch",
-    "variants": [
-      { "storage": "128GB", "ram": "8GB", "price": 119900 },
-      { "storage": "256GB", "ram": "8GB", "price": 129900 },
-      { "storage": "512GB", "ram": "8GB", "price": 149900 }
+    "image": "/images/mobiles/eeb42adcfcd9e33aa6aa69f34d27622e.jpg",
+    "images": [
+      "/images/mobiles/eeb42adcfcd9e33aa6aa69f34d27622e.jpg",
+      "/images/mobiles/fa359f0cafcc4b024bb965ef5bd0b9ec.jpg"
     ],
-    "colors": ["Desert Titanium", "Natural Titanium", "White Titanium", "Black Titanium"],
-    "specs": {
-      "display": "6.3\" Super Retina XDR OLED 120Hz ProMotion",
-      "processor": "Apple A18 Pro Hexa-Core (3nm)",
-      "camera": "48MP Main + 48MP Ultra-Wide + 12MP 5x Telephoto",
-      "battery": "Up to 27 hrs video · USB-C 3.0 Fast Charge"
-    },
-    "inStock": true
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
   },
   {
-    "id": "samsung-galaxy-s24-ultra",
-    "slug": "samsung-galaxy-s24-ultra",
-    "brand": "Samsung",
-    "model": "Galaxy S24 Ultra 5G",
-    "tagline": "Galaxy AI with built-in S Pen and 200MP Quad Tele System",
-    "priceStarting": 129999,
-    "priceDisplay": "₹1,29,999 - ₹1,59,999",
+    "id": "apple-iphone-16e",
+    "slug": "apple-iphone-16e",
+    "brand": "Apple",
+    "model": "iPhone 16e",
     "is5G": true,
-    "badge": "Flagship",
-    "variants": [
-      { "storage": "256GB", "ram": "12GB", "price": 129999 },
-      { "storage": "512GB", "ram": "12GB", "price": 139999 }
+    "image": "/images/mobiles/c572f25319a5dc639c79a9d4d6dc85bb.jpg",
+    "images": [
+      "/images/mobiles/c572f25319a5dc639c79a9d4d6dc85bb.jpg"
     ],
-    "colors": ["Titanium Gray", "Titanium Black", "Titanium Violet", "Titanium Yellow"],
-    "specs": {
-      "display": "6.8\" Dynamic LTPO AMOLED 2X 120Hz (2600 nits)",
-      "processor": "Snapdragon 8 Gen 3 for Galaxy (4nm)",
-      "camera": "200MP Main + 50MP 5x Telephoto + 10MP 3x + 12MP Ultra-wide",
-      "battery": "5000 mAh · 45W Fast Wired + 15W Wireless"
-    },
-    "inStock": true
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
   },
   {
-    "id": "oneplus-12-5g",
-    "slug": "oneplus-12-5g",
+    "id": "oneplus-oneplus-11r-12r-5g",
+    "slug": "oneplus-oneplus-11r-12r-5g",
     "brand": "OnePlus",
-    "model": "OnePlus 12 5G",
-    "tagline": "4th Gen Hasselblad Camera with Snapdragon 8 Gen 3 and 100W SUPERVOOC",
-    "priceStarting": 64999,
-    "priceDisplay": "₹64,999 - ₹69,999",
+    "model": "OnePlus 11R / 12R 5G",
     "is5G": true,
-    "badge": "Best Seller",
-    "variants": [
-      { "storage": "256GB", "ram": "12GB", "price": 64999 },
-      { "storage": "512GB", "ram": "16GB", "price": 69999 }
+    "image": "/images/mobiles/129.jpg",
+    "images": [
+      "/images/mobiles/129.jpg",
+      "/images/mobiles/130.jpg",
+      "/images/mobiles/131.jpg",
+      "/images/mobiles/132.jpg"
     ],
-    "colors": ["Flowy Emerald", "Silky Black"],
-    "specs": {
-      "display": "6.82\" 2K 120Hz ProXDR AMOLED (4500 nits)",
-      "processor": "Snapdragon 8 Gen 3 (4nm)",
-      "camera": "50MP Sony LYT-808 + 64MP 3x Periscope + 48MP Ultra-wide",
-      "battery": "5400 mAh · 100W SUPERVOOC + 50W AIRVOOC"
-    },
-    "inStock": true
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
   },
   {
-    "id": "vivo-v40-pro-5g",
-    "slug": "vivo-v40-pro-5g",
-    "brand": "Vivo",
-    "model": "Vivo V40 Pro 5G",
-    "tagline": "ZEISS Multifocal Portrait system with 5500 mAh ultra-slim body",
-    "priceStarting": 49999,
-    "priceDisplay": "₹49,999 - ₹55,999",
-    "is5G": true,
-    "badge": "Portrait Pro",
-    "variants": [
-      { "storage": "256GB", "ram": "8GB", "price": 49999 },
-      { "storage": "512GB", "ram": "12GB", "price": 55999 }
-    ],
-    "colors": ["Ganges Blue", "Titanium Gray"],
-    "specs": {
-      "display": "6.78\" 1.5K 3D Curved AMOLED 120Hz",
-      "processor": "MediaTek Dimensity 9200+ (4nm)",
-      "camera": "50MP ZEISS Main + 50MP ZEISS Telephoto + 50MP Ultra-wide",
-      "battery": "5500 mAh · 80W FlashCharge"
-    },
-    "inStock": true
-  },
-  {
-    "id": "samsung-galaxy-a55-5g",
-    "slug": "samsung-galaxy-a55-5g",
-    "brand": "Samsung",
-    "model": "Galaxy A55 5G",
-    "tagline": "Premium metal frame with Gorilla Glass Victus+ and Knox Vault",
-    "priceStarting": 39999,
-    "priceDisplay": "₹39,999 - ₹42,999",
-    "is5G": true,
-    "badge": "Popular",
-    "variants": [
-      { "storage": "128GB", "ram": "8GB", "price": 39999 },
-      { "storage": "256GB", "ram": "8GB", "price": 42999 }
-    ],
-    "colors": ["Awesome Navy", "Awesome Iceblue", "Awesome Lilac"],
-    "specs": {
-      "display": "6.6\" FHD+ Super AMOLED 120Hz",
-      "processor": "Exynos 1480 (4nm) with AMD Xclipse GPU",
-      "camera": "50MP OIS Main + 12MP Ultra-wide + 5MP Macro",
-      "battery": "5000 mAh · 25W Fast Charging · IP67 Water Resistant"
-    },
-    "inStock": true
-  },
-  {
-    "id": "oneplus-nord-4-5g",
-    "slug": "oneplus-nord-4-5g",
+    "id": "oneplus-nord-ce-2-lite-5g",
+    "slug": "oneplus-nord-ce-2-lite-5g",
     "brand": "OnePlus",
-    "model": "OnePlus Nord 4 5G",
-    "tagline": "All-metal unibody with Snapdragon 7+ Gen 3 and 6 years software support",
-    "priceStarting": 29999,
-    "priceDisplay": "₹29,999 - ₹35,999",
+    "model": "Nord CE 2 Lite 5G",
     "is5G": true,
-    "badge": "Value Pick",
-    "variants": [
-      { "storage": "128GB", "ram": "8GB", "price": 29999 },
-      { "storage": "256GB", "ram": "8GB", "price": 32999 },
-      { "storage": "256GB", "ram": "12GB", "price": 35999 }
+    "image": "/images/mobiles/135.jpg",
+    "images": [
+      "/images/mobiles/135.jpg",
+      "/images/mobiles/136.jpg"
     ],
-    "colors": ["Mercurial Silver", "Oasis Green", "Obsidian Midnight"],
-    "specs": {
-      "display": "6.74\" 1.5K 120Hz Super Fluid AMOLED",
-      "processor": "Snapdragon 7+ Gen 3 (4nm)",
-      "camera": "50MP Sony LYT-600 OIS + 8MP Ultra-wide",
-      "battery": "5500 mAh · 100W SUPERVOOC"
-    },
-    "inStock": true
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
   },
   {
-    "id": "realme-13-pro-plus-5g",
-    "slug": "realme-13-pro-plus-5g",
-    "brand": "Realme",
-    "model": "Realme 13 Pro+ 5G",
-    "tagline": "Monet-inspired design with Dual Sony OIS and 3x Periscope Camera",
-    "priceStarting": 32999,
-    "priceDisplay": "₹32,999 - ₹36,999",
+    "id": "oneplus-nord-ce-3-5g",
+    "slug": "oneplus-nord-ce-3-5g",
+    "brand": "OnePlus",
+    "model": "Nord CE 3 5G",
     "is5G": true,
-    "badge": "Camera Master",
-    "variants": [
-      { "storage": "256GB", "ram": "8GB", "price": 32999 },
-      { "storage": "512GB", "ram": "12GB", "price": 36999 }
+    "image": "/images/mobiles/139.jpg",
+    "images": [
+      "/images/mobiles/139.jpg",
+      "/images/mobiles/140.jpg"
     ],
-    "colors": ["Monet Gold", "Emerald Green"],
-    "specs": {
-      "display": "6.7\" 120Hz Curved Vision AMOLED",
-      "processor": "Snapdragon 7s Gen 2 (4nm)",
-      "camera": "50MP Sony LYT-701 OIS + 50MP Sony LYT-600 3x Periscope",
-      "battery": "5200 mAh · 80W SUPERVOOC"
-    },
-    "inStock": true
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
   },
   {
-    "id": "redmi-note-13-pro-plus",
-    "slug": "redmi-note-13-pro-plus",
-    "brand": "Xiaomi",
-    "model": "Redmi Note 13 Pro+ 5G",
-    "tagline": "200MP OIS Camera with 120W HyperCharge and IP68 Water Protection",
-    "priceStarting": 30999,
-    "priceDisplay": "₹30,999 - ₹34,999",
+    "id": "oneplus-nord-ce-3-lite-5g",
+    "slug": "oneplus-nord-ce-3-lite-5g",
+    "brand": "OnePlus",
+    "model": "Nord CE 3 Lite 5G",
     "is5G": true,
-    "badge": "Best Value",
-    "variants": [
-      { "storage": "256GB", "ram": "8GB", "price": 30999 },
-      { "storage": "512GB", "ram": "12GB", "price": 34999 }
+    "image": "/images/mobiles/137.jpg",
+    "images": [
+      "/images/mobiles/137.jpg",
+      "/images/mobiles/138.jpg",
+      "/images/mobiles/141.jpg",
+      "/images/mobiles/142.jpg",
+      "/images/mobiles/133.jpg",
+      "/images/mobiles/134.jpg"
     ],
-    "colors": ["Fusion Purple", "Fusion Black", "Fusion White"],
-    "specs": {
-      "display": "6.67\" 1.5K 3D Curved AMOLED 120Hz",
-      "processor": "MediaTek Dimensity 7200-Ultra (4nm)",
-      "camera": "200MP Samsung ISOCELL HP3 OIS + 8MP + 2MP",
-      "battery": "5000 mAh · 120W HyperCharge (100% in 19 mins)"
-    },
-    "inStock": true
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
   },
   {
-    "id": "oppo-reno-12-pro-5g",
-    "slug": "oppo-reno-12-pro-5g",
+    "id": "oppo-oppo-a17",
+    "slug": "oppo-oppo-a17",
     "brand": "Oppo",
-    "model": "Oppo Reno 12 Pro 5G",
-    "tagline": "AI Portrait smartphone with Quad-Curved Infinite View Screen",
-    "priceStarting": 36999,
-    "priceDisplay": "₹36,999 - ₹40,999",
-    "is5G": true,
-    "badge": "AI Camera",
-    "variants": [
-      { "storage": "256GB", "ram": "12GB", "price": 36999 },
-      { "storage": "512GB", "ram": "12GB", "price": 40999 }
+    "model": "Oppo A17",
+    "is5G": false,
+    "image": "/images/mobiles/143.jpg",
+    "images": [
+      "/images/mobiles/143.jpg",
+      "/images/mobiles/144.jpg",
+      "/images/mobiles/145.jpg"
     ],
-    "colors": ["Sunset Gold", "Space Brown"],
-    "specs": {
-      "display": "6.7\" FHD+ 120Hz Quad-Curved AMOLED",
-      "processor": "MediaTek Dimensity 7300-Energy (4nm)",
-      "camera": "50MP Sony LYT-600 OIS + 50MP Telephoto + 8MP Ultra-wide",
-      "battery": "5000 mAh · 80W SUPERVOOC"
-    },
-    "inStock": true
+    "variants": [
+      {
+        "storage": "64GB",
+        "ram": "4GB"
+      },
+      {
+        "storage": "128GB",
+        "ram": "6GB"
+      }
+    ]
   },
   {
-    "id": "vivo-y200-5g",
-    "slug": "vivo-y200-5g",
-    "brand": "Vivo",
-    "model": "Vivo Y200 5G",
-    "tagline": "Ultra-slim design with Smart Aura Light Portrait and 120Hz Ultra Vision AMOLED",
-    "priceStarting": 21999,
-    "priceDisplay": "₹21,999 - ₹23,999",
-    "is5G": true,
-    "badge": "Budget 5G",
-    "variants": [
-      { "storage": "128GB", "ram": "8GB", "price": 21999 },
-      { "storage": "256GB", "ram": "8GB", "price": 23999 }
+    "id": "oppo-oppo-a18-a38",
+    "slug": "oppo-oppo-a18-a38",
+    "brand": "Oppo",
+    "model": "Oppo A18 / A38",
+    "is5G": false,
+    "image": "/images/mobiles/149.jpg",
+    "images": [
+      "/images/mobiles/149.jpg",
+      "/images/mobiles/150.jpg",
+      "/images/mobiles/151.jpg",
+      "/images/mobiles/152.jpg"
     ],
-    "colors": ["Desert Gold", "Jungle Green"],
-    "specs": {
-      "display": "6.67\" FHD+ AMOLED 120Hz",
-      "processor": "Snapdragon 4 Gen 1 (6nm)",
-      "camera": "64MP OIS Anti-Shake + 2MP Bokeh with Smart Aura Light",
-      "battery": "4800 mAh · 44W FlashCharge"
-    },
-    "inStock": true
+    "variants": [
+      {
+        "storage": "64GB",
+        "ram": "4GB"
+      },
+      {
+        "storage": "128GB",
+        "ram": "6GB"
+      }
+    ]
   },
   {
-    "id": "samsung-galaxy-m35-5g",
-    "slug": "samsung-galaxy-m35-5g",
-    "brand": "Samsung",
-    "model": "Galaxy M35 5G",
-    "tagline": "Monster 6000 mAh battery with 120Hz Super AMOLED and Vapor Cooling",
-    "priceStarting": 16999,
-    "priceDisplay": "₹16,999 - ₹19,999",
-    "is5G": true,
-    "badge": "Monster Battery",
-    "variants": [
-      { "storage": "128GB", "ram": "6GB", "price": 16999 },
-      { "storage": "128GB", "ram": "8GB", "price": 18499 },
-      { "storage": "256GB", "ram": "8GB", "price": 19999 }
+    "id": "oppo-oppo-a57",
+    "slug": "oppo-oppo-a57",
+    "brand": "Oppo",
+    "model": "Oppo A57",
+    "is5G": false,
+    "image": "/images/mobiles/146.jpg",
+    "images": [
+      "/images/mobiles/146.jpg",
+      "/images/mobiles/147.jpg",
+      "/images/mobiles/148.jpg"
     ],
-    "colors": ["Daybreak Blue", "Moonlight Blue", "Thunder Grey"],
-    "specs": {
-      "display": "6.6\" FHD+ Super AMOLED 120Hz (1000 nits)",
-      "processor": "Exynos 1380 (5nm) with Vapor Cooling Chamber",
-      "camera": "50MP OIS No Shake + 8MP Ultra-wide + 2MP Macro",
-      "battery": "6000 mAh Monster Battery · 25W Fast Charging"
-    },
-    "inStock": true
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
   },
   {
-    "id": "realme-narzo-70-turbo-5g",
-    "slug": "realme-narzo-70-turbo-5g",
+    "id": "oppo-oppo-a78-a58",
+    "slug": "oppo-oppo-a78-a58",
+    "brand": "Oppo",
+    "model": "Oppo A78 / A58",
+    "is5G": false,
+    "image": "/images/mobiles/15.png",
+    "images": [
+      "/images/mobiles/15.png",
+      "/images/mobiles/153.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "oppo-oppo-f23-5g",
+    "slug": "oppo-oppo-f23-5g",
+    "brand": "Oppo",
+    "model": "Oppo F23 5G",
+    "is5G": true,
+    "image": "/images/mobiles/154.jpg",
+    "images": [
+      "/images/mobiles/154.jpg",
+      "/images/mobiles/155.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "oppo-oppo-reno10-5g",
+    "slug": "oppo-oppo-reno10-5g",
+    "brand": "Oppo",
+    "model": "Oppo Reno10 5G",
+    "is5G": true,
+    "image": "/images/mobiles/156.jpg",
+    "images": [
+      "/images/mobiles/156.jpg",
+      "/images/mobiles/157.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "oppo-oppo-reno10-pro-5g",
+    "slug": "oppo-oppo-reno10-pro-5g",
+    "brand": "Oppo",
+    "model": "Oppo Reno10 Pro 5G",
+    "is5G": true,
+    "image": "/images/mobiles/158.jpg",
+    "images": [
+      "/images/mobiles/158.jpg",
+      "/images/mobiles/159.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "oppo-oppo-reno10-pro-5g",
+    "slug": "oppo-oppo-reno10-pro-5g",
+    "brand": "Oppo",
+    "model": "Oppo Reno10 Pro+ 5G",
+    "is5G": true,
+    "image": "/images/mobiles/160.jpg",
+    "images": [
+      "/images/mobiles/160.jpg",
+      "/images/mobiles/161.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "realme-realme-10-pro-5g",
+    "slug": "realme-realme-10-pro-5g",
     "brand": "Realme",
-    "model": "Realme Narzo 70 Turbo 5G",
-    "tagline": "Turbocharged gaming with Dimensity 7300-Energy and Stainless Steel VC cooling",
-    "priceStarting": 14999,
-    "priceDisplay": "₹14,999 - ₹17,999",
+    "model": "Realme 10 Pro 5G",
     "is5G": true,
-    "badge": "Gaming Hero",
-    "variants": [
-      { "storage": "128GB", "ram": "6GB", "price": 14999 },
-      { "storage": "128GB", "ram": "8GB", "price": 16499 },
-      { "storage": "256GB", "ram": "12GB", "price": 17999 }
+    "image": "/images/mobiles/162.jpg",
+    "images": [
+      "/images/mobiles/162.jpg",
+      "/images/mobiles/163.jpg",
+      "/images/mobiles/164.jpg"
     ],
-    "colors": ["Turbo Yellow", "Turbo Green", "Turbo Purple"],
-    "specs": {
-      "display": "6.67\" OLED Esports Display 120Hz",
-      "processor": "MediaTek Dimensity 7300-Energy (4nm)",
-      "camera": "50MP AI Main Camera",
-      "battery": "5000 mAh · 45W Ultra Charge"
-    },
-    "inStock": true
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "realme-realme-11-pro-5g",
+    "slug": "realme-realme-11-pro-5g",
+    "brand": "Realme",
+    "model": "Realme 11 Pro+ 5G",
+    "is5G": true,
+    "image": "/images/mobiles/165.jpg",
+    "images": [
+      "/images/mobiles/165.jpg",
+      "/images/mobiles/166.jpg",
+      "/images/mobiles/167.jpg",
+      "/images/mobiles/168.jpg",
+      "/images/mobiles/169.jpg",
+      "/images/mobiles/170.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "realme-realme-9-4g",
+    "slug": "realme-realme-9-4g",
+    "brand": "Realme",
+    "model": "Realme 9 (4G)",
+    "is5G": false,
+    "image": "/images/mobiles/171.jpg",
+    "images": [
+      "/images/mobiles/171.jpg",
+      "/images/mobiles/172.jpg",
+      "/images/mobiles/173.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "realme-realme-c100i",
+    "slug": "realme-realme-c100i",
+    "brand": "Realme",
+    "model": "Realme C100i",
+    "is5G": false,
+    "image": "/images/mobiles/cf7a47a19076cb0dc283b62c212c94ed.jpg",
+    "images": [
+      "/images/mobiles/cf7a47a19076cb0dc283b62c212c94ed.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "64GB",
+        "ram": "4GB"
+      },
+      {
+        "storage": "128GB",
+        "ram": "6GB"
+      }
+    ]
+  },
+  {
+    "id": "realme-realme-c30",
+    "slug": "realme-realme-c30",
+    "brand": "Realme",
+    "model": "Realme C30",
+    "is5G": false,
+    "image": "/images/mobiles/174.jpg",
+    "images": [
+      "/images/mobiles/174.jpg",
+      "/images/mobiles/175.jpg",
+      "/images/mobiles/176.jpg",
+      "/images/mobiles/177.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "64GB",
+        "ram": "4GB"
+      },
+      {
+        "storage": "128GB",
+        "ram": "6GB"
+      }
+    ]
+  },
+  {
+    "id": "realme-realme-c53",
+    "slug": "realme-realme-c53",
+    "brand": "Realme",
+    "model": "Realme C53",
+    "is5G": false,
+    "image": "/images/mobiles/178.jpg",
+    "images": [
+      "/images/mobiles/178.jpg",
+      "/images/mobiles/179.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "realme-realme-c55",
+    "slug": "realme-realme-c55",
+    "brand": "Realme",
+    "model": "Realme C55",
+    "is5G": false,
+    "image": "/images/mobiles/180.jpg",
+    "images": [
+      "/images/mobiles/180.jpg",
+      "/images/mobiles/181.jpg",
+      "/images/mobiles/182.jpg",
+      "/images/mobiles/183.jpg",
+      "/images/mobiles/184.jpg",
+      "/images/mobiles/185.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "realme-realme-c71",
+    "slug": "realme-realme-c71",
+    "brand": "Realme",
+    "model": "Realme C71",
+    "is5G": false,
+    "image": "/images/mobiles/61d2ef34a8e75462e27adefce89f5bcf.jpg",
+    "images": [
+      "/images/mobiles/61d2ef34a8e75462e27adefce89f5bcf.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "realme-realme-narzo-c-series",
+    "slug": "realme-realme-narzo-c-series",
+    "brand": "Realme",
+    "model": "Realme Narzo / C-Series",
+    "is5G": false,
+    "image": "/images/mobiles/48b192fdeff48f0cd6334670569fb76c.jpg",
+    "images": [
+      "/images/mobiles/48b192fdeff48f0cd6334670569fb76c.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "realme-realme-p4-lite-5g",
+    "slug": "realme-realme-p4-lite-5g",
+    "brand": "Realme",
+    "model": "Realme P4 Lite 5G",
+    "is5G": true,
+    "image": "/images/mobiles/a916ee74f0302d7ae5c90f384404e9a3.jpg",
+    "images": [
+      "/images/mobiles/a916ee74f0302d7ae5c90f384404e9a3.jpg",
+      "/images/mobiles/c0ae3331cf21a52ba865b414660932da.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "realme-realme-p4x-5g",
+    "slug": "realme-realme-p4x-5g",
+    "brand": "Realme",
+    "model": "Realme P4x 5G",
+    "is5G": true,
+    "image": "/images/mobiles/0ff7522155be7d82fb805fb893ce235b.jpg",
+    "images": [
+      "/images/mobiles/0ff7522155be7d82fb805fb893ce235b.jpg",
+      "/images/mobiles/1395a8f957627ccec17906a25389a082.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "redmi-xiaomi-redmi-12",
+    "slug": "redmi-xiaomi-redmi-12",
+    "brand": "Redmi (Xiaomi)",
+    "model": "Redmi 12",
+    "is5G": false,
+    "image": "/images/mobiles/186.jpg",
+    "images": [
+      "/images/mobiles/186.jpg",
+      "/images/mobiles/187.jpg",
+      "/images/mobiles/188.jpg",
+      "/images/mobiles/189.jpg",
+      "/images/mobiles/190.jpg",
+      "/images/mobiles/191.jpg",
+      "/images/mobiles/192.jpg",
+      "/images/mobiles/193.jpg",
+      "/images/mobiles/194.jpg",
+      "/images/mobiles/195.jpg",
+      "/images/mobiles/196.jpg",
+      "/images/mobiles/197.jpg",
+      "/images/mobiles/198.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "redmi-xiaomi-redmi-12c",
+    "slug": "redmi-xiaomi-redmi-12c",
+    "brand": "Redmi (Xiaomi)",
+    "model": "Redmi 12C",
+    "is5G": false,
+    "image": "/images/mobiles/Lavender_Purple.jpg",
+    "images": [
+      "/images/mobiles/Lavender_Purple.jpg",
+      "/images/mobiles/Lavender_Purple1.jpg",
+      "/images/mobiles/Matte_Black.jpg",
+      "/images/mobiles/Matte_Black1.jpg",
+      "/images/mobiles/Mint_Green.jpg",
+      "/images/mobiles/Mint_Green1.jpg",
+      "/images/mobiles/Royal_Blue.jpg",
+      "/images/mobiles/Royal_Blue1.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "redmi-xiaomi-redmi-a1",
+    "slug": "redmi-xiaomi-redmi-a1",
+    "brand": "Redmi (Xiaomi)",
+    "model": "Redmi A1",
+    "is5G": false,
+    "image": "/images/mobiles/883818ac82fc4a99612ce94d32b447f8.jpg",
+    "images": [
+      "/images/mobiles/883818ac82fc4a99612ce94d32b447f8.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "64GB",
+        "ram": "4GB"
+      },
+      {
+        "storage": "128GB",
+        "ram": "6GB"
+      }
+    ]
+  },
+  {
+    "id": "redmi-xiaomi-redmi-a2",
+    "slug": "redmi-xiaomi-redmi-a2",
+    "brand": "Redmi (Xiaomi)",
+    "model": "Redmi A2",
+    "is5G": false,
+    "image": "/images/mobiles/199.jpg",
+    "images": [
+      "/images/mobiles/199.jpg",
+      "/images/mobiles/apple.jpeg"
+    ],
+    "variants": [
+      {
+        "storage": "64GB",
+        "ram": "4GB"
+      },
+      {
+        "storage": "128GB",
+        "ram": "6GB"
+      }
+    ]
+  },
+  {
+    "id": "redmi-xiaomi-redmi-a2",
+    "slug": "redmi-xiaomi-redmi-a2",
+    "brand": "Redmi (Xiaomi)",
+    "model": "Redmi A2+",
+    "is5G": false,
+    "image": "/images/mobiles/Aqua_Blue.jpg",
+    "images": [
+      "/images/mobiles/Aqua_Blue.jpg",
+      "/images/mobiles/Classic_Black.jpg",
+      "/images/mobiles/Sea_Green.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "64GB",
+        "ram": "4GB"
+      },
+      {
+        "storage": "128GB",
+        "ram": "6GB"
+      }
+    ]
+  },
+  {
+    "id": "redmi-xiaomi-redmi-note-12-4g",
+    "slug": "redmi-xiaomi-redmi-note-12-4g",
+    "brand": "Redmi (Xiaomi)",
+    "model": "Redmi Note 12 4G",
+    "is5G": false,
+    "image": "/images/mobiles/b.jpg",
+    "images": [
+      "/images/mobiles/b.jpg",
+      "/images/mobiles/b09c3e102d9e19c7c5c18a999b6f97f5.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "redmi-xiaomi-redmi-note-12-5g",
+    "slug": "redmi-xiaomi-redmi-note-12-5g",
+    "brand": "Redmi (Xiaomi)",
+    "model": "Redmi Note 12 5G",
+    "is5G": true,
+    "image": "/images/mobiles/4639e483762decbe35b990318d46783c.jpg",
+    "images": [
+      "/images/mobiles/4639e483762decbe35b990318d46783c.jpg",
+      "/images/mobiles/6e2c1d25efd6d575ebfe7d6a3179d64e.jpg",
+      "/images/mobiles/ec62e4a5b10278ca25663fe161fc6110.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "redmi-xiaomi-redmi-note-12-pro-5g",
+    "slug": "redmi-xiaomi-redmi-note-12-pro-5g",
+    "brand": "Redmi (Xiaomi)",
+    "model": "Redmi Note 12 Pro 5G",
+    "is5G": true,
+    "image": "/images/mobiles/dd82704656f7a378c5f56846fb02f10c.jpg",
+    "images": [
+      "/images/mobiles/dd82704656f7a378c5f56846fb02f10c.jpg",
+      "/images/mobiles/e770baf75085cba84a610d18a5c957ab.jpg",
+      "/images/mobiles/ef733dd7ce63833b9568915cd3fa93ec.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "redmi-xiaomi-redmi-note-12-pro-5g",
+    "slug": "redmi-xiaomi-redmi-note-12-pro-5g",
+    "brand": "Redmi (Xiaomi)",
+    "model": "Redmi Note 12 Pro+ 5G",
+    "is5G": true,
+    "image": "/images/mobiles/76f38b1ca46e8b9e94581c93534c3a49.jpg",
+    "images": [
+      "/images/mobiles/76f38b1ca46e8b9e94581c93534c3a49.jpg",
+      "/images/mobiles/771bf804ad199880d4f5235be0be5a6a.jpg",
+      "/images/mobiles/9148bb6798e1000bc8ba69ad81e9e4a8.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-a03-core",
+    "slug": "samsung-galaxy-a03-core",
+    "brand": "Samsung",
+    "model": "Galaxy A03 Core",
+    "is5G": false,
+    "image": "/images/mobiles/40d724544215d9d28548bdbe4986cf6a.jpg",
+    "images": [
+      "/images/mobiles/40d724544215d9d28548bdbe4986cf6a.jpg",
+      "/images/mobiles/5b6b15405332e59336dee093fe3ad09b.jpg",
+      "/images/mobiles/7b97d84616536c8622becd50f32ceb4e.jpg",
+      "/images/mobiles/ea8abb193af47de6926ab1549f1cdf54.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "64GB",
+        "ram": "4GB"
+      },
+      {
+        "storage": "128GB",
+        "ram": "6GB"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-a04",
+    "slug": "samsung-galaxy-a04",
+    "brand": "Samsung",
+    "model": "Galaxy A04",
+    "is5G": false,
+    "image": "/images/mobiles/0bf7cb85ce4f194440ba52751135ff54.jpg",
+    "images": [
+      "/images/mobiles/0bf7cb85ce4f194440ba52751135ff54.jpg",
+      "/images/mobiles/16bd17305dd452bff6e5beef94c959b7.jpg",
+      "/images/mobiles/53e93ec42cbb26ddb8c9011bf6ddf261.jpg",
+      "/images/mobiles/55a338f9d21cd3dfc90a46a11a956510.jpg",
+      "/images/mobiles/7e39161b99357897dde469e064fc0807.jpg",
+      "/images/mobiles/aa6d570666b98fe22b0a9e830ade9db2.jpg",
+      "/images/mobiles/de1fcb86fec9659c34d6c82c5d8d9d8e.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "64GB",
+        "ram": "4GB"
+      },
+      {
+        "storage": "128GB",
+        "ram": "6GB"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-a14",
+    "slug": "samsung-galaxy-a14",
+    "brand": "Samsung",
+    "model": "Galaxy A14",
+    "is5G": false,
+    "image": "/images/mobiles/6011759868781356e1bf62a2fbd85d02.jpg",
+    "images": [
+      "/images/mobiles/6011759868781356e1bf62a2fbd85d02.jpg",
+      "/images/mobiles/62fa2c5392b3a225575498cb9c46b73c.jpg",
+      "/images/mobiles/8c9b02d1faf0638cc8d2adfb5dcca460.jpg",
+      "/images/mobiles/aaee499e13b582ec560518b738400ec0.jpg",
+      "/images/mobiles/b07f55b898c99ccf45299d507286f50d.jpg",
+      "/images/mobiles/cef7ebcc7ecb8d183fab3fd2ef12eefc.jpg",
+      "/images/mobiles/fbd85145631bf225ec673c51d36b987f.jpg",
+      "/images/mobiles/ff54140b2aaf8a6f041961507385b4fe.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "64GB",
+        "ram": "4GB"
+      },
+      {
+        "storage": "128GB",
+        "ram": "6GB"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-a17-5g",
+    "slug": "samsung-galaxy-a17-5g",
+    "brand": "Samsung",
+    "model": "Galaxy A17 5G",
+    "is5G": true,
+    "image": "/images/mobiles/b87c2a720075e0be6dce87db6fae5538.jpg",
+    "images": [
+      "/images/mobiles/b87c2a720075e0be6dce87db6fae5538.jpg",
+      "/images/mobiles/f1664bf919982a0f6beb2ef7f91bd455.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "64GB",
+        "ram": "4GB"
+      },
+      {
+        "storage": "128GB",
+        "ram": "6GB"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-a34-5g",
+    "slug": "samsung-galaxy-a34-5g",
+    "brand": "Samsung",
+    "model": "Galaxy A34 5G",
+    "is5G": true,
+    "image": "/images/mobiles/1889207b9e3c40083679c609b6ae2c7b.jpg",
+    "images": [
+      "/images/mobiles/1889207b9e3c40083679c609b6ae2c7b.jpg",
+      "/images/mobiles/2d399d4c9b2938df53564f6e88bdca51.jpg",
+      "/images/mobiles/89bc60b9c71d59fb8ee26d9f3b1b09eb.jpg",
+      "/images/mobiles/fe9b40056c43cad57907e96b8073ca37.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-a54-5g",
+    "slug": "samsung-galaxy-a54-5g",
+    "brand": "Samsung",
+    "model": "Galaxy A54 5G",
+    "is5G": true,
+    "image": "/images/mobiles/086dc505a37c1c71ecadaf25b922f95a.jpg",
+    "images": [
+      "/images/mobiles/086dc505a37c1c71ecadaf25b922f95a.jpg",
+      "/images/mobiles/647a26424070d2286e758d07ee9e4a35.jpg",
+      "/images/mobiles/bd3e708f5f9ba3b8f8730ee94c11ec0c.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-f14-5g",
+    "slug": "samsung-galaxy-f14-5g",
+    "brand": "Samsung",
+    "model": "Galaxy F14 5G",
+    "is5G": true,
+    "image": "/images/mobiles/274d6b534b2901979297d3fa0a47f1d7.jpg",
+    "images": [
+      "/images/mobiles/274d6b534b2901979297d3fa0a47f1d7.jpg",
+      "/images/mobiles/3759cade6888db6026526d35f5907f89.jpg",
+      "/images/mobiles/4abf0b4664456d1245660d241ac97551.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-s23",
+    "slug": "samsung-galaxy-s23",
+    "brand": "Samsung",
+    "model": "Galaxy S23",
+    "is5G": true,
+    "image": "/images/mobiles/95e3e0335e414337c301043d720c225d.jpg",
+    "images": [
+      "/images/mobiles/95e3e0335e414337c301043d720c225d.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-s24",
+    "slug": "samsung-galaxy-s24",
+    "brand": "Samsung",
+    "model": "Galaxy S24",
+    "is5G": true,
+    "image": "/images/mobiles/8cfc866c86fffb6b08927b9b63995aab.jpg",
+    "images": [
+      "/images/mobiles/8cfc866c86fffb6b08927b9b63995aab.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-z-flip5",
+    "slug": "samsung-galaxy-z-flip5",
+    "brand": "Samsung",
+    "model": "Galaxy Z Flip5",
+    "is5G": true,
+    "image": "/images/mobiles/04a0ac42df634fac79c357fa98c12eb7.jpg",
+    "images": [
+      "/images/mobiles/04a0ac42df634fac79c357fa98c12eb7.jpg",
+      "/images/mobiles/193ec33e5602ba0b199751d827582ca0.jpg",
+      "/images/mobiles/5daf7f5734a031c4d07a98177723b02c.jpg",
+      "/images/mobiles/91941cadad3177f54f408824b8ba6abb.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-z-flip6",
+    "slug": "samsung-galaxy-z-flip6",
+    "brand": "Samsung",
+    "model": "Galaxy Z Flip6",
+    "is5G": true,
+    "image": "/images/mobiles/91cc6ade008a92a994e1cc9acc2db309.jpg",
+    "images": [
+      "/images/mobiles/91cc6ade008a92a994e1cc9acc2db309.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-z-fold",
+    "slug": "samsung-galaxy-z-fold",
+    "brand": "Samsung",
+    "model": "Galaxy Z Fold",
+    "is5G": true,
+    "image": "/images/mobiles/4790f1ae380a3f43bf360829aed8c9d2.webp",
+    "images": [
+      "/images/mobiles/4790f1ae380a3f43bf360829aed8c9d2.webp"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-z-fold5",
+    "slug": "samsung-galaxy-z-fold5",
+    "brand": "Samsung",
+    "model": "Galaxy Z Fold5",
+    "is5G": true,
+    "image": "/images/mobiles/b2265c94f8362f2ae5f37fec6032ce4a.jpg",
+    "images": [
+      "/images/mobiles/b2265c94f8362f2ae5f37fec6032ce4a.jpg",
+      "/images/mobiles/c24036684c24243024734db145fda78f.jpg",
+      "/images/mobiles/f633c53e1414d0a93582deaaf7c4dfb0.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-z-fold6",
+    "slug": "samsung-galaxy-z-fold6",
+    "brand": "Samsung",
+    "model": "Galaxy Z Fold6",
+    "is5G": true,
+    "image": "/images/mobiles/4e045348bf273b7017780cc91455fcae.jpg",
+    "images": [
+      "/images/mobiles/4e045348bf273b7017780cc91455fcae.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-z-fold8",
+    "slug": "samsung-galaxy-z-fold8",
+    "brand": "Samsung",
+    "model": "Galaxy Z Fold8",
+    "is5G": true,
+    "image": "/images/mobiles/52735360858ac955e8a345f6a7dcffd6.jpg",
+    "images": [
+      "/images/mobiles/52735360858ac955e8a345f6a7dcffd6.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-z-fold8-ultra",
+    "slug": "samsung-galaxy-z-fold8-ultra",
+    "brand": "Samsung",
+    "model": "Galaxy Z Fold8 Ultra",
+    "is5G": true,
+    "image": "/images/mobiles/936b9fb88aef7fb6270b53daac75d0fa.webp",
+    "images": [
+      "/images/mobiles/936b9fb88aef7fb6270b53daac75d0fa.webp",
+      "/images/mobiles/b13877521b156df64c3291ad60c96ba8.jpg",
+      "/images/mobiles/e6c4b44b495a55c6eadd4fbf87fbd014.jpg",
+      "/images/mobiles/ef0147b342a1023f45009936b1b20784.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "vivo-vivo-v27-pro",
+    "slug": "vivo-vivo-v27-pro",
+    "brand": "Vivo",
+    "model": "Vivo V27 Pro",
+    "is5G": false,
+    "image": "/images/mobiles/860f2e365191d490f5df52f06e7623b0.jpg",
+    "images": [
+      "/images/mobiles/860f2e365191d490f5df52f06e7623b0.jpg",
+      "/images/mobiles/aa50e272b5741ed29d54c0702c0f4688.jpg",
+      "/images/mobiles/e1078ca7d2115cc10406ba50b7befecb.jpg",
+      "/images/mobiles/e1b853750a6e25feee62ddd9075dfdbc.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "vivo-vivo-y02t",
+    "slug": "vivo-vivo-y02t",
+    "brand": "Vivo",
+    "model": "Vivo Y02t",
+    "is5G": false,
+    "image": "/images/mobiles/0a83adc56f4190f6b5743aa9da1a8f76.jpg",
+    "images": [
+      "/images/mobiles/0a83adc56f4190f6b5743aa9da1a8f76.jpg",
+      "/images/mobiles/432eab88a2fba3ea0e4b61715d2d4ad8.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "64GB",
+        "ram": "4GB"
+      },
+      {
+        "storage": "128GB",
+        "ram": "6GB"
+      }
+    ]
+  },
+  {
+    "id": "vivo-vivo-y16",
+    "slug": "vivo-vivo-y16",
+    "brand": "Vivo",
+    "model": "Vivo Y16",
+    "is5G": false,
+    "image": "/images/mobiles/4d9a87ae0d210b95e8098c887f16e7c0.jpg",
+    "images": [
+      "/images/mobiles/4d9a87ae0d210b95e8098c887f16e7c0.jpg",
+      "/images/mobiles/d08dc0ea69efba5a195380b4c3f51d9e.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "64GB",
+        "ram": "4GB"
+      },
+      {
+        "storage": "128GB",
+        "ram": "6GB"
+      }
+    ]
+  },
+  {
+    "id": "vivo-vivo-y22",
+    "slug": "vivo-vivo-y22",
+    "brand": "Vivo",
+    "model": "Vivo Y22",
+    "is5G": false,
+    "image": "/images/mobiles/9e9b590aa1d3a05c1270f0e9e2ca84cd.jpg",
+    "images": [
+      "/images/mobiles/9e9b590aa1d3a05c1270f0e9e2ca84cd.jpg",
+      "/images/mobiles/de52c06bc1f3ee8d7e6de86ee9556d62.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "vivo-vivo-y27",
+    "slug": "vivo-vivo-y27",
+    "brand": "Vivo",
+    "model": "Vivo Y27",
+    "is5G": false,
+    "image": "/images/mobiles/372c7e37518b5fdc9610291f82bbee8e.jpg",
+    "images": [
+      "/images/mobiles/372c7e37518b5fdc9610291f82bbee8e.jpg",
+      "/images/mobiles/d8566c4ca8799c36535ac69a2a420762.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "vivo-vivo-y36",
+    "slug": "vivo-vivo-y36",
+    "brand": "Vivo",
+    "model": "Vivo Y36",
+    "is5G": false,
+    "image": "/images/mobiles/063bb6103b61f4cfc536e6492583689b.jpg",
+    "images": [
+      "/images/mobiles/063bb6103b61f4cfc536e6492583689b.jpg",
+      "/images/mobiles/37e061d3b7f975b38ebac9ad1256389d.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
+  },
+  {
+    "id": "vivo-vivo-y56-5g",
+    "slug": "vivo-vivo-y56-5g",
+    "brand": "Vivo",
+    "model": "Vivo Y56 5G",
+    "is5G": true,
+    "image": "/images/mobiles/2e54b4326e932091cb0280a0d862102b.jpg",
+    "images": [
+      "/images/mobiles/2e54b4326e932091cb0280a0d862102b.jpg",
+      "/images/mobiles/830bee6f67b69b984ea99c2455e96307.jpg"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "ram": "8GB"
+      },
+      {
+        "storage": "256GB",
+        "ram": "8GB"
+      }
+    ]
   }
 ]

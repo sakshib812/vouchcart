@@ -4,51 +4,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= typeof pageTitle !== 'undefined' ? pageTitle : business.brandName %></title>
-  <meta name="description" content="<%= typeof metaDescription !== 'undefined' ? metaDescription : (business.brandName + ' - Retail & Utility Services') %>">
-  <meta name="theme-color" content="#FAF7F2">
+  <meta name="description" content="<%= typeof metaDescription !== 'undefined' ? metaDescription : (business.brandName + ' - Smartphones, Digital Gift Cards & Utility Enquiries') %>">
+  <meta name="theme-color" content="#FAF8F4">
 
   <!-- Open Graph Basics -->
   <meta property="og:title" content="<%= typeof pageTitle !== 'undefined' ? pageTitle : business.brandName %>">
-  <meta property="og:description" content="<%= typeof metaDescription !== 'undefined' ? metaDescription : (business.brandName + ' - Retail & Utility Services') %>">
+  <meta property="og:description" content="<%= typeof metaDescription !== 'undefined' ? metaDescription : (business.brandName + ' - Smartphones, Digital Gift Cards & Utility Enquiries') %>">
   <meta property="og:site_name" content="<%= business.brandName %>">
   <meta property="og:type" content="website">
 
-  <!-- Favicon (Square Emblem Only) -->
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/images/brand/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
+  <!-- Vouchcart Favicon Suite -->
+  <link rel="icon" href="/favicon.ico?v=3" sizes="any">
+  <link rel="icon" href="/images/brand/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="icon" href="/images/brand/favicon.png?v=3" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png?v=3">
 
-  <!-- Progressive Enhancement: Add .js class to <html> immediately -->
+  <!-- Progressive Enhancement -->
   <script>document.documentElement.classList.add('js');</script>
 
-  <!-- Core Stylesheets in strict cascade order -->
+  <!-- Core Stylesheets -->
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/css/motion.css">
+  <link rel="stylesheet" href="/css/vouchcart.css">
 </head>
 <body>
-  <!-- Accessible Skip-to-Content Link -->
   <a href="#main" class="skip-link">Skip to main content</a>
 
-  <!-- Global Header -->
   <%- include('../partials/header') %>
 
-  <!-- Main Landmark -->
   <main id="main">
     <%- body %>
   </main>
 
-  <!-- Reusable Accessible Enquiry & Booking Modal -->
   <%- include('../partials/enquiry-modal') %>
 
-  <!-- Global Footer -->
   <%- include('../partials/footer') %>
 
-  <!-- Deferred Scripts -->
   <script src="/js/motion.js" defer></script>
   <script src="/js/catalog.js" defer></script>
   <script src="/js/contact-form.js" defer></script>
-  <script src="/js/hero-video.js" defer></script>
 </body>
 </html>

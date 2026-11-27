@@ -1,8 +1,8 @@
 <header class="site-header" role="banner">
   <div class="container site-header__container">
-    <!-- Brand Logo -->
+    <!-- Vouchcart Logo -->
     <a href="/" class="site-header__logo-link" aria-label="<%= business.brandName %> home">
-      <img src="/images/brand/logo.svg" alt="<%= business.brandName %>" width="106" height="38" class="site-header__logo-img">
+      <img src="/images/brand/logo.png?v=3" alt="<%= business.brandName %>" width="64" height="44" class="site-header__logo-img" style="height: 44px; width: auto;">
     </a>
 
     <!-- Desktop Navigation -->
@@ -14,18 +14,18 @@
           </a>
         </li>
         <li class="site-nav__item">
+          <a href="/mobile" class="site-nav__link <%= currentPath === '/mobile' ? 'is-active' : '' %>" <%= currentPath === '/mobile' ? 'aria-current="page"' : '' %>>
+            Mobile Phones
+          </a>
+        </li>
+        <li class="site-nav__item">
+          <a href="/gift-cards" class="site-nav__link <%= currentPath.startsWith('/gift-cards') ? 'is-active' : '' %>" <%= currentPath.startsWith('/gift-cards') ? 'aria-current="page"' : '' %>>
+            Gift Cards
+          </a>
+        </li>
+        <li class="site-nav__item">
           <a href="/#services" class="site-nav__link" data-scroll-anchor>
             Services
-          </a>
-        </li>
-        <li class="site-nav__item">
-          <a href="/#brands" class="site-nav__link" data-scroll-anchor>
-            Brands
-          </a>
-        </li>
-        <li class="site-nav__item">
-          <a href="/gift-cards" class="site-nav__link <%= currentPath === '/gift-cards' ? 'is-active' : '' %>" <%= currentPath === '/gift-cards' ? 'aria-current="page"' : '' %>>
-            Gift Cards
           </a>
         </li>
         <li class="site-nav__item">
@@ -38,15 +38,14 @@
 
     <!-- Header Actions -->
     <div class="site-header__actions">
-      <!-- Talk to us Tab / Button (Redirects to Contact Details) -->
-      <a href="/contact" class="btn btn--sm btn--primary header-talk-btn" aria-label="Talk to us - Contact <%= business.brandName %>">
-        <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 15px; height: 15px; margin-right: 6px;">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      <a href="/contact" class="btn btn--sm btn--primary header-talk-btn" aria-label="Enquire with <%= business.brandName %>">
+        <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 15px; height: 15px; margin-right: 4px;">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+          <polyline points="22,6 12,13 2,6"></polyline>
         </svg>
-        <span>Talk to us</span>
+        <span>Enquire</span>
       </a>
 
-      <!-- Mobile Navigation Hamburger Toggle -->
       <button type="button" class="mobile-nav-toggle" data-mobile-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
         <span class="mobile-nav-toggle__bar"></span>
         <span class="mobile-nav-toggle__bar"></span>
@@ -65,18 +64,18 @@
           </a>
         </li>
         <li>
+          <a href="/mobile" class="mobile-nav__link <%= currentPath === '/mobile' ? 'is-active' : '' %>" <%= currentPath === '/mobile' ? 'aria-current="page"' : '' %>>
+            Mobile Phones
+          </a>
+        </li>
+        <li>
+          <a href="/gift-cards" class="mobile-nav__link <%= currentPath.startsWith('/gift-cards') ? 'is-active' : '' %>" <%= currentPath.startsWith('/gift-cards') ? 'aria-current="page"' : '' %>>
+            Gift Cards
+          </a>
+        </li>
+        <li>
           <a href="/#services" class="mobile-nav__link" data-scroll-anchor>
             Services
-          </a>
-        </li>
-        <li>
-          <a href="/#brands" class="mobile-nav__link" data-scroll-anchor>
-            Brands
-          </a>
-        </li>
-        <li>
-          <a href="/gift-cards" class="mobile-nav__link <%= currentPath === '/gift-cards' ? 'is-active' : '' %>" <%= currentPath === '/gift-cards' ? 'aria-current="page"' : '' %>>
-            Gift Cards
           </a>
         </li>
         <li>
@@ -88,7 +87,7 @@
 
       <div class="mobile-nav__actions">
         <a href="/contact" class="btn btn--primary btn--lg" style="width: 100%;">
-          Talk to us &rarr;
+          Submit Enquiry &rarr;
         </a>
       </div>
     </div>

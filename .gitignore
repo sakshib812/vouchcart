@@ -7,3 +7,4 @@ data/*.sqlite*
 outbox/*.html
 outbox/*.csv
 !outbox/.gitkeep
+balaji-mobile/
