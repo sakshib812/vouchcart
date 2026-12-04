@@ -1,0 +1,81 @@
+---
+import MarketingLayout from '../../layouts/MarketingLayout.astro';
+import GiftCard3DFlip from '../../islands/GiftCard3DFlip';
+import { giftCards, business } from '../../data/catalog';
+
+export function getStaticPaths() {
+  return giftCards.map((card) => ({
+    params: { slug: card.slug },
+    props: { card }
+  }));
+}
+
+const { card } = Astro.props;
+const related = giftCards
+  .filter((c) => c.categorySlug === card.categorySlug && c.slug !== card.slug)
+  .slice(0, 4);
+---
+
+<MarketingLayout
+  title={`${card.name} Gift Card | ${business.brandName}`}
+  description={`View ${card.name} gift card denominations and submit an enquiry on ${business.brandName}.`}
+>
+  <section class="py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <a href="/gift-cards" class="inline-flex items-center gap-2 text-sm font-semibold text-[#3D4D42] hover:text-[#1C2B20] mb-8">
+        ← Back to Gift Cards
+      </a>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-6">
+          <GiftCard3DFlip
+            client:load
+            name={card.name}
+            category={card.category}
+            image={card.image}
+            amounts={card.amounts}
+          />
+        </div>
+
+        <div class="lg:col-span-6 space-y-6">
+          <span class="inline-block rounded-full bg-[#F3EFE6] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#A6833A]">
+            {card.category}
+          </span>
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-[#1C2B20]">
+            {card.name} Gift Card
+          </h1>
+          <p class="text-base text-[#3D4D42] leading-relaxed">
+            Available in flexible denominations from ₹{Math.min(...(card.amounts.length ? card.amounts : [500])).toLocaleString('en-IN')} up to ₹{Math.max(...(card.amounts.length ? card.amounts : [10000])).toLocaleString('en-IN')}. Ideal for personal gifting, employee rewards, and corporate incentives.
+          </p>
+
+          <div class="glass-card rounded-2xl p-5 space-y-3 text-sm text-[#3D4D42]">
+            <p class="font-bold text-[#1C2B20]">Why Enquire with {business.brandName}?</p>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li>Verified brand-direct digital voucher codes</li>
+              <li>Dedicated support for single &amp; bulk corporate orders</li>
+              <li>Fast callback &amp; WhatsApp confirmation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {related.length > 0 && (
+        <div class="mt-20">
+          <h2 class="font-display text-2xl font-extrabold text-[#1C2B20] mb-6">
+            More in {card.category}
+          </h2>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {related.map((item) => (
+              <a href={`/gift-cards/${item.slug}`} class="glass-card rounded-3xl p-4 text-center">
+                <div class="aspect-square rounded-2xl bg-white p-3 flex items-center justify-center mb-3">
+                  <img src={item.image} alt={item.name} class="max-h-full max-w-full object-contain" />
+                </div>
+                <p class="font-display text-sm font-bold text-[#1C2B20] line-clamp-1">{item.name}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</MarketingLayout>

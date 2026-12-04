@@ -1,0 +1,113 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import EnquirySheet from '../islands/EnquirySheet';
+import { business } from '../data/catalog';
+import '../styles/global.css';
+
+interface Props {
+  arrival?: boolean;
+  customFooter?: boolean;
+  title?: string;
+  description?: string;
+}
+
+const {
+  arrival = false,
+  customFooter = false,
+  title = `${business.brandName} | Smartphones, Digital Gift Cards & Utility Enquiries`,
+  description = business.tagline
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://vouchcart.in').toString();
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: business.brandName,
+  description: business.tagline,
+  telephone: business.phone.display,
+  email: business.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: business.address.line1,
+    addressLocality: business.address.city,
+    addressRegion: business.address.state,
+    postalCode: business.address.postalCode,
+    addressCountry: 'IN'
+  }
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {arrival && <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />}
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- iOS & PWA Meta -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="theme-color" content="#FAF8F4" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={business.brandName} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+
+    <!-- Icons -->
+    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+    <link rel="icon" href="/images/brand/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png?v=3" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    <ClientRouter />
+  </head>
+  <body class="min-h-[100dvh] flex flex-col">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#1C2B20] focus:text-white"
+    >
+      Skip to main content
+    </a>
+
+    {!arrival && <Header />}
+
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+
+    {!customFooter && <Footer />}
+
+    <EnquirySheet client:idle />
+
+    <script>
+      function bindEnquireTriggers() {
+        document.querySelectorAll('[data-enquire-trigger]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const target = el as HTMLElement;
+            window.dispatchEvent(
+              new CustomEvent('vouchcart:enquire', {
+                detail: {
+                  type: target.dataset.enquireType || 'general',
+                  title: target.dataset.enquireTitle || 'Vouchcart Enquiry',
+                  brand: target.dataset.enquireBrand || '',
+                  variant: target.dataset.enquireVariant || ''
+                }
+              })
+            );
+          });
+        });
+      }
+      bindEnquireTriggers();
+      document.addEventListener('astro:after-swap', bindEnquireTriggers);
+    </script>
+  </body>
+</html>

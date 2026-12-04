@@ -1,0 +1,115 @@
+---
+interface Props {
+  name: string;
+  tone?: 'gold' | 'forest' | 'emerald' | 'amber' | 'sapphire';
+  size?: 'sm' | 'md' | 'lg';
+}
+
+const { name, tone = 'gold', size = 'md' } = Astro.props;
+
+const sizeClasses = {
+  sm: 'w-11 h-11 rounded-2xl',
+  md: 'w-14 h-14 rounded-[18px]',
+  lg: 'w-16 h-16 rounded-[22px]'
+}[size];
+
+const iconSizes = {
+  sm: 'w-5 h-5',
+  md: 'w-7 h-7',
+  lg: 'w-8 h-8'
+}[size];
+
+const toneStyles = {
+  gold: {
+    bg: 'linear-gradient(145deg, #F3DFAB 0%, #C3A463 55%, #8F6F2C 100%)',
+    shadow: '0 14px 26px -10px rgba(166, 131, 58, 0.55), inset 0 2px 3px rgba(255, 255, 255, 0.85), inset 0 -3px 6px rgba(110, 82, 24, 0.45)',
+    color: '#1C2B20'
+  },
+  forest: {
+    bg: 'linear-gradient(145deg, #3A5442 0%, #203023 58%, #101A12 100%)',
+    shadow: '0 14px 26px -10px rgba(28, 43, 32, 0.55), inset 0 2px 3px rgba(255, 255, 255, 0.35), inset 0 -3px 6px rgba(0, 0, 0, 0.5)',
+    color: '#F5E4B8'
+  },
+  emerald: {
+    bg: 'linear-gradient(145deg, #6EE7B7 0%, #10B981 55%, #047857 100%)',
+    shadow: '0 14px 26px -10px rgba(16, 185, 129, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.75), inset 0 -3px 6px rgba(4, 120, 87, 0.45)',
+    color: '#FFFFFF'
+  },
+  amber: {
+    bg: 'linear-gradient(145deg, #FDE68A 0%, #F59E0B 55%, #B45309 100%)',
+    shadow: '0 14px 26px -10px rgba(245, 158, 11, 0.48), inset 0 2px 3px rgba(255, 255, 255, 0.82), inset 0 -3px 6px rgba(180, 83, 9, 0.45)',
+    color: '#1C2B20'
+  },
+  sapphire: {
+    bg: 'linear-gradient(145deg, #93C5FD 0%, #3B82F6 55%, #1D4ED8 100%)',
+    shadow: '0 14px 26px -10px rgba(59, 130, 246, 0.48), inset 0 2px 3px rgba(255, 255, 255, 0.8), inset 0 -3px 6px rgba(29, 78, 216, 0.45)',
+    color: '#FFFFFF'
+  }
+}[tone];
+---
+
+<div
+  class={`relative inline-flex items-center justify-center shrink-0 overflow-hidden select-none transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-2 ${sizeClasses}`}
+  style={`background: ${toneStyles.bg}; box-shadow: ${toneStyles.shadow}; color: ${toneStyles.color};`}
+  aria-hidden="true"
+>
+  <!-- Top Glossy Specular Reflection Arc -->
+  <span
+    class="pointer-events-none absolute -top-1/2 -left-1/4 w-[150%] h-[95%] rounded-[100%] opacity-65"
+    style="background: linear-gradient(180deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.08) 70%, transparent 100%);"
+  ></span>
+
+  <!-- 3D Drop-Shadowed Icon Glyph -->
+  <span class="relative z-10 flex items-center justify-center drop-shadow-[0_2px_3px_rgba(0,0,0,0.22)]">
+    {name === 'zap' || name === 'electricity' ? (
+      <svg class={iconSizes} viewBox="0 0 24 24" fill="currentColor">
+        <path d="M13.5 2L4 13.5h7l-1.5 8.5L20 10.5h-7L13.5 2z" />
+      </svg>
+    ) : name === 'smartphone' || name === 'mobile_recharge' ? (
+      <svg class={iconSizes} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="2.5" width="12" height="19" rx="3" fill="currentColor" fill-opacity="0.18" />
+        <line x1="10.5" y1="18" x2="13.5" y2="18" />
+      </svg>
+    ) : name === 'tv' || name === 'dth' ? (
+      <svg class={iconSizes} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2.5" y="7" width="19" height="14" rx="3" fill="currentColor" fill-opacity="0.18" />
+        <polyline points="16.5 2.5 12 7 7.5 2.5" />
+      </svg>
+    ) : name === 'flame' || name === 'gas' ? (
+      <svg class={iconSizes} viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.5 2.5c.8 3.2 4 5.2 5.4 8.2 1 2.1.7 5.2-1 7.2A6.5 6.5 0 0 1 6 14.2c0-2.1 1-4.1 2.3-5.6.3 1.3 1.1 2.2 2.2 2.4-.7-2.6.2-5.6 2-8.5z" />
+      </svg>
+    ) : name === 'droplet' || name === 'water' ? (
+      <svg class={iconSizes} viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2.5S5.5 10 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10 12 2.5 12 2.5z" />
+      </svg>
+    ) : name === 'shield' || name === 'insurance' ? (
+      <svg class={iconSizes} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21.5s7.5-3.8 7.5-9.5V5.2L12 2.5 4.5 5.2V12c0 5.7 7.5 9.5 7.5 9.5z" fill="currentColor" fill-opacity="0.2" />
+        <polyline points="9 12 11.2 14.2 15.2 10" />
+      </svg>
+    ) : name === 'car' || name === 'fastag' ? (
+      <svg class={iconSizes} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 11l1.8-4.5A2 2 0 0 1 8.7 5.2h6.6a2 2 0 0 1 1.9 1.3L19 11v6.5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1V16H8.5v1.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11z" fill="currentColor" fill-opacity="0.18" />
+        <circle cx="8" cy="13.2" r="1" fill="currentColor" />
+        <circle cx="16" cy="13.2" r="1" fill="currentColor" />
+      </svg>
+    ) : name === 'gift' ? (
+      <svg class={iconSizes} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3.5" y="8" width="17" height="4" rx="1.2" fill="currentColor" fill-opacity="0.22" />
+        <rect x="5" y="12" width="14" height="9" rx="1.5" fill="currentColor" fill-opacity="0.14" />
+        <line x1="12" y1="8" x2="12" y2="21" />
+        <path d="M12 8H8.5a2 2 0 1 1 0-4C10.8 4 12 8 12 8zm0 0h3.5a2 2 0 1 0 0-4C13.2 4 12 8 12 8z" />
+      </svg>
+    ) : (
+      <svg class={iconSizes} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 3 3 9 21 9 12 3" fill="currentColor" fill-opacity="0.22" />
+        <line x1="6" y1="9" x2="6" y2="20" />
+        <line x1="10" y1="9" x2="10" y2="20" />
+        <line x1="14" y1="9" x2="14" y2="20" />
+        <line x1="18" y1="9" x2="18" y2="20" />
+        <line x1="3" y1="20" x2="21" y2="20" />
+      </svg>
+    )}
+  </span>
+</div>

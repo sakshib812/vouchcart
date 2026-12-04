@@ -1,0 +1,73 @@
+---
+import BracketButton from './BracketButton.astro';
+const contactPage = Astro.url.pathname.replace(/\/$/, '') === '/contact';
+---
+<header class="arrival-nav">
+  <a class="arrival-brand" href="/" aria-label="Vouchcart home"><svg aria-hidden="true" viewBox="0 0 36 38"><path fill="#e3c58a" d="M1 9h8l10 22-4 6zM11 2h7l6 13-5 10zM29 2h7L24 28l-4-8z"/></svg>Vouchcart</a>
+  <button type="button" class="menu-trigger" aria-label="Open navigation menu" aria-haspopup="dialog" aria-controls="arrival-menu" aria-expanded="false"><i></i><i></i></button>
+  {contactPage
+    ? <BracketButton data-enquire-trigger data-enquire-title="Enterprise Enquiry">Enquire Now</BracketButton>
+    : <BracketButton href="/contact">Enquire Now</BracketButton>}
+</header>
+<dialog id="arrival-menu" aria-label="Vouchcart navigation">
+  <button type="button" class="menu-close" autofocus>Close ×</button>
+  <nav aria-label="Main navigation">{[['Smartphones','/mobile'],['Gift Cards','/gift-cards'],['Utility Desks','/utilities'],['Enterprise Enquiries','/contact']].map(([label,href])=><a href={href}>{label}</a>)}</nav>
+  <p><span data-hours></span> · Hanumangarh, Rajasthan</p>
+</dialog>
+
+<script>
+  function initArrival(){
+    const hero=document.querySelector<HTMLElement>('.arrival');
+    if(!hero)return;
+    const controller=new AbortController();
+    const {signal}=controller;
+    const dialog=hero.querySelector<HTMLDialogElement>('dialog')!;
+    const trigger=hero.querySelector<HTMLButtonElement>('.menu-trigger')!;
+    const nav=hero.querySelector<HTMLElement>('.arrival-nav')!;
+    const hours=dialog.querySelector<HTMLElement>('[data-hours]')!;
+    function updateHours(){
+      const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+      const part=(name:string)=>parts.find(p=>p.type===name)?.value;
+      const minutes=Number(part('hour'))*60+Number(part('minute'));
+      hours.textContent=part('weekday')!=='Sun' && minutes>=570 && minutes<1140?'Open now':'Closed now';
+    }
+    trigger.addEventListener('click',()=>{updateHours();dialog.showModal();trigger.setAttribute('aria-expanded','true');},{signal});
+    dialog.querySelector('button')!.addEventListener('click',()=>dialog.close(),{signal});
+    dialog.addEventListener('close',()=>trigger.setAttribute('aria-expanded','false'),{signal});
+    const timer=setInterval(()=>{if(dialog.open)updateHours();},30000);
+    const dots=[...hero.querySelectorAll<HTMLAnchorElement>('.arrival-dots a')];
+    const targets=dots.map(a=>document.querySelector<HTMLElement>(a.hash)!);
+    let prev=scrollY, ticking=false;
+    function updateScroll(){
+      nav.classList.toggle('nav-away',scrollY>90 && scrollY>prev && !dialog.open);
+      nav.classList.toggle('nav-solid',scrollY>70);
+      prev=scrollY;
+      let current=0;
+      targets.forEach((el,i)=>{if(el && el.getBoundingClientRect().top<innerHeight*.55)current=i;});
+      dots.forEach((a,i)=>{if(i===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+      hero!.classList.toggle('past-arrival',scrollY>hero!.offsetHeight*.7);
+      hero!.querySelector('.arrival-dots')!.classList.toggle('on-paper',scrollY>hero!.offsetHeight*.65);
+      ticking=false;
+    }
+    window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(updateScroll);}},{signal,passive:true});
+    updateScroll();
+    if(matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
+      const cursor=hero.querySelector<HTMLElement>('.arrival-cursor')!;
+      hero.addEventListener('pointermove',e=>{
+        const target=e.target as HTMLElement;
+        const hit=target.closest('.arrival-stage, a, button');
+        cursor.textContent=hit?.matches('.arrival-stage')?'Drag':hit?.getAttribute('href')==='/contact'?'Enquire':hit?.matches('.arrival-actions a')?'View':'';
+        cursor.style.transform=`translate3d(${e.clientX}px,${e.clientY}px,0) translate(-50%,-50%)`;
+        cursor.classList.toggle('expanded',!!cursor.textContent);
+        cursor.hidden=false;
+      },{signal});
+      hero.addEventListener('pointerleave',()=>{cursor.hidden=true;},{signal});
+      hero.querySelectorAll<HTMLElement>('.bracket').forEach(button=>{
+        button.addEventListener('pointermove',e=>{const r=button.getBoundingClientRect();button.style.translate=`${(e.clientX-r.left-r.width/2)*.1}px ${(e.clientY-r.top-r.height/2)*.16}px`;},{signal});
+        button.addEventListener('pointerleave',()=>{button.style.translate='';},{signal});
+      });
+    }
+    document.addEventListener('astro:before-swap',()=>{controller.abort();clearInterval(timer);dialog.close();},{once:true});
+  }
+  document.addEventListener('astro:page-load',initArrival);
+</script>

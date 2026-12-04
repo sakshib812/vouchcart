@@ -1,0 +1,148 @@
+[
+  {
+    "id": "amazon-shopping",
+    "slug": "amazon-shopping",
+    "brand": "Amazon India",
+    "category": "E-Commerce",
+    "title": "Amazon Pay Gift Card",
+    "description": "Redeemable on millions of products, electronics, smartphones, utility payments, and groceries on Amazon.in.",
+    "denominations": [
+      250,
+      500,
+      1000,
+      2000,
+      5000,
+      10000
+    ],
+    "badge": "Most Popular",
+    "validity": "12 Months from issue date",
+    "logoColor": "#FF9900",
+    "inStock": true
+  },
+  {
+    "id": "flipkart-voucher",
+    "slug": "flipkart-voucher",
+    "brand": "Flipkart",
+    "category": "E-Commerce",
+    "title": "Flipkart Digital Voucher",
+    "description": "Shop electronics, fashion, mobile accessories, home appliances, and daily essentials across Flipkart.",
+    "denominations": [
+      500,
+      1000,
+      2500,
+      5000
+    ],
+    "badge": "Top Choice",
+    "validity": "12 Months from issue date",
+    "logoColor": "#2874F0",
+    "inStock": true
+  },
+  {
+    "id": "croma-retail",
+    "slug": "croma-retail",
+    "brand": "Croma",
+    "category": "Electronics & Retail",
+    "title": "Croma Electronics Voucher",
+    "description": "Accepted at all Croma retail stores nationwide and on croma.com for premium gadgets, home appliances, and accessories.",
+    "denominations": [
+      1000,
+      2000,
+      5000,
+      10000
+    ],
+    "badge": "Gadgets",
+    "validity": "12 Months from issue date",
+    "logoColor": "#00E5FF",
+    "inStock": true
+  },
+  {
+    "id": "zomato-gift-card",
+    "slug": "zomato-gift-card",
+    "brand": "Zomato",
+    "category": "Food & Dining",
+    "title": "Zomato Food Voucher",
+    "description": "Use for food delivery and restaurant dining bills from thousands of top eateries and cafes across India.",
+    "denominations": [
+      250,
+      500,
+      1000,
+      2000
+    ],
+    "badge": "Dining",
+    "validity": "12 Months from issue date",
+    "logoColor": "#E23744",
+    "inStock": true
+  },
+  {
+    "id": "swiggy-money",
+    "slug": "swiggy-money",
+    "brand": "Swiggy",
+    "category": "Food & Dining",
+    "title": "Swiggy Money Voucher",
+    "description": "Instant wallet top-up for Swiggy Food, Instamart groceries, Dineout reservations, and Genie deliveries.",
+    "denominations": [
+      250,
+      500,
+      1000,
+      2000
+    ],
+    "badge": "Trending",
+    "validity": "12 Months from issue date",
+    "logoColor": "#FC8019",
+    "inStock": true
+  },
+  {
+    "id": "myntra-lifestyle",
+    "slug": "myntra-lifestyle",
+    "brand": "Myntra",
+    "category": "Fashion",
+    "title": "Myntra Fashion Voucher",
+    "description": "India's premier fashion store for shoes, clothing, beauty, and accessories from leading global brands.",
+    "denominations": [
+      500,
+      1000,
+      2000,
+      5000
+    ],
+    "badge": "Fashion",
+    "validity": "12 Months from issue date",
+    "logoColor": "#FF3F6C",
+    "inStock": true
+  },
+  {
+    "id": "bookmyshow-voucher",
+    "slug": "bookmyshow-voucher",
+    "brand": "BookMyShow",
+    "category": "Entertainment",
+    "title": "BookMyShow Ticket Voucher",
+    "description": "Book movie tickets, live concerts, theater plays, and sporting events on India's top entertainment platform.",
+    "denominations": [
+      250,
+      500,
+      1000,
+      2000
+    ],
+    "badge": "Movies",
+    "validity": "6 Months from issue date",
+    "logoColor": "#C4242D",
+    "inStock": true
+  },
+  {
+    "id": "reliance-digital",
+    "slug": "reliance-digital",
+    "brand": "Reliance Digital",
+    "category": "Electronics & Retail",
+    "title": "Reliance Digital Voucher",
+    "description": "Redeemable at Reliance Digital & MyJio stores across India for computers, mobile devices, and audio gear.",
+    "denominations": [
+      1000,
+      2500,
+      5000,
+      10000
+    ],
+    "badge": "Retail Store",
+    "validity": "12 Months from issue date",
+    "logoColor": "#E42529",
+    "inStock": true
+  }
+]

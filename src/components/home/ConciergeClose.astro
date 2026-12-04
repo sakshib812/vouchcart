@@ -1,0 +1,23 @@
+---
+import { business, getAddressLines } from '../../data/catalog';
+import BracketButton from '../BracketButton.astro';
+const faqs=[
+  ['How do I check handset pricing?', 'Open a handset from the collection and choose Enquire. Our team will confirm pricing and availability for your preferred configuration.'],
+  ['How do digital gift cards work?', 'Choose a brand and denomination, then send an enquiry. Our concierge will confirm availability, digital delivery and the redemption terms for that brand.'],
+  ['Can I order gift cards for a team?', 'Yes. Select a brand, value and quantity in the bulk quote studio, then send the estimate to our enterprise desk on WhatsApp.'],
+  ['When can I reach the concierge?', 'Our Hanumangarh desk is open Monday to Saturday, 9:30 am to 7:00 pm IST.']
+];
+---
+<section id="close" class="chapter paper close-chapter"><div class="chapter-inner">
+  <div class="trust-row"><span>Vouchcart Verified</span><span>Digital voucher delivery</span><span>Concierge support</span></div>
+  <div class="faq-layout"><div><p class="kicker">Concierge notes</p><h2>Before you <em>enquire.</em></h2></div>
+  <div class="faq-list">{faqs.map(([q,a])=><details><summary>{q}</summary><div><p>{a}</p></div></details>)}</div></div>
+</div></section>
+<footer class="chapter forest home-close"><div class="chapter-inner">
+  <div class="contact-line"><div><p class="kicker">Contact the desk</p><h3>{business.contactPerson.name}</h3><p>{business.contactPerson.role}</p></div>
+    <address>{getAddressLines().join(', ')}<br/>{business.hours}</address>
+    <div><a href={'tel:'+business.phone.tel}>{business.phone.display}</a><br/><a href={'mailto:'+business.email}>{business.email}</a></div>
+    <BracketButton href="/contact">Enquire Now</BracketButton></div>
+  <div class="closing-mark" aria-label="Vouchcart">Vouchcart</div>
+  <div class="legal"><span>© {new Date().getFullYear()} Vouchcart</span><a href="/privacy-policy">Privacy policy</a><a href="/refund-policy">Enquiry &amp; service policy</a><a href="/terms">Terms of use</a></div>
+</div></footer>

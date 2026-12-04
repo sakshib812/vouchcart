@@ -1,0 +1,78 @@
+---
+import FullscreenMenu from './FullscreenMenu.astro';
+import BracketButton from './BracketButton.astro';
+import SplitHeading from './SplitHeading.astro';
+import SideDots from './SideDots.astro';
+import '../styles/arrival-tokens.css';
+import '../styles/arrival.css';
+
+interface Props {
+  image: 'phones' | 'gifts' | 'utilities' | 'enterprise';
+  eyebrow: string;
+  roman: string;
+  accent: string;
+  description: string;
+  action: string;
+  section: string;
+  sectionLabel: string;
+  additionalSections?: string[][];
+}
+const { image, eyebrow, roman, accent, description, action, section, sectionLabel, additionalSections = [] } = Astro.props;
+const artwork = '/images/hero/' + image;
+const isEnterprise = image === 'enterprise';
+---
+<section class="arrival department" id="introduction" aria-label={eyebrow}>
+  <img class="dusk" alt="" width="1600" height="900" fetchpriority="high"
+    src={artwork + '-1600.webp'} srcset={`${artwork}-800.webp 800w, ${artwork}-1600.webp 1600w`} sizes="100vw" />
+  <div class="arrival-light" aria-hidden="true"></div>
+  <div class="arrival-grain" aria-hidden="true"></div>
+  <FullscreenMenu />
+  <div class="department-copy">
+    <p class="arrival-eyebrow"><i></i>{eyebrow}</p>
+    <SplitHeading roman={roman} accent={accent} />
+    <p class="arrival-subcopy">{description}</p>
+    <div class="arrival-actions">
+      {isEnterprise
+        ? <BracketButton filled data-enquire-trigger data-enquire-title="Enterprise Enquiry">{action}</BracketButton>
+        : <BracketButton filled href={'#' + section}>{action}</BracketButton>}
+    </div>
+  </div>
+  <SideDots sections={[[eyebrow,'introduction'],...additionalSections,[sectionLabel, section]]} />
+  <span class="arrival-cursor" aria-hidden="true"></span>
+  {isEnterprise
+    ? <button type="button" class="arrival-mobile-enquiry" data-enquire-trigger data-enquire-title="Enterprise Enquiry">Enquire Now</button>
+    : <a class="arrival-mobile-enquiry" href="/contact">Enquire Now</a>}
+  <footer class="arrival-foot">
+    <a class="scroll-cue" href={'#' + section}><i></i>{sectionLabel}</a>
+    <span class="arrival-address">Hanumangarh, Rajasthan <i>✦</i> India</span>
+  </footer>
+</section>
+<style>
+  .department {
+    background-color: #101914;
+    min-height: 100dvh;
+  }
+  .department-copy {
+    position: relative;
+    width: 86%;
+    margin: 0 auto;
+  }
+  .department :global(.arrival-title .roman) {max-width: none}
+  .department :global(.arrival-subcopy) {max-width: 38ch}
+  .department :global(.arrival-actions .bracket) {flex: none}
+  @media (max-width:680px) {
+    .department {
+      align-content: end;
+      padding: max(19rem, 45svh) 0 6rem;
+    }
+    .department-copy {width: 87%}
+    .department .dusk {height: 74%; object-position: 75% center}
+    .department::before {
+      background: linear-gradient(0deg,#101914 14%,#101914fa 28%,#101914c9 46%,transparent 72%),
+                  linear-gradient(180deg,#10191494,transparent 23%);
+    }
+    .department :global(.arrival-subcopy) {margin: 1.15rem 0}
+    .department :global(.arrival-title) {font-size: clamp(3.5rem,13vw,5.5rem)}
+    .department :global(.arrival-eyebrow) {margin-bottom: 1rem}
+  }
+</style>

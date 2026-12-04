@@ -1,0 +1,31 @@
+---
+import { phones } from '../../data/catalog';
+import BracketButton from '../BracketButton.astro';
+const models = ['iPhone 16 Pro','Galaxy S24','OnePlus 11R / 12R 5G','Oppo Reno10 Pro+ 5G','Vivo V27 Pro','Realme 11 Pro+ 5G'];
+const picks = models.map(model=>phones.find(phone=>phone.model===model)!);
+const featured = picks.slice(0,3);
+---
+<section id="phones" class="chapter paper collection">
+  <div class="phone-sequence">
+    <div class="phone-pin chapter-inner">
+      <div class="collection-intro">
+        <p class="kicker">Smartphones</p><h2>The flagship <em>collection.</em></h2>
+        <div class="brand-list" aria-label="Featured smartphone brands">{featured.map((p,i)=>
+          <button data-brand={i} aria-pressed={i===0}>{p.brand}</button>)}</div>
+        <BracketButton href="/mobile" filled>Browse all smartphones</BracketButton>
+      </div>
+      <div class="phone-stage">{featured.map((p,i)=>
+        <a href={'/mobile/'+p.slug} class="phone-figure" hidden={i!==0} data-model={i}>
+          <img width="520" height="550" src={`/images/flagships/${p.slug}.webp`} alt={p.model} loading="lazy"/>
+          <span>{p.model}</span>
+        </a>)}</div>
+    </div>
+  </div>
+  <div class="chapter-inner shelf-wrap">
+    <div class="shelf-header"><h3>Selected handsets</h3><div class="rail-controls"><button data-slide="-1" aria-label="Previous handsets">‹</button><button data-slide="1" aria-label="Next handsets">›</button></div></div>
+    <div class="handset-rail" tabindex="0" aria-label="Selected handset carousel">{picks.map(p=>
+      <article><a href={'/mobile/'+p.slug}><img transition:name={`handset-${p.slug}`} loading="lazy" width="260" height="220" src={`/images/flagships/${p.slug}.webp`} alt={p.model}/><small>{p.brand}</small><h4>{p.model}</h4></a>
+        <div><small>Price on request</small><button data-enquire-trigger data-enquire-type="mobile" data-enquire-brand={p.brand} data-enquire-title={p.model}>Enquire</button></div>
+      </article>)}</div>
+  </div>
+</section>

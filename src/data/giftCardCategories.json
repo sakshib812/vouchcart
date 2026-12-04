@@ -1,0 +1,52 @@
+[
+  {
+    "id": "travel",
+    "slug": "travel",
+    "title": "Travel & Stay"
+  },
+  {
+    "id": "food",
+    "slug": "food",
+    "title": "Food & Dining"
+  },
+  {
+    "id": "fashion",
+    "slug": "fashion",
+    "title": "Fashion & Lifestyle"
+  },
+  {
+    "id": "jewellery",
+    "slug": "jewellery",
+    "title": "Jewellery & Luxury"
+  },
+  {
+    "id": "electronics",
+    "slug": "electronics",
+    "title": "Electronics & Gadgets"
+  },
+  {
+    "id": "groceries",
+    "slug": "groceries",
+    "title": "Groceries & Essentials"
+  },
+  {
+    "id": "wellness",
+    "slug": "wellness",
+    "title": "Beauty & Wellness"
+  },
+  {
+    "id": "entertainment",
+    "slug": "entertainment",
+    "title": "Entertainment & Gaming"
+  },
+  {
+    "id": "home",
+    "slug": "home",
+    "title": "Home & Living"
+  },
+  {
+    "id": "shopping",
+    "slug": "shopping",
+    "title": "Shopping & More"
+  }
+]

@@ -1,0 +1,5 @@
+---
+interface Props { sections?: string[][] }
+const { sections = [['Arrival','arrival'],['Manifesto','manifesto'],['Proof','proof'],['Smartphones','phones'],['Gift Cards','gifts'],['Utilities','services'],['Enterprise','enterprise'],['Concierge','close']] } = Astro.props;
+---
+<nav class="arrival-dots" aria-label="Page sections">{sections.map(([name,id],i)=><a href={`#${id}`} aria-label={name} aria-current={i === 0 ? 'location' : undefined}><span>{name}</span></a>)}</nav>

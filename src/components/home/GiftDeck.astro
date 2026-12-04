@@ -1,0 +1,26 @@
+---
+import { giftCards } from '../../data/catalog';
+import BracketButton from '../BracketButton.astro';
+const selected = ['myntra','amazon-pay-gift-card','swiggy'].map(slug=>giftCards.find(c=>c.slug===slug)!);
+const bands=[giftCards.slice(0,10),giftCards.slice(10,20)];
+---
+<section id="gifts" class="chapter forest deck-chapter">
+  <div class="chapter-inner">
+    <div class="chapter-head"><div><p class="kicker">Digital vouchers</p><h2>The gift <em>deck.</em></h2></div><BracketButton href="/gift-cards">Explore all gift cards</BracketButton></div>
+    <div class="gift-fan">{selected.map((c,i)=>
+      <article class={'gift-leaf leaf-'+i} style={`--angle:${(i-1)*6}deg`}>
+        <div class="gift-tilt"><div class="gift-turn">
+          <button class="gift-face" aria-expanded="false" aria-controls={'back-'+c.slug}>
+            <small>{c.category}</small><strong>{c.name.replace(' Gift Card','')}</strong><span>View denominations ↻</span>
+          </button>
+          <div class="gift-back" id={'back-'+c.slug} inert>
+            <button class="flip-back" aria-label={'Turn '+c.name+' over'}>↻</button><strong>{c.name}</strong>
+            <p>{c.amounts.map(n=>'₹'+n.toLocaleString('en-IN')).join(' · ')}</p>
+            <a href={'/gift-cards/'+c.slug}>Card details</a><button data-enquire-trigger data-enquire-type="voucher" data-enquire-brand={c.name} data-enquire-title={'Bulk enquiry · '+c.name}>Enquire in bulk</button>
+          </div>
+        </div></div>
+      </article>)}</div>
+  </div>
+  <button type="button" class="band-control" aria-pressed="false">Pause brand scroll</button>
+  <div class="brand-bands" aria-hidden="true">{bands.map(items=><div>{[0,1].map(()=> <span>{items.map(item=><b>{item.name}</b>)}</span>)}</div>)}</div>
+</section>

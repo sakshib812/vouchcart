@@ -1,11 +1,16 @@
+# Dependencies
 node_modules/
+
+# Astro build & cache
+dist/
+.astro/
+.vercel/
+
+# Environment
 .env
-*.log
+.env.*
+!.env.example
+
+# OS & Logs
 .DS_Store
-Thumbs.db
-data/*.sqlite*
-data/*.db*
-outbox/*.html
-outbox/*.csv
-!outbox/.gitkeep
-balaji-mobile/
+*.log

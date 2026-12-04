@@ -1,0 +1,31 @@
+---
+import DepartmentHero from '../components/DepartmentHero.astro';
+import DepartmentFooter from '../components/DepartmentFooter.astro';
+import '../styles/departments.css';
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import BracketButton from '../components/BracketButton.astro';
+import GlossyIcon from '../components/GlossyIcon.astro';
+import { services, business } from '../data/catalog';
+
+---
+
+<MarketingLayout arrival customFooter
+  title={`Utility Services | ${business.brandName}`}
+  description={`Information and enquiry support for ${services.length} utility bill and recharge services at ${business.brandName}.`}
+>
+  <DepartmentHero
+    image="utilities" eyebrow="Utility desks" roman="Everyday" accent="Essentials."
+    description={`Find the right desk for bills, recharges and insurance across ${services.length} utility services.`}
+    action="Find your desk" section="desks" sectionLabel="Service desks"
+  />
+  <section id="desks" class="department-body utility-directory"><div class="department-inner directory-layout">
+    <header><p class="dept-label">Utility concierge</p><h2 class="dept-title">The service <em>directory.</em></h2><p class="dept-intro">Choose a desk for supported billers, the details to have ready and a direct enquiry.</p></header>
+    <div class="service-list">{services.map((svc,i)=><details name="service-directory" open={i===0}>
+      <summary><GlossyIcon name={svc.id} tone={i%2?'forest':'gold'}/><span><small>{svc.category}</small><strong>{svc.title}</strong></span></summary>
+      <div class="desk-notes"><p>{svc.description}</p>
+        <dl><dt>Popular billers</dt><dd>{svc.popularBillers.join(' · ')}</dd><dt>Have ready</dt><dd>{svc.requiredFields.map(f=>f.label).join(' · ')}</dd></dl>
+        <BracketButton filled data-enquire-trigger data-enquire-type="utility" data-enquire-title={svc.title}>Enquire about this service</BracketButton>
+      </div></details>)}</div>
+  </div></section>
+  <DepartmentFooter />
+</MarketingLayout>

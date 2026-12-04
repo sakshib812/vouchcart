@@ -1,0 +1,37 @@
+---
+import DepartmentHero from '../components/DepartmentHero.astro';
+import DepartmentFooter from '../components/DepartmentFooter.astro';
+import '../styles/departments.css';
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import BracketButton from '../components/BracketButton.astro';
+import BulkEstimator from '../islands/BulkEstimator';
+import '../styles/chapters.css';
+import { business, giftCards, getAddressLines } from '../data/catalog';
+
+const brands = giftCards.filter(c=>c.amounts.length).map(c=>({name:c.name,amounts:c.amounts})).sort((a,b)=>a.name.localeCompare(b.name));
+const addressLines = getAddressLines();
+---
+
+<MarketingLayout arrival customFooter
+  title={`Contact & Enquiry Desk | ${business.brandName}`}
+  description={`Connect with ${business.brandName} for smartphone, gift card, and utility enquiries.`}
+>
+  <DepartmentHero
+    image="enterprise" eyebrow="Enterprise enquiries" roman="The Private" accent="Concierge."
+    description="Tell us which handsets or brand vouchers you need, how many, and when. Our Hanumangarh team will help with your quote."
+    additionalSections={[["Quote studio","quote-studio"]]} action="Request a bulk quote" section="contact-details" sectionLabel="Contact details"
+  />
+  <section id="quote-studio" class="department-body"><div class="department-inner directory-layout">
+    <div><p class="dept-label">Enterprise gifting</p><h2 class="dept-title">Build your <em>quote.</em></h2><p class="dept-intro">Choose a brand, denomination and quantity. Share the face-value estimate with our team for a bulk quote.</p>
+    <BracketButton filled data-enquire-trigger data-enquire-title="Enterprise handset or custom enquiry">Enquire about handsets or custom orders</BracketButton></div>
+    <BulkEstimator client:visible brands={brands} whatsapp={business.phone.whatsapp}/>
+  </div></section>
+  <section id="contact-details" class="local-desk"><div class="department-inner directory-layout">
+    <div><p class="dept-label">Hanumangarh · Rajasthan</p><h2 class="dept-title">Visit the <em>desk.</em></h2><address>{addressLines.join(', ')}</address><p>{business.hours}</p></div>
+    <div class="desk-contact"><h3>{business.contactPerson.name}</h3><p>{business.contactPerson.role}</p>
+      <a href={'tel:'+business.phone.tel}>{business.phone.display}</a><a href={'mailto:'+business.email}>{business.email}</a>
+      <BracketButton href={'https://wa.me/'+business.phone.whatsapp}>WhatsApp the concierge</BracketButton>
+    </div>
+  </div></section>
+  <DepartmentFooter />
+</MarketingLayout>

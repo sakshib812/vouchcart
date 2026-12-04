@@ -1,0 +1,5 @@
+---
+const { href, filled = false, ...attrs } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+<Tag href={href} type={href ? undefined : 'button'} class:list={['bracket', {filled}]} {...attrs}><i aria-hidden="true"></i><span><slot /></span></Tag>

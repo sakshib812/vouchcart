@@ -1,0 +1,9 @@
+---
+interface Props { roman?: string; accent?: string }
+const { roman = 'Smartphones & Gift Cards,', accent = 'Elevated.' } = Astro.props;
+const words = roman.split(' ');
+---
+<h1 class="arrival-title" aria-label={`${roman} ${accent}`}>
+  <span class="roman" aria-hidden="true">{words.map((word,index)=><span class="mask"><span style={`--index:${index}`}>{word}</span></span>)}</span>
+  <em class="mask" aria-hidden="true"><span style={`--index:${words.length}`}>{accent}</span></em>
+</h1>

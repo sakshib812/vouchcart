@@ -1,0 +1,45 @@
+---
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import Arrival from '../components/Arrival.astro';
+import GlossyIcon from '../components/GlossyIcon.astro';
+import BracketButton from '../components/BracketButton.astro';
+import Collection from '../components/home/Collection.astro';
+import GiftDeck from '../components/home/GiftDeck.astro';
+import ConciergeClose from '../components/home/ConciergeClose.astro';
+import BulkEstimator from '../islands/BulkEstimator';
+import { business, phones, giftCards, services } from '../data/catalog';
+import '../styles/chapters.css';
+
+const statement='Everything you carry, gift and pay for, curated in one trusted place.';
+const metrics=[[phones.length,'+','Curated smartphones'],[giftCards.length,'+','Digital brand gift cards'],[services.length,'','Utility service desks']];
+const brands=giftCards.filter(c=>c.amounts.length).map(c=>({name:c.name,amounts:c.amounts})).sort((a,b)=>a.name.localeCompare(b.name));
+---
+<MarketingLayout arrival customFooter title="Vouchcart | Smartphones, Digital Gift Cards & Concierge Services">
+  <Arrival />
+  <div class="home-chapters">
+    <section id="manifesto" class="chapter forest manifesto"><div class="chapter-inner">
+      <p class="kicker">Our manifesto</p>
+      <h2 aria-label={statement}>{statement.split(' ').map(word=><span aria-hidden="true">{word} </span>)}</h2>
+    </div></section>
+    <section id="proof" class="chapter paper proof"><div class="chapter-inner">
+      <p class="kicker">Vouchcart in numbers</p><h2>One <em>concierge.</em></h2>
+      <dl>{metrics.map(([value,suffix,caption])=><div><dt>{caption}</dt><dd aria-label={value+String(suffix)}><span data-count={value} aria-hidden="true">{value}</span>{suffix}</dd></div>)}</dl>
+    </div></section>
+    <Collection/><GiftDeck/>
+    <section id="services" class="chapter paper desks"><div class="chapter-inner">
+      <div class="chapter-head"><div><p class="kicker">Utility services</p><h2>Concierge <em>desks.</em></h2></div><BracketButton filled href="/utilities">View all services</BracketButton></div>
+      <div class="desk-grid">{services.map((s,i)=><button class="desk-tile group" data-enquire-trigger data-enquire-type="utility" data-enquire-title={s.title}>
+        <GlossyIcon name={s.id} tone={i%2?'forest':'gold'} size="md"/><span><strong>{s.title}</strong><small>{s.popularBillers.slice(0,2).join(' · ')}</small></span>
+      </button>)}</div>
+    </div></section>
+    <section id="enterprise" class="chapter forest enterprise"><div class="chapter-inner enterprise-layout">
+      <div><p class="kicker">Enterprise gifting</p><h2>Bulk quote <em>studio.</em></h2><p class="chapter-body">Plan your team’s gifts. Pick a brand, set the value and share your estimate with our concierge.</p></div>
+      <BulkEstimator client:visible brands={brands} whatsapp={business.phone.whatsapp}/>
+    </div></section>
+    <ConciergeClose/>
+  </div>
+</MarketingLayout>
+<script>
+  import { initHomeChapters } from '../scripts/home-chapters';
+  document.addEventListener('astro:page-load', initHomeChapters);
+</script>

@@ -1,0 +1,20 @@
+---
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import { business } from '../data/catalog';
+---
+
+<MarketingLayout title={`Privacy Policy | ${business.brandName}`}>
+  <section class="py-12 sm:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-6">
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-[#1C2B20]">Privacy Policy</h1>
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-4 text-sm sm:text-base text-[#3D4D42] leading-relaxed">
+        <p>
+          {business.legalName} respects your privacy. Information submitted through our enquiry forms (name, phone number, email, and product preferences) is used solely to respond to your smartphone, digital gift card, or utility service enquiries.
+        </p>
+        <p>
+          We do not sell or rent your personal contact details to third-party marketers. For privacy requests, contact <a href={`mailto:${business.email}`} class="font-semibold text-[#1C2B20] underline">{business.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</MarketingLayout>

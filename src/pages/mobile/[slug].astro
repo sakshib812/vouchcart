@@ -1,0 +1,95 @@
+---
+import MarketingLayout from '../../layouts/MarketingLayout.astro';
+import { phones, business } from '../../data/catalog';
+
+export function getStaticPaths() {
+  return phones.map((phone) => ({
+    params: { slug: phone.slug },
+    props: { phone }
+  }));
+}
+
+const { phone } = Astro.props;
+const related = phones.filter((p) => p.brand === phone.brand && p.slug !== phone.slug).slice(0, 3);
+---
+
+<MarketingLayout
+  title={`${phone.brand} ${phone.model} | ${business.brandName}`}
+  description={`Explore ${phone.brand} ${phone.model} specifications and submit an enquiry on Vouchcart.`}
+>
+  <section class="py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <a href="/mobile" class="inline-flex items-center gap-2 text-sm font-semibold text-[#3D4D42] hover:text-[#1C2B20] mb-8">
+        ← Back to Smartphones
+      </a>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-6 glass-card rounded-[32px] p-8 flex items-center justify-center aspect-square bg-white">
+          <img
+            transition:name={`handset-${phone.slug}`}
+            src={phone.image}
+            alt={`${phone.brand} ${phone.model}`}
+            class="max-h-full w-auto object-contain"
+          />
+        </div>
+
+        <div class="lg:col-span-6 space-y-6">
+          <div class="flex items-center gap-2.5">
+            <span class="rounded-full bg-[#F3EFE6] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#A6833A]">
+              {phone.brand}
+            </span>
+            {phone.is5G && (
+              <span class="rounded-full bg-[#1C2B20] px-3 py-1 text-xs font-bold text-[#F5E4B8]">
+                5G Ready
+              </span>
+            )}
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-[#1C2B20]">
+            {phone.model}
+          </h1>
+
+          <div class="glass-card rounded-2xl p-5 space-y-3">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#6B786F]">Available Configurations</p>
+            <div class="flex flex-wrap gap-2.5">
+              {phone.variants.map((v) => (
+                <span class="rounded-xl bg-white border border-[#E8E1D3] px-4 py-2 text-sm font-semibold text-[#1C2B20]">
+                  {v.storage} {v.ram ? `· ${v.ram} RAM` : ''}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            data-enquire-trigger
+            data-enquire-type="mobile"
+            data-enquire-title={`${phone.brand} ${phone.model}`}
+            data-enquire-brand={phone.brand}
+            data-enquire-variant={phone.variants[0]?.storage || ''}
+            class="glass-btn-gold w-full sm:w-auto min-h-[52px] px-8 rounded-2xl text-base cursor-pointer"
+          >
+            Enquire for Best Quote
+          </button>
+        </div>
+      </div>
+
+      {related.length > 0 && (
+        <div class="mt-20">
+          <h2 class="font-display text-2xl font-extrabold text-[#1C2B20] mb-6">More from {phone.brand}</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            {related.map((item) => (
+              <a href={`/mobile/${item.slug}`} class="glass-card rounded-3xl p-5 flex items-center gap-4">
+                <img src={item.image} alt={item.model} class="w-16 h-16 object-contain rounded-xl bg-white p-1.5" />
+                <div>
+                  <p class="text-xs font-bold text-[#A6833A]">{item.brand}</p>
+                  <p class="font-display font-bold text-[#1C2B20]">{item.model}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</MarketingLayout>

@@ -1,0 +1,11 @@
+---
+import { business, getAddressLines } from '../data/catalog';
+---
+<footer class="department-footer"><div class="department-inner">
+  <div class="footer-groups">
+    <nav aria-label="Departments"><a href="/mobile">Smartphones</a><a href="/gift-cards">Gift cards</a><a href="/utilities">Utility desks</a><a href="/contact">Enterprise enquiries</a></nav>
+    <address><strong>{business.contactPerson.name} · CEO</strong><span>{getAddressLines().join(', ')}</span><a href={'tel:'+business.phone.tel}>{business.phone.display}</a><a href={'mailto:'+business.email}>{business.email}</a><span>{business.hours}</span></address>
+  </div>
+  <a class="department-wordmark" href="/" aria-label="Vouchcart home">Vouchcart</a>
+  <div class="department-legal"><span>© {new Date().getFullYear()} Vouchcart</span><a href="/privacy-policy">Privacy policy</a><a href="/refund-policy">Enquiry &amp; service policy</a><a href="/terms">Terms of use</a></div>
+</div></footer>
