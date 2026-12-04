@@ -1,0 +1,150 @@
+<%
+  const todayStr = new Date().toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  const needsAttention = (stats.outOfStockVariants || 0) + (stats.lowStockVariants || 0);
+  const maxBrandStock = Math.max(1, ...brandWise.map(b => b.remaining || 0));
+%>
+
+<div class="r-page-head">
+  <div>
+    <h1 class="r-page-title">Dashboard</h1>
+    <p class="r-page-sub"><%= todayStr %> &middot; Live store overview</p>
+  </div>
+  <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <a href="/api/retailer/reports/export?type=stock" class="r-btn">Export report</a>
+    <a href="/retailer/inventory?add=1" class="r-btn r-btn--primary">+ Add new phone</a>
+  </div>
+</div>
+
+<!-- 4 KPI Cards on 1 Row -->
+<div class="r-kpi-grid">
+  <a href="/retailer/inventory" class="r-kpi-card">
+    <div class="r-kpi-card__label">Phones in stock</div>
+    <div class="r-kpi-card__value"><%= stats.totalStock %></div>
+    <div class="r-kpi-card__meta">Models listed: <%= stats.modelsListed %></div>
+  </a>
+  <a href="/retailer/reports" class="r-kpi-card">
+    <div class="r-kpi-card__label">Sold this month</div>
+    <div class="r-kpi-card__value"><%= stats.soldThisMonth %></div>
+    <div class="r-kpi-card__meta">Sold today: <%= stats.soldToday %></div>
+  </a>
+  <a href="/retailer/orders?status=new" class="r-kpi-card">
+    <div class="r-kpi-card__label">New orders waiting</div>
+    <div class="r-kpi-card__value"><%= stats.newOrdersWaiting %></div>
+    <div class="r-kpi-card__meta">Click to review orders</div>
+  </a>
+  <a href="/retailer/inventory" class="r-kpi-card">
+    <div class="r-kpi-card__label">Needs attention</div>
+    <div class="r-kpi-card__value"><%= needsAttention %></div>
+    <div class="r-kpi-card__meta">Out of stock: <%= stats.outOfStockVariants %> &middot; Low: <%= stats.lowStockVariants %></div>
+  </a>
+</div>
+
+<!-- 65% / 35% Two-Column Section -->
+<div class="r-dash-grid">
+  <section class="r-section">
+    <div class="r-section__head">
+      <h2 class="r-section__title">Low stock &amp; out of stock</h2>
+      <a href="/retailer/inventory" style="font-size:13px; font-weight:500;">View all in Inventory &rarr;</a>
+    </div>
+    <% if (lowStockRows.length === 0) { %>
+      <p style="margin:0; color:var(--r-muted); font-size:13.5px;">All active variants are well stocked.</p>
+    <% } else { %>
+      <div class="r-table-wrap">
+        <table class="r-table">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Variant</th>
+              <th>Remaining</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% lowStockRows.forEach(row => { %>
+              <tr>
+                <td>
+                  <div style="display:flex; align-items:center; gap:10px;">
+                    <img src="<%= row.image_path || '/images/mobiles/11.jpg' %>" alt="<%= row.model_name %>" class="r-thumb">
+                    <div>
+                      <strong><%= row.brand_name %> <%= row.model_name %></strong><br>
+                      <small style="color:var(--r-muted);"><%= row.sku %></small>
+                    </div>
+                  </div>
+                </td>
+                <td><%= [row.storage, row.ram, row.colour].filter(Boolean).join(' / ') %></td>
+                <td>
+                  <% if (row.stock_quantity === 0) { %>
+                    <span class="r-badge r-badge--red">Out of stock</span>
+                  <% } else { %>
+                    <span class="r-badge r-badge--amber"><%= row.stock_quantity %> left</span>
+                  <% } %>
+                </td>
+                <td>
+                  <button
+                    type="button"
+                    class="r-btn r-btn--sm"
+                    data-quick-restock="<%= row.variant_id %>"
+                    data-current="<%= row.stock_quantity %>"
+                    data-sku="<%= row.sku %>"
+                    data-label="<%= row.brand_name %> <%= row.model_name %> (<%= row.storage %>)">Add stock</button>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </section>
+
+  <div>
+    <section class="r-section">
+      <div class="r-section__head">
+        <h2 class="r-section__title">Stock by brand</h2>
+      </div>
+      <div class="r-brand-bars">
+        <% brandWise.forEach(b => {
+          const pct = Math.round(((b.remaining || 0) / maxBrandStock) * 100);
+        %>
+          <div>
+            <div class="r-bar-row__top">
+              <span><%= b.brand_name %></span>
+              <strong><%= b.remaining || 0 %></strong>
+            </div>
+            <div class="r-bar-track">
+              <div class="r-bar-fill" style="width:<%= pct %>%;"></div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </section>
+
+    <section class="r-section">
+      <div class="r-section__head">
+        <h2 class="r-section__title">Recent orders</h2>
+        <a href="/retailer/orders" style="font-size:13px; font-weight:500;">All orders &rarr;</a>
+      </div>
+      <% if (typeof recentOrders === 'undefined' || !recentOrders || recentOrders.length === 0) { %>
+        <p style="margin:0; color:var(--r-muted); font-size:13.5px;">No orders yet. New orders from the website appear here instantly.</p>
+      <% } else { %>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <% recentOrders.forEach(o => {
+            const badge = o.status === 'new' ? 'r-badge--amber'
+              : (o.status === 'confirmed' || o.status === 'delivered') ? 'r-badge--green'
+              : 'r-badge--red';
+          %>
+            <a href="/retailer/orders/<%= o.id %>" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 0; border-bottom:1px solid var(--r-border); color:inherit; text-decoration:none;">
+              <div>
+                <strong style="font-size:13px;"><%= o.order_number %></strong><br>
+                <small style="color:var(--r-muted);"><%= o.customer_name %></small>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-weight:600; font-size:13px;">₹<%= (o.total_amount || 0).toLocaleString('en-IN') %></div>
+                <span class="r-badge <%= badge %>"><%= o.status %></span>
+              </div>
+            </a>
+          <% }) %>
+        </div>
+      <% } %>
+    </section>
+  </div>
+</div>

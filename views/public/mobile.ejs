@@ -143,51 +143,72 @@
 
         <!-- Product Grid (Only Image, Brand, Model, and Professional Enquire Button — NO price, NO wishlist) -->
         <div id="mobile-catalog-grid" class="vc-phones-grid">
-          <% phones.forEach(function(phone) { %>
+          <% phones.forEach(function(phone) {
+            const isOos = phone.stockStatus === 'out_of_stock';
+            const badgeBg = phone.stockStatus === 'in_stock' ? '#dcfce7' : (phone.stockStatus === 'low_stock' ? '#fef3c7' : '#fee2e2');
+            const badgeColor = phone.stockStatus === 'in_stock' ? '#166534' : (phone.stockStatus === 'low_stock' ? '#92400e' : '#991b1b');
+          %>
             <article
               class="vc-phone-card"
               data-brand="<%= phone.brand %>"
-              data-model="<%= phone.model %>">
+              data-model="<%= phone.model %>"
+              data-slug="<%= phone.slug %>">
 
-              <div class="vc-phone-img-wrap">
+              <a href="/mobile/<%= phone.slug %>" class="vc-phone-img-wrap" style="display:block;">
                 <img
                   src="<%= phone.image %>"
                   alt="<%= phone.brand %> <%= phone.model %>"
                   class="vc-phone-img"
+                  style="<%= isOos ? 'opacity: 0.45;' : '' %>"
                   loading="lazy"
                   decoding="async">
-              </div>
+              </a>
 
               <div class="vc-phone-meta">
-                <% if (phone.images && phone.images.length > 1) { %>
-                  <div class="vc-phone-thumbs" aria-label="Switch image view">
-                    <% phone.images.slice(0, 6).forEach(function(imgSrc, imgIdx) { %>
-                      <button
-                        type="button"
-                        class="vc-thumb-dot <%= imgIdx === 0 ? 'is-active' : '' %>"
-                        data-thumb-src="<%= imgSrc %>"
-                        aria-label="View <%= phone.model %> angle <%= imgIdx + 1 %>"></button>
-                    <% }); %>
-                  </div>
-                <% } else { %>
-                  <div class="vc-phone-thumbs" aria-hidden="true"></div>
-                <% } %>
+                <div style="margin-bottom:6px;">
+                  <span
+                    class="vc-stock-badge"
+                    data-stock-badge="<%= phone.slug %>"
+                    style="display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:600; background:<%= badgeBg %>; color:<%= badgeColor %>;">
+                    <%= phone.stockLabel %>
+                  </span>
+                </div>
 
                 <span class="vc-phone-brand"><%= phone.brand %></span>
-                <h2 class="vc-phone-title"><%= phone.model %></h2>
+                <h2 class="vc-phone-title">
+                  <a href="/mobile/<%= phone.slug %>" style="color:inherit; text-decoration:none;"><%= phone.model %></a>
+                </h2>
 
-                <button
-                  type="button"
-                  class="vc-enquire-btn"
-                  data-enquiry-trigger
-                  data-type="mobile"
-                  data-id="<%= phone.id %>"
-                  data-title="<%= phone.model %>"
-                  data-brand="<%= phone.brand %>"
-                  data-variants='<%- JSON.stringify(phone.variants || []) %>'>
-                  <span>Enquire</span>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </button>
+                <div data-price-wrap="<%= phone.slug %>" style="margin: 4px 0 10px; font-size: 14px;">
+                  <% if (phone.displayPrice > 0) { %>
+                    <strong>₹<%= phone.displayPrice.toLocaleString('en-IN') %></strong>
+                    <% if (phone.displayMrp > phone.displayPrice) { %>
+                      <span style="text-decoration:line-through; color:#64748b; font-size:12px; margin-left:6px;">₹<%= phone.displayMrp.toLocaleString('en-IN') %></span>
+                      <span style="color:#15803d; font-size:12px; font-weight:600; margin-left:6px;"><%= phone.displayDiscountPercent %>% off</span>
+                    <% } %>
+                  <% } else { %>
+                    <span style="color:#64748b; font-size:13px;">Price on request</span>
+                  <% } %>
+                </div>
+
+                <% if (isOos) { %>
+                  <button
+                    type="button"
+                    class="vc-enquire-btn"
+                    data-stock-btn="<%= phone.slug %>"
+                    disabled
+                    style="opacity:0.6; cursor:not-allowed;">
+                    <span>Currently unavailable</span>
+                  </button>
+                <% } else { %>
+                  <a
+                    href="/mobile/<%= phone.slug %>"
+                    class="vc-enquire-btn"
+                    data-stock-btn="<%= phone.slug %>">
+                    <span>View &amp; Buy</span>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  </a>
+                <% } %>
               </div>
             </article>
           <% }); %>
@@ -208,3 +229,4 @@
     </div>
   </div>
 </section>
+<script src="/js/mobile-live.js"></script>

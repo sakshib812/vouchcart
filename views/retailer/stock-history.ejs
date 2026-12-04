@@ -1,0 +1,54 @@
+<div class="r-section__head">
+  <div>
+    <h1 class="r-page-title" style="margin:0;">Stock History</h1>
+    <p style="margin:4px 0 0; color:var(--r-muted);">
+      <%= variant.brand_name %> <%= variant.model_name %> &mdash;
+      <%= [variant.storage, variant.ram, variant.colour].filter(Boolean).join(' / ') %>
+      (SKU: <%= variant.sku %>) &bull; Current stock: <strong><%= variant.stock_quantity %></strong>
+    </p>
+  </div>
+  <a href="/retailer/inventory" class="r-btn r-btn--sm">&larr; Back to Inventory</a>
+</div>
+
+<section class="r-section">
+  <div class="r-table-wrap">
+    <table class="r-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Type</th>
+          <th>Change</th>
+          <th>Note</th>
+          <th>Order</th>
+          <th>By</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (movements.length === 0) { %>
+          <tr><td colspan="6">No stock movements recorded yet.</td></tr>
+        <% } else { %>
+          <% movements.forEach(m => { %>
+            <tr>
+              <td><%= m.created_at %></td>
+              <td><span class="r-badge r-badge--gray"><%= m.type %></span></td>
+              <td>
+                <strong style="color:<%= m.quantity_change >= 0 ? 'var(--r-success)' : 'var(--r-danger)' %>;">
+                  <%= m.quantity_change > 0 ? '+' + m.quantity_change : m.quantity_change %>
+                </strong>
+              </td>
+              <td><%= m.note || '—' %></td>
+              <td>
+                <% if (m.order_id && m.order_number) { %>
+                  <a href="/retailer/orders/<%= m.order_id %>"><%= m.order_number %></a>
+                <% } else { %>
+                  —
+                <% } %>
+              </td>
+              <td><%= m.user_name || 'System' %></td>
+            </tr>
+          <% }) %>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</section>

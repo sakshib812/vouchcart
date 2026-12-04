@@ -209,3 +209,27 @@ npm run dev
 - **Zero Horizontal Overflow**: Every page has been programmatically checked at desktop (`1440px`) and mobile (`360px`) viewports.
 - **Zero Console Errors**: Verified via Puppeteer headless browser across all public, portal, and admin routes.
 - **Strict Quirky Quest Integrity**: The reference codebase (`Travel_GC`) remains pristine and untouched, verified with SHA-256 baseline checksum comparison across 1,024 files (0 changes).
+
+
+---
+
+## Retailer Management Portal & SQLite Inventory
+
+### 1. Environment Variables
+Copy `.env.example` to `.env` and set:
+- `DB_PATH=./data/store.db` (SQLite database file location)
+- `SESSION_SECRET=<long-random-secret>`
+- `OWNER_EMAIL=<owner-email>`
+- `OWNER_PASSWORD=<owner-password>`
+
+### 2. Install, Seed & Run
+```bash
+npm install
+npm run seed
+npm start
+```
+`npm run seed` creates the SQLite database at `DB_PATH`, runs migrations, seeds brands and sample mobile phones (with `[CONFIRM]` price placeholders), and creates the owner account from `OWNER_EMAIL` / `OWNER_PASSWORD`.
+
+### 3. Accessing the Portal
+- Public catalog: `http://localhost:3000/mobile`
+- Retailer login: `http://localhost:3000/retailer/login` (or click **Retailer Login** in the top navbar)

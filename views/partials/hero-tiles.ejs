@@ -1,0 +1,46 @@
+<section class="vc-hero-tiles-section" aria-label="Main Services">
+  <div class="container">
+    <div class="vc-hero-head">
+      <div class="vc-hero-eyebrow"><%= hero.eyebrow %></div>
+      <h1 class="vc-hero-title"><%= hero.headline %></h1>
+      <p class="vc-hero-sub"><%= hero.subline %></p>
+    </div>
+
+    <div class="vc-tiles-row">
+      <% hero.tiles.forEach(function(tile, idx) { %>
+        <article class="vc-tile">
+          <img
+            src="<%= tile.image %>"
+            alt="<%= tile.alt %>"
+            width="800"
+            height="500"
+            class="vc-tile__img"
+            <%= idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"' %>
+          >
+          <div class="vc-tile__scrim" aria-hidden="true"></div>
+          <a href="<%= tile.href %>" class="vc-tile__overlay-link" aria-label="Explore <%= tile.title %>"></a>
+
+          <div class="vc-tile__content">
+            <h2 class="vc-tile__title"><%= tile.title %></h2>
+            <p class="vc-tile__desc"><%= tile.description %></p>
+            <div class="vc-tile__chips">
+              <% tile.chips.forEach(function(chip) { %>
+                <a href="<%= chip.href %>" class="vc-tile__chip"><%= chip.label %></a>
+              <% }) %>
+            </div>
+            <span class="vc-tile__explore">
+              Explore
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+
+    <nav class="vc-quick-strip" aria-label="Quick access services">
+      <% hero.quickAccess.forEach(function(item) { %>
+        <a href="<%= item.href %>" class="vc-quick-item"><%= item.label %></a>
+      <% }) %>
+    </nav>
+  </div>
+</section>

@@ -1,0 +1,79 @@
+<div class="r-section__head">
+  <div>
+    <h1 class="r-page-title" style="margin:0;">Order <%= order.order_number %></h1>
+    <p style="margin:4px 0 0; color:var(--r-muted);">Placed on <%= order.created_at %></p>
+  </div>
+  <a href="/retailer/orders" class="r-btn r-btn--sm">&larr; Back to Orders</a>
+</div>
+
+<div class="r-form-grid" style="align-items:start;">
+  <section class="r-section">
+    <h2 class="r-section__title" style="margin-bottom:10px;">Customer Details</h2>
+    <p><strong>Name:</strong> <%= order.customer_name %></p>
+    <p><strong>Phone:</strong> <%= order.customer_phone %></p>
+    <p><strong>Email:</strong> <%= order.customer_email || '—' %></p>
+    <p><strong>Address:</strong> <%= order.customer_address %></p>
+    <p><strong>Payment Mode:</strong> <%= order.payment_mode %></p>
+  </section>
+
+  <section class="r-section">
+    <h2 class="r-section__title" style="margin-bottom:10px;">Manage Order</h2>
+    <form id="order-update-form" data-order-id="<%= order.id %>">
+      <div class="r-field">
+        <label for="o-status">Order Status</label>
+        <select id="o-status" name="status" class="r-select">
+          <option value="new" <%= order.status === 'new' ? 'selected' : '' %>>New</option>
+          <option value="confirmed" <%= order.status === 'confirmed' ? 'selected' : '' %>>Confirmed</option>
+          <option value="delivered" <%= order.status === 'delivered' ? 'selected' : '' %>>Delivered</option>
+          <option value="cancelled" <%= order.status === 'cancelled' ? 'selected' : '' %>>Cancelled (restores stock)</option>
+        </select>
+      </div>
+      <div class="r-field">
+        <label for="o-payment">Payment Status</label>
+        <select id="o-payment" name="payment_status" class="r-select">
+          <option value="unpaid" <%= order.payment_status === 'unpaid' ? 'selected' : '' %>>Unpaid</option>
+          <option value="paid" <%= order.payment_status === 'paid' ? 'selected' : '' %>>Paid</option>
+          <option value="refunded" <%= order.payment_status === 'refunded' ? 'selected' : '' %>>Refunded</option>
+        </select>
+      </div>
+      <div class="r-field">
+        <label for="o-notes">Internal Notes</label>
+        <textarea id="o-notes" name="notes" rows="2" class="r-textarea"><%= order.notes || '' %></textarea>
+      </div>
+      <div id="order-update-msg" class="r-alert" hidden></div>
+      <button type="submit" class="r-btn r-btn--primary">Save Changes</button>
+    </form>
+  </section>
+</div>
+
+<section class="r-section">
+  <h2 class="r-section__title" style="margin-bottom:10px;">Order Items</h2>
+  <div class="r-table-wrap">
+    <table class="r-table">
+      <thead>
+        <tr>
+          <th>Brand</th>
+          <th>Model</th>
+          <th>Variant</th>
+          <th>SKU</th>
+          <th>Qty</th>
+          <th>Unit Price</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% items.forEach(item => { %>
+          <tr>
+            <td><%= item.brand_name %></td>
+            <td><%= item.model_name %></td>
+            <td><%= [item.storage, item.ram, item.colour].filter(Boolean).join(' / ') %></td>
+            <td><%= item.sku %></td>
+            <td><%= item.quantity %></td>
+            <td><%= item.unit_price > 0 ? '₹' + item.unit_price.toLocaleString('en-IN') : '[CONFIRM]' %></td>
+            <td><%= item.unit_price > 0 ? '₹' + (item.unit_price * item.quantity).toLocaleString('en-IN') : '[CONFIRM]' %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>

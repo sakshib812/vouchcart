@@ -4,6 +4,7 @@ node_modules/
 .DS_Store
 Thumbs.db
 data/*.sqlite*
+data/*.db*
 outbox/*.html
 outbox/*.csv
 !outbox/.gitkeep

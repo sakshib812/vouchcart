@@ -1,0 +1,231 @@
+<div class="r-section__head">
+  <h1 class="r-page-title" style="margin:0;">Inventory</h1>
+  <button type="button" id="open-add-phone" class="r-btn r-btn--primary">+ Add new phone</button>
+</div>
+
+<section class="r-section">
+  <div class="r-form-grid" style="margin-bottom:14px;">
+    <div class="r-field" style="margin:0;">
+      <label for="filter-brand">Brand</label>
+      <select id="filter-brand" class="r-select">
+        <option value="">All brands</option>
+        <% brands.forEach(b => { %>
+          <option value="<%= b.name %>"><%= b.name %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="r-field" style="margin:0;">
+      <label for="filter-status">Status</label>
+      <select id="filter-status" class="r-select">
+        <option value="">All statuses</option>
+        <option value="in_stock">In stock</option>
+        <option value="low_stock">Low stock</option>
+        <option value="out_of_stock">Out of stock</option>
+        <option value="hidden">Hidden</option>
+      </select>
+    </div>
+    <div class="r-field" style="margin:0;">
+      <label for="filter-search">Search model / SKU</label>
+      <input id="filter-search" type="search" class="r-input" placeholder="e.g. iPhone or APPL-1">
+    </div>
+  </div>
+
+  <div class="r-table-wrap">
+    <table class="r-table" id="inventory-table" data-brands='<%- JSON.stringify(brands) %>'>
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th data-sort="brand" style="cursor:pointer;">Brand &#x2195;</th>
+          <th data-sort="model" style="cursor:pointer;">Model &#x2195;</th>
+          <th>Variant</th>
+          <th data-sort="mrp" style="cursor:pointer;">MRP &#x2195;</th>
+          <th data-sort="price" style="cursor:pointer;">Price &#x2195;</th>
+          <th>% off</th>
+          <th data-sort="remaining" style="cursor:pointer;">Remaining &#x2195;</th>
+          <th data-sort="sold" style="cursor:pointer;">Sold &#x2195;</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% variants.forEach(v => {
+          let statusKey = 'in_stock';
+          let statusLabel = 'In stock';
+          let badgeClass = 'r-badge--green';
+          if (!v.product_active) {
+            statusKey = 'hidden';
+            statusLabel = 'Hidden';
+            badgeClass = 'r-badge--gray';
+          } else if (v.stock_quantity === 0) {
+            statusKey = 'out_of_stock';
+            statusLabel = 'Out of stock';
+            badgeClass = 'r-badge--red';
+          } else if (v.stock_quantity <= v.low_stock_threshold) {
+            statusKey = 'low_stock';
+            statusLabel = 'Low stock';
+            badgeClass = 'r-badge--amber';
+          }
+          const mrp = v.mrp || 0;
+          const price = v.price || 0;
+          const discountPct = (mrp > price && price > 0) ? Math.round(((mrp - price) / mrp) * 100) : null;
+        %>
+          <tr
+            data-brand="<%= v.brand_name %>"
+            data-model="<%= v.model_name %>"
+            data-sku="<%= v.sku %>"
+            data-status="<%= statusKey %>"
+            data-mrp="<%= mrp %>"
+            data-price="<%= price %>"
+            data-remaining="<%= v.stock_quantity %>"
+            data-sold="<%= v.sold_count %>"
+          >
+            <td><img src="<%= v.image_path || '/images/mobiles/11.jpg' %>" alt="<%= v.model_name %>" class="r-thumb"></td>
+            <td><%= v.brand_name %></td>
+            <td>
+              <strong><%= v.model_name %></strong><br>
+              <small style="color:var(--r-muted);"><%= v.sku %></small>
+            </td>
+            <td><%= [v.storage, v.ram, v.colour].filter(Boolean).join(' / ') %></td>
+            <td><%= mrp > 0 ? '₹' + mrp.toLocaleString('en-IN') : '—' %></td>
+            <td><%= price > 0 ? '₹' + price.toLocaleString('en-IN') : '[CONFIRM]' %></td>
+            <td><%= discountPct !== null ? discountPct + '% off' : '—' %></td>
+            <td><strong><%= v.stock_quantity %></strong></td>
+            <td><%= v.sold_count %></td>
+            <td><span class="r-badge <%= badgeClass %>"><%= statusLabel %></span></td>
+            <td>
+              <div class="r-row-actions">
+                <button
+                  type="button"
+                  class="r-btn r-btn--sm r-btn--primary"
+                  data-quick-restock="<%= v.id %>"
+                  data-current="<%= v.stock_quantity %>"
+                  data-sku="<%= v.sku %>"
+                  data-label="<%= v.brand_name %> <%= v.model_name %> (<%= [v.storage, v.ram, v.colour].filter(Boolean).join(' / ') %>)">+ Stock</button>
+                <div class="r-menu-wrap">
+                  <button type="button" class="r-btn r-btn--sm" data-row-menu-btn aria-expanded="false" aria-label="More actions">&hellip;</button>
+                  <div class="r-menu-dropdown" hidden>
+                    <button
+                      type="button"
+                      class="r-menu-item"
+                      data-adjust-stock="<%= v.id %>"
+                      data-current="<%= v.stock_quantity %>"
+                      data-sku="<%= v.sku %>"
+                      data-label="<%= v.brand_name %> <%= v.model_name %> (<%= [v.storage, v.ram, v.colour].filter(Boolean).join(' / ') %>)">Adjust stock</button>
+                    <button
+                      type="button"
+                      class="r-menu-item"
+                      data-edit-variant="<%= v.id %>"
+                      data-brand-id="<%= v.brand_id %>"
+                      data-model="<%= v.model_name %>"
+                      data-description="<%= v.product_description || '' %>"
+                      data-image="<%= v.image_path || '/images/mobiles/11.jpg' %>"
+                      data-active="<%= v.product_active ? '1' : '0' %>"
+                      data-mrp="<%= mrp %>"
+                      data-price="<%= price %>"
+                      data-storage="<%= v.storage %>"
+                      data-ram="<%= v.ram %>"
+                      data-colour="<%= v.colour %>"
+                      data-threshold="<%= v.low_stock_threshold %>">Edit details</button>
+                    <button
+                      type="button"
+                      class="r-menu-item"
+                      data-toggle-product="<%= v.product_id %>"
+                      data-active="<%= v.product_active ? '1' : '0' %>"
+                      data-label="<%= v.brand_name %> <%= v.model_name %>"><%= v.product_active ? 'Hide from website' : 'Show on website' %></button>
+                    <button
+                      type="button"
+                      class="r-menu-item"
+                      data-history-variant="<%= v.id %>"
+                      data-label="<%= v.brand_name %> <%= v.model_name %> (<%= v.sku %>)">Stock history</button>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Add New Phone Modal -->
+<div id="add-phone-modal" class="r-modal-backdrop" hidden>
+  <div class="r-modal" role="dialog" aria-modal="true" aria-labelledby="add-phone-title">
+    <div class="r-section__head">
+      <h2 id="add-phone-title" class="r-section__title">Add new phone</h2>
+      <button type="button" class="r-btn r-btn--sm" data-close-modal>Close</button>
+    </div>
+    <form id="add-phone-form" enctype="multipart/form-data">
+      <div class="r-form-grid">
+        <div class="r-field">
+          <label for="phone-brand">Brand</label>
+          <select id="phone-brand" name="brandId" class="r-select">
+            <% brands.forEach(b => { %>
+              <option value="<%= b.id %>"><%= b.name %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="r-field">
+          <label for="phone-new-brand">Or create new brand</label>
+          <input id="phone-new-brand" name="newBrandName" type="text" class="r-input" placeholder="Optional">
+        </div>
+      </div>
+
+      <div class="r-field">
+        <label for="phone-model">Model name *</label>
+        <input id="phone-model" name="model" type="text" class="r-input" required>
+      </div>
+
+      <div class="r-field">
+        <label for="phone-desc">Description</label>
+        <textarea id="phone-desc" name="description" rows="2" class="r-textarea"></textarea>
+      </div>
+
+      <div class="r-form-grid">
+        <div class="r-field">
+          <label for="phone-image">Image (JPG/PNG/WebP, max 2MB)</label>
+          <input id="phone-image" name="image" type="file" accept="image/jpeg,image/png,image/webp">
+        </div>
+        <div class="r-field" style="justify-content:center;">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+            <input type="checkbox" name="is5G" checked> 5G Supported
+          </label>
+        </div>
+      </div>
+
+      <h3 style="font-size:14px; margin:12px 0 8px;">Initial Variant</h3>
+      <div class="r-form-grid">
+        <div class="r-field">
+          <label for="v-storage">Storage</label>
+          <input id="v-storage" type="text" class="r-input" value="128GB" required>
+        </div>
+        <div class="r-field">
+          <label for="v-ram">RAM</label>
+          <input id="v-ram" type="text" class="r-input" value="8GB" required>
+        </div>
+        <div class="r-field">
+          <label for="v-colour">Colour</label>
+          <input id="v-colour" type="text" class="r-input" value="Black" required>
+        </div>
+        <div class="r-field">
+          <label for="v-price">Price (INR, 0 = [CONFIRM])</label>
+          <input id="v-price" type="number" min="0" class="r-input" value="0" required>
+        </div>
+        <div class="r-field">
+          <label for="v-stock">Opening stock</label>
+          <input id="v-stock" type="number" min="0" class="r-input" value="5" required>
+        </div>
+        <div class="r-field">
+          <label for="v-threshold">Low-stock threshold</label>
+          <input id="v-threshold" type="number" min="0" class="r-input" value="3" required>
+        </div>
+      </div>
+
+      <div id="add-phone-error" class="r-alert r-alert--error" hidden></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button type="button" class="r-btn" data-close-modal>Cancel</button>
+        <button type="submit" class="r-btn r-btn--primary">Save Phone</button>
+      </div>
+    </form>
+  </div>
+</div>

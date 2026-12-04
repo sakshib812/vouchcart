@@ -1,0 +1,109 @@
+<section class="vc-shop-section" style="padding: 36px 0;">
+  <div class="container" style="max-width: 1000px;">
+    <nav aria-label="Breadcrumb" class="vc-breadcrumb" style="margin-bottom: 20px;">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/mobile">Mobile Phones</a>
+      <span aria-hidden="true">/</span>
+      <span><%= phone.brand %> <%= phone.model %></span>
+    </nav>
+
+    <div id="phone-detail-root" data-slug="<%= phone.slug %>" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:32px; align-items:start; background:#fff; padding:24px; border:1px solid #e2e8f0; border-radius:8px;">
+      <div style="text-align:center;">
+        <img src="<%= phone.image %>" alt="<%= phone.brand %> <%= phone.model %>" style="max-width:100%; max-height:360px; object-fit:contain;">
+      </div>
+
+      <div>
+        <span class="vc-phone-brand"><%= phone.brand %></span>
+        <h1 style="margin:4px 0 8px; font-size:24px;"><%= phone.model %></h1>
+        <% if (phone.description) { %>
+          <p style="color:#475569; margin:0 0 16px; font-size:14px;"><%= phone.description %></p>
+        <% } %>
+
+        <div style="margin-bottom:16px;">
+          <label for="variant-select" style="display:block; font-weight:600; font-size:13px; margin-bottom:6px;">Select Variant</label>
+          <select id="variant-select" style="width:100%; height:40px; padding:0 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:14px;">
+            <% phone.variants.forEach((v, idx) => { %>
+              <option
+                value="<%= v.id %>"
+                data-mrp="<%= v.mrp || 0 %>"
+                data-price="<%= v.price %>"
+                data-stock="<%= v.stock_quantity %>"
+                data-threshold="<%= v.low_stock_threshold %>"
+                <%= idx === 0 ? 'selected' : '' %>>
+                <%= [v.storage, v.ram, v.colour].filter(Boolean).join(' / ') %>
+                &mdash; <%= v.price > 0 ? '₹' + v.price.toLocaleString('en-IN') : 'Price on request' %>
+              </option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px;">
+          <strong id="detail-price" style="font-size:20px;"></strong>
+          <span id="detail-stock-badge" style="padding:3px 10px; border-radius:999px; font-size:12px; font-weight:600;"></span>
+        </div>
+
+        <button type="button" id="open-buy-btn" class="btn btn--primary" style="width:100%; height:42px;">
+          Buy now
+        </button>
+
+        <!-- Buy Now Form -->
+        <form id="buy-now-form" hidden style="margin-top:20px; padding-top:16px; border-top:1px solid #e2e8f0;">
+          <h2 style="font-size:16px; margin:0 0 12px;">Order Details</h2>
+
+          <!-- Honeypot spam field -->
+          <div style="position:absolute; left:-9999px;" aria-hidden="true">
+            <label for="hp-website">Website</label>
+            <input id="hp-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <label for="cust-name" style="display:block; font-size:13px; font-weight:500; margin-bottom:4px;">Full Name *</label>
+            <input id="cust-name" name="name" type="text" required style="width:100%; height:40px; padding:0 10px; border:1px solid #cbd5e1; border-radius:6px;">
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <label for="cust-phone" style="display:block; font-size:13px; font-weight:500; margin-bottom:4px;">10-digit Mobile Number *</label>
+            <input id="cust-phone" name="phone" type="tel" pattern="[6-9][0-9]{9}" maxlength="10" required placeholder="9876543210" style="width:100%; height:40px; padding:0 10px; border:1px solid #cbd5e1; border-radius:6px;">
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <label for="cust-email" style="display:block; font-size:13px; font-weight:500; margin-bottom:4px;">Email (optional)</label>
+            <input id="cust-email" name="email" type="email" style="width:100%; height:40px; padding:0 10px; border:1px solid #cbd5e1; border-radius:6px;">
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <label for="cust-address" style="display:block; font-size:13px; font-weight:500; margin-bottom:4px;">Delivery Address *</label>
+            <textarea id="cust-address" name="address" rows="2" required style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px;"></textarea>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+            <div>
+              <label for="cust-qty" style="display:block; font-size:13px; font-weight:500; margin-bottom:4px;">Quantity *</label>
+              <input id="cust-qty" name="quantity" type="number" min="1" value="1" required style="width:100%; height:40px; padding:0 10px; border:1px solid #cbd5e1; border-radius:6px;">
+            </div>
+            <div>
+              <label style="display:block; font-size:13px; font-weight:500; margin-bottom:4px;">Payment</label>
+              <div style="height:40px; display:flex; align-items:center; padding:0 10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; font-size:13px;">
+                Pay at shop / on delivery
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <label for="cust-notes" style="display:block; font-size:13px; font-weight:500; margin-bottom:4px;">Notes (optional)</label>
+            <input id="cust-notes" name="notes" type="text" style="width:100%; height:40px; padding:0 10px; border:1px solid #cbd5e1; border-radius:6px;">
+          </div>
+
+          <div id="buy-feedback" hidden style="padding:10px 12px; border-radius:6px; margin-bottom:12px; font-size:14px;"></div>
+
+          <button type="submit" id="submit-order-btn" class="btn btn--primary" style="width:100%; height:42px;">
+            Confirm Order
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="/js/mobile-live.js"></script>

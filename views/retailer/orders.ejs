@@ -1,0 +1,64 @@
+<h1 class="r-page-title">Orders</h1>
+
+<section class="r-section">
+  <form method="GET" action="/retailer/orders" class="r-form-grid" style="margin-bottom:14px; align-items:end;">
+    <div class="r-field" style="margin:0;">
+      <label for="order-status">Status</label>
+      <select id="order-status" name="status" class="r-select">
+        <option value="">All statuses</option>
+        <option value="new" <%= statusFilter === 'new' ? 'selected' : '' %>>New</option>
+        <option value="confirmed" <%= statusFilter === 'confirmed' ? 'selected' : '' %>>Confirmed</option>
+        <option value="delivered" <%= statusFilter === 'delivered' ? 'selected' : '' %>>Delivered</option>
+        <option value="cancelled" <%= statusFilter === 'cancelled' ? 'selected' : '' %>>Cancelled</option>
+      </select>
+    </div>
+    <div class="r-field" style="margin:0;">
+      <label for="order-date">Date</label>
+      <input id="order-date" name="date" type="date" class="r-input" value="<%= dateFilter %>">
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button type="submit" class="r-btn r-btn--primary">Filter</button>
+      <a href="/retailer/orders" class="r-btn">Reset</a>
+    </div>
+  </form>
+
+  <div class="r-table-wrap">
+    <table class="r-table">
+      <thead>
+        <tr>
+          <th>Order #</th>
+          <th>Date</th>
+          <th>Customer</th>
+          <th>Items</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Payment</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (orders.length === 0) { %>
+          <tr><td colspan="8">No orders found.</td></tr>
+        <% } else { %>
+          <% orders.forEach(o => {
+            const badge = o.status === 'new' ? 'r-badge--amber'
+              : o.status === 'confirmed' ? 'r-badge--green'
+              : o.status === 'delivered' ? 'r-badge--green'
+              : 'r-badge--red';
+          %>
+            <tr>
+              <td><strong><a href="/retailer/orders/<%= o.id %>"><%= o.order_number %></a></strong></td>
+              <td><%= o.created_at %></td>
+              <td><%= o.customer_name %><br><small style="color:var(--r-muted);"><%= o.customer_phone %></small></td>
+              <td><%= o.item_count %></td>
+              <td><%= o.total_amount > 0 ? '₹' + o.total_amount.toLocaleString('en-IN') : '[CONFIRM]' %></td>
+              <td><span class="r-badge <%= badge %>"><%= o.status %></span></td>
+              <td><span class="r-badge r-badge--gray"><%= o.payment_status %></span></td>
+              <td><a href="/retailer/orders/<%= o.id %>" class="r-btn r-btn--sm">View</a></td>
+            </tr>
+          <% }) %>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</section>

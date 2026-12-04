@@ -1,0 +1,107 @@
+<h1 class="r-page-title">Reports</h1>
+
+<section class="r-section">
+  <form method="GET" action="/retailer/reports" class="r-form-grid" style="align-items:end;">
+    <div class="r-field" style="margin:0;">
+      <label for="rep-from">From Date</label>
+      <input id="rep-from" name="from" type="date" class="r-input" value="<%= fromDate %>">
+    </div>
+    <div class="r-field" style="margin:0;">
+      <label for="rep-to">To Date</label>
+      <input id="rep-to" name="to" type="date" class="r-input" value="<%= toDate %>">
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button type="submit" class="r-btn r-btn--primary">Apply</button>
+      <a href="/retailer/reports" class="r-btn">Reset</a>
+    </div>
+  </form>
+</section>
+
+<section class="r-section">
+  <div class="r-section__head">
+    <h2 class="r-section__title">Sales by Brand</h2>
+    <a href="/api/retailer/reports/export?type=brand&from=<%= encodeURIComponent(fromDate) %>&to=<%= encodeURIComponent(toDate) %>" class="r-btn r-btn--sm">Export CSV</a>
+  </div>
+  <div class="r-table-wrap">
+    <table class="r-table">
+      <thead>
+        <tr>
+          <th>Brand</th>
+          <th>Units Sold</th>
+          <th>Revenue</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% salesByBrand.forEach(r => { %>
+          <tr>
+            <td><%= r.brand_name %></td>
+            <td><%= r.units_sold %></td>
+            <td>₹<%= (r.revenue || 0).toLocaleString('en-IN') %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="r-section">
+  <div class="r-section__head">
+    <h2 class="r-section__title">Sales by Model</h2>
+    <a href="/api/retailer/reports/export?type=model&from=<%= encodeURIComponent(fromDate) %>&to=<%= encodeURIComponent(toDate) %>" class="r-btn r-btn--sm">Export CSV</a>
+  </div>
+  <div class="r-table-wrap">
+    <table class="r-table">
+      <thead>
+        <tr>
+          <th>Brand</th>
+          <th>Model</th>
+          <th>Units Sold</th>
+          <th>Revenue</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% salesByModel.forEach(r => { %>
+          <tr>
+            <td><%= r.brand_name %></td>
+            <td><%= r.model_name %></td>
+            <td><%= r.units_sold %></td>
+            <td>₹<%= (r.revenue || 0).toLocaleString('en-IN') %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="r-section">
+  <div class="r-section__head">
+    <h2 class="r-section__title">Current Stock Report</h2>
+    <a href="/api/retailer/reports/export?type=stock" class="r-btn r-btn--sm">Export CSV</a>
+  </div>
+  <div class="r-table-wrap">
+    <table class="r-table">
+      <thead>
+        <tr>
+          <th>Brand</th>
+          <th>Model</th>
+          <th>SKU</th>
+          <th>Variant</th>
+          <th>Price</th>
+          <th>Remaining</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% currentStock.forEach(r => { %>
+          <tr>
+            <td><%= r.brand_name %></td>
+            <td><%= r.model_name %></td>
+            <td><%= r.sku %></td>
+            <td><%= [r.storage, r.ram, r.colour].filter(Boolean).join(' / ') %></td>
+            <td><%= r.price > 0 ? '₹' + r.price.toLocaleString('en-IN') : '[CONFIRM]' %></td>
+            <td><%= r.stock_quantity %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>

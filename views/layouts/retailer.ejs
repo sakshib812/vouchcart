@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= pageTitle %> | Vouchcart Retailer</title>
+  <link rel="stylesheet" href="/css/retailer.css">
+  <meta name="csrf-token" content="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
+</head>
+<body class="retailer-body">
+  <% if (typeof currentUser !== 'undefined' && currentUser) {
+    const initials = (currentUser.name || 'U').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  %>
+  <div id="r-shell" class="r-shell">
+    <aside class="r-sidebar" aria-label="Primary sidebar">
+      <div class="r-sidebar__top">
+        <a href="/retailer" class="r-brand">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B68F40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+          <span class="r-brand-text">Vouchcart</span>
+        </a>
+        <button type="button" id="r-collapse-btn" class="r-collapse-btn" aria-label="Collapse sidebar" title="Collapse sidebar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+      </div>
+
+      <nav class="r-nav" aria-label="Retailer navigation">
+        <a href="/retailer" class="r-nav__link <%= currentPath === '/retailer' ? 'is-active' : '' %>" <%= currentPath === '/retailer' ? 'aria-current="page"' : '' %>>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span class="r-sidebar__label">Dashboard</span>
+        </a>
+        <a href="/retailer/inventory" class="r-nav__link <%= currentPath.startsWith('/retailer/inventory') ? 'is-active' : '' %>" <%= currentPath.startsWith('/retailer/inventory') ? 'aria-current="page"' : '' %>>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span class="r-sidebar__label">Inventory</span>
+        </a>
+        <a href="/retailer/orders" class="r-nav__link <%= currentPath.startsWith('/retailer/orders') ? 'is-active' : '' %>" <%= currentPath.startsWith('/retailer/orders') ? 'aria-current="page"' : '' %>>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span class="r-sidebar__label">Orders</span>
+        </a>
+        <a href="/retailer/reports" class="r-nav__link <%= currentPath.startsWith('/retailer/reports') ? 'is-active' : '' %>" <%= currentPath.startsWith('/retailer/reports') ? 'aria-current="page"' : '' %>>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span class="r-sidebar__label">Reports</span>
+        </a>
+        <% if (currentUser.role === 'owner') { %>
+          <a href="/retailer/users" class="r-nav__link <%= currentPath.startsWith('/retailer/users') ? 'is-active' : '' %>" <%= currentPath.startsWith('/retailer/users') ? 'aria-current="page"' : '' %>>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            <span class="r-sidebar__label">Users</span>
+          </a>
+        <% } %>
+        <div class="r-nav__divider"></div>
+        <a href="/mobile" target="_blank" rel="noopener" class="r-nav__link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <span class="r-sidebar__label">View store</span>
+        </a>
+      </nav>
+
+      <div class="r-sidebar__bottom">
+        <div class="r-user-block">
+          <span class="r-avatar" aria-hidden="true"><%= initials %></span>
+          <div class="r-sidebar__user-meta">
+            <div class="r-sidebar__user-name"><%= currentUser.name %></div>
+            <div class="r-sidebar__user-role"><%= currentUser.role %></div>
+          </div>
+        </div>
+        <form action="/retailer/logout" method="POST" style="margin:0;">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit" class="r-btn r-btn--sm" style="width:100%; background:#262626; border-color:#333; color:#f5f5f5;">
+            <span class="r-sidebar__label">Logout</span>
+          </button>
+        </form>
+      </div>
+    </aside>
+
+    <div class="r-main">
+      <header class="r-topbar">
+        <div class="r-topbar__left">
+          <button type="button" id="r-hamburger" class="r-hamburger" aria-label="Open navigation menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h2 class="r-topbar__title"><%= pageTitle %></h2>
+        </div>
+        <div class="r-topbar__right">
+          <input type="search" id="r-global-search" class="r-global-search" placeholder="Search model or SKU..." aria-label="Global search">
+          <a href="/retailer/orders?status=new" class="r-bell" aria-label="New orders waiting">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <% if (typeof newOrdersCount !== 'undefined' && newOrdersCount > 0) { %>
+              <span class="r-bell__count"><%= newOrdersCount %></span>
+            <% } %>
+          </a>
+        </div>
+      </header>
+
+      <main class="r-container">
+        <%- body %>
+      </main>
+    </div>
+  </div>
+  <% } else { %>
+    <%- body %>
+  <% } %>
+
+  <!-- Reusable Modal Component -->
+  <div id="r-modal-backdrop" class="r-modal-backdrop" hidden>
+    <div id="r-modal" class="r-modal r-modal--form" role="dialog" aria-modal="true" aria-labelledby="r-modal-title">
+      <div class="r-modal__header">
+        <div>
+          <h2 id="r-modal-title" class="r-modal__title"></h2>
+          <p id="r-modal-subtitle" class="r-modal__subtitle" hidden></p>
+        </div>
+        <button type="button" id="r-modal-close" class="r-modal__close" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="r-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="r-toast" class="r-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/js/retailer.js"></script>
+</body>
+</html>

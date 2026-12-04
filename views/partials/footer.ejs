@@ -19,14 +19,9 @@
         <% } %>
       </div>
 
-      <!-- 2. Corporate Office & Leadership -->
+      <!-- 2. Corporate Office -->
       <div class="site-footer__col site-footer__col--address">
         <h3 class="site-footer__heading">Corporate Office</h3>
-        <% if (hasValue(business.contactPerson && business.contactPerson.name)) { %>
-          <p style="margin: 0 0 8px 0; font-size: var(--text-sm); color: var(--color-ink); line-height: 1.4;">
-            <strong><%= business.contactPerson.name %></strong><% if (hasValue(business.contactPerson.role)) { %><br><span style="font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-primary); font-weight: 700;"><%= business.contactPerson.role %></span><% } %>
-          </p>
-        <% } %>
         <% const addressLines = getAddressParts(); %>
         <% if (addressLines.length > 0) { %>
           <address class="site-footer__address">

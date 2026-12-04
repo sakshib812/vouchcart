@@ -6,13 +6,21 @@ require('dotenv').config();
 const path = require('path');
 const express = require('express');
 const expressLayouts = require('express-ejs-layouts');
+const session = require('express-session');
 const helmet = require('helmet');
+const { getDb } = require('./db');
+const SQLiteSessionStore = require('./db/session-store');
+const { ensureCsrfToken } = require('./middleware/auth');
+const apiPublicRoutes = require('./routes/api.public');
+const apiRetailerRoutes = require('./routes/api.retailer');
+const retailerRoutes = require('./routes/retailer');
 const businessConfig = require('../data/business.json');
 const phonesData = require('../data/phones.json');
 const servicesData = require('../data/services.json');
 const vouchersData = require('../data/vouchers.json');
 const giftCardsData = require('../data/giftCards');
 const mobileBrandsData = require('../data/mobileBrands.json');
+const heroTilesData = require('../data/heroTiles');
 const emailService = require('./services/email.service');
 
 const app = express();
@@ -74,6 +82,29 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 // Parse form and JSON bodies
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+
+// Initialize SQLite database
+getDb();
+
+// Session middleware (httpOnly, SameSite=lax, Secure in production, rolling inactivity expiry)
+const sessionSecret = process.env.SESSION_SECRET || 'dev-insecure-session-secret-change-in-env';
+app.use(
+  session({
+    name: 'vouchcart.sid',
+    store: new SQLiteSessionStore({ ttlMs: 30 * 60 * 1000 }),
+    secret: sessionSecret,
+    resave: false,
+    saveUninitialized: false,
+    rolling: true,
+    cookie: {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
+      maxAge: 30 * 60 * 1000
+    }
+  })
+);
+app.use(ensureCsrfToken);
 
 // Global template locals
 app.use((req, res, next) => {
@@ -144,24 +175,72 @@ app.get('/', (req, res) => {
     totalPhonesCount: phonesData.length,
     services: servicesData,
     vouchers: vouchersData.slice(0, 4),
-    mobileBrands: mobileBrandsData
+    mobileBrands: mobileBrandsData,
+    heroTiles: heroTilesData
   });
 });
 
-// Mobile Catalog Page (/mobile)
+// Mobile Catalog Page (/mobile) - backed by SQLite
 app.get('/mobile', (req, res) => {
-  const brandList = ['Apple', 'Samsung', 'OnePlus', 'Vivo', 'Oppo', 'Realme', 'Redmi (Xiaomi)'];
-  const brands = ['All', ...brandList.filter(b => phonesData.some(p => p.brand === b))];
+  const db = getDb();
+  const products = db.prepare(`
+    SELECT p.*, b.name AS brand_name, b.slug AS brand_slug, b.sort_order
+    FROM products p
+    JOIN brands b ON b.id = p.brand_id
+    WHERE p.product_type = 'mobile' AND p.is_active = 1 AND b.is_active = 1
+    ORDER BY b.sort_order ASC, p.name ASC
+  `).all();
 
-  const groupedPhones = [...phonesData].sort((a, b) => {
-    const idxA = brandList.indexOf(a.brand);
-    const idxB = brandList.indexOf(b.brand);
-    if (idxA !== -1 && idxB !== -1) {
-      if (idxA !== idxB) return idxA - idxB;
-      return a.model.localeCompare(b.model);
+  const variantsStmt = db.prepare(`
+    SELECT * FROM variants WHERE product_id = ? AND is_active = 1 ORDER BY id ASC
+  `);
+
+  const groupedPhones = products.map(p => {
+    const variants = variantsStmt.all(p.id);
+    const totalStock = variants.reduce((sum, v) => sum + (v.stock_quantity || 0), 0);
+    const minThreshold = variants.length > 0 ? Math.min(...variants.map(v => v.low_stock_threshold ?? 3)) : 3;
+    let specs = {};
+    try { specs = p.specs_json ? JSON.parse(p.specs_json) : {}; } catch {}
+
+    let stockStatus = 'in_stock';
+    let stockLabel = 'In stock';
+    if (totalStock <= 0) {
+      stockStatus = 'out_of_stock';
+      stockLabel = 'Out of stock';
+    } else if (totalStock <= minThreshold) {
+      stockStatus = 'low_stock';
+      stockLabel = `Only ${totalStock} left`;
     }
-    return a.brand.localeCompare(b.brand);
+
+    const primary = variants[0] || { mrp: 0, price: 0 };
+    const displayPrice = primary.price || 0;
+    const displayMrp = primary.mrp || 0;
+    const displayDiscountPercent = (displayMrp > displayPrice && displayPrice > 0)
+      ? Math.round(((displayMrp - displayPrice) / displayMrp) * 100)
+      : null;
+
+    return {
+      id: p.id,
+      slug: p.slug,
+      brand: p.brand_name,
+      model: p.name,
+      is5G: Boolean(specs.is5G),
+      image: p.image_path || '/images/mobiles/11.jpg',
+      totalStock,
+      stockStatus,
+      stockLabel,
+      displayPrice,
+      displayMrp,
+      displayDiscountPercent,
+      variants
+    };
   });
+
+  const brandNames = [];
+  for (const p of groupedPhones) {
+    if (!brandNames.includes(p.brand)) brandNames.push(p.brand);
+  }
+  const brands = ['All', ...brandNames];
 
   res.render('public/mobile', {
     pageTitle: `Mobile Phones | ${businessConfig.brandName}`,
@@ -170,6 +249,48 @@ app.get('/mobile', (req, res) => {
     brands
   });
 });
+
+// Mobile Phone Detail Page (/mobile/:slug)
+app.get('/mobile/:slug', (req, res) => {
+  const db = getDb();
+  const product = db.prepare(`
+    SELECT p.*, b.name AS brand_name, b.slug AS brand_slug
+    FROM products p
+    JOIN brands b ON b.id = p.brand_id
+    WHERE p.slug = ? AND p.product_type = 'mobile' AND p.is_active = 1 AND b.is_active = 1
+  `).get(req.params.slug);
+
+  if (!product) {
+    return res.status(404).render('public/404', { pageTitle: 'Phone Not Found' });
+  }
+
+  const variants = db.prepare(`
+    SELECT * FROM variants WHERE product_id = ? AND is_active = 1 ORDER BY id ASC
+  `).all(product.id);
+
+  let specs = {};
+  try { specs = product.specs_json ? JSON.parse(product.specs_json) : {}; } catch {}
+
+  res.render('public/mobile-detail', {
+    pageTitle: `${product.brand_name} ${product.name} | ${businessConfig.brandName}`,
+    metaDescription: product.description || `${product.brand_name} ${product.name} details and live stock.`,
+    phone: {
+      id: product.id,
+      slug: product.slug,
+      brand: product.brand_name,
+      model: product.name,
+      description: product.description,
+      is5G: Boolean(specs.is5G),
+      image: product.image_path || '/images/mobiles/11.jpg',
+      variants
+    }
+  });
+});
+
+// Public & Retailer APIs and Portal Routes
+app.use('/api/retailer', apiRetailerRoutes);
+app.use('/api', apiPublicRoutes);
+app.use('/retailer', retailerRoutes);
 
 // Dedicated Product Enquiry Page (/enquiry)
 app.get('/enquiry', (req, res) => {
