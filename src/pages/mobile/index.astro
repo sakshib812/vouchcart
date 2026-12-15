@@ -1,7 +1,4 @@
 ---
-import DepartmentHero from '../../components/DepartmentHero.astro';
-import DepartmentFooter from '../../components/DepartmentFooter.astro';
-import '../../styles/departments.css';
 import MarketingLayout from '../../layouts/MarketingLayout.astro';
 import CatalogFilter from '../../islands/CatalogFilter';
 import { phones, business } from '../../data/catalog';
@@ -9,21 +6,12 @@ const featured = ['apple-iphone-16-pro', 'samsung-galaxy-s24', 'oneplus-oneplus-
 const curated = [...featured.flatMap(slug => phones.filter(item => item.slug === slug)), ...phones.filter(item => !featured.includes(item.slug))];
 ---
 
-<MarketingLayout arrival customFooter
+<MarketingLayout
   title={`Smartphones Catalog | ${business.brandName}`}
   description={`Explore ${phones.length}+ smartphones across Apple, Samsung, OnePlus, Vivo, Oppo, Realme, and Redmi on Vouchcart.`}
 >
-  <DepartmentHero
-    image="phones" eyebrow="Smartphones" roman="The Flagship" accent="Collection."
-    description={`Explore ${phones.length} smartphones, from everyday 5G to flagship models. Ask our concierge about pricing and availability.`}
-    action="Browse smartphones" section="handsets" sectionLabel="Handsets"
-  />
-  <section id="handsets" aria-label="Handsets" class="department-body">
-    <div class="department-inner">
-      <p class="dept-label">Smartphone selection</p>
-      <h2 class="dept-title">The handset <em>edit.</em></h2>
-      <CatalogFilter client:visible mode="mobile" phones={curated} />
-    </div>
+  <section class="wrap page">
+    <header class="page-head"><h1>Smartphones</h1><p>Compare models and request a quote for one phone or a wholesale order.</p></header>
+    <CatalogFilter client:load mode="mobile" phones={curated} />
   </section>
-  <DepartmentFooter />
 </MarketingLayout>

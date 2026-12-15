@@ -1,20 +1,16 @@
 ---
+import Policy from '../components/Policy.astro';
 import MarketingLayout from '../layouts/MarketingLayout.astro';
 import { business } from '../data/catalog';
 ---
 
 <MarketingLayout title={`Terms of Use | ${business.brandName}`}>
-  <section class="py-12 sm:py-16">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-6">
-      <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-[#1C2B20]">Terms of Use</h1>
-      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-4 text-sm sm:text-base text-[#3D4D42] leading-relaxed">
+  <Policy title="Terms of Use">
         <p>
           By accessing {business.brandName}, you agree to use this website for lawful product discovery and genuine service enquiries.
         </p>
         <p>
           All brand trademarks, logos, and product imagery belong to their respective owners and are displayed for informational identification.
         </p>
-      </div>
-    </div>
-  </section>
+  </Policy>
 </MarketingLayout>

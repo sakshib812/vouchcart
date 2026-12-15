@@ -1,8 +1,6 @@
 ---
-import FullscreenMenu from './FullscreenMenu.astro';
 import BracketButton from './BracketButton.astro';
 import SplitHeading from './SplitHeading.astro';
-import SideDots from './SideDots.astro';
 import '../styles/arrival-tokens.css';
 import '../styles/arrival.css';
 
@@ -15,9 +13,8 @@ interface Props {
   action: string;
   section: string;
   sectionLabel: string;
-  additionalSections?: string[][];
 }
-const { image, eyebrow, roman, accent, description, action, section, sectionLabel, additionalSections = [] } = Astro.props;
+const { image, eyebrow, roman, accent, description, action, section, sectionLabel } = Astro.props;
 const artwork = '/images/hero/' + image;
 const isEnterprise = image === 'enterprise';
 ---
@@ -26,7 +23,6 @@ const isEnterprise = image === 'enterprise';
     src={artwork + '-1600.webp'} srcset={`${artwork}-800.webp 800w, ${artwork}-1600.webp 1600w`} sizes="100vw" />
   <div class="arrival-light" aria-hidden="true"></div>
   <div class="arrival-grain" aria-hidden="true"></div>
-  <FullscreenMenu />
   <div class="department-copy">
     <p class="arrival-eyebrow"><i></i>{eyebrow}</p>
     <SplitHeading roman={roman} accent={accent} />
@@ -37,11 +33,6 @@ const isEnterprise = image === 'enterprise';
         : <BracketButton filled href={'#' + section}>{action}</BracketButton>}
     </div>
   </div>
-  <SideDots sections={[[eyebrow,'introduction'],...additionalSections,[sectionLabel, section]]} />
-  <span class="arrival-cursor" aria-hidden="true"></span>
-  {isEnterprise
-    ? <button type="button" class="arrival-mobile-enquiry" data-enquire-trigger data-enquire-title="Enterprise Enquiry">Enquire Now</button>
-    : <a class="arrival-mobile-enquiry" href="/contact">Enquire Now</a>}
   <footer class="arrival-foot">
     <a class="scroll-cue" href={'#' + section}><i></i>{sectionLabel}</a>
     <span class="arrival-address">Hanumangarh, Rajasthan <i>✦</i> India</span>
@@ -50,7 +41,7 @@ const isEnterprise = image === 'enterprise';
 <style>
   .department {
     background-color: #101914;
-    min-height: 100dvh;
+    min-height: clamp(30rem, 63svh, 46rem); padding: 5rem 0 6rem;
   }
   .department-copy {
     position: relative;

@@ -1,19 +1,12 @@
 ---
 import MarketingLayout from '../layouts/MarketingLayout.astro';
-import { business } from '../data/catalog';
+import {Compass} from 'lucide-react';
 ---
-
-<MarketingLayout title={`Page Not Found | ${business.brandName}`}>
-  <section class="py-20">
-    <div class="max-w-xl mx-auto px-4 text-center space-y-5">
-      <p class="font-display text-6xl font-extrabold text-[#C3A463]">404</p>
-      <h1 class="font-display text-3xl font-extrabold text-[#1C2B20]">Page Not Found</h1>
-      <p class="text-sm sm:text-base text-[#3D4D42]">
-        The page you are looking for may have moved or is no longer available.
-      </p>
-      <a href="/" class="glass-btn-gold inline-flex items-center justify-center min-h-[48px] px-7 rounded-2xl text-sm">
-        Return to Home
-      </a>
-    </div>
+<MarketingLayout title="Page not found | Vouchcart">
+  <section class="wrap page missing">
+    <Compass size={40}/><strong>404</strong><h1>Page not found</h1>
+    <p>Try a collection below or use the search in the menu.</p>
+    <div class="row"><a class="btn" href="/gift-cards">Gift cards</a><a class="btn light" href="/mobile">Smartphones</a></div>
+    <a class="text-link" href="/">Return home →</a>
   </section>
 </MarketingLayout>

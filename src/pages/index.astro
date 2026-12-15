@@ -1,45 +1,66 @@
 ---
 import MarketingLayout from '../layouts/MarketingLayout.astro';
-import Arrival from '../components/Arrival.astro';
-import GlossyIcon from '../components/GlossyIcon.astro';
-import BracketButton from '../components/BracketButton.astro';
-import Collection from '../components/home/Collection.astro';
-import GiftDeck from '../components/home/GiftDeck.astro';
-import ConciergeClose from '../components/home/ConciergeClose.astro';
-import BulkEstimator from '../islands/BulkEstimator';
-import { business, phones, giftCards, services } from '../data/catalog';
-import '../styles/chapters.css';
-
-const statement='Everything you carry, gift and pay for, curated in one trusted place.';
-const metrics=[[phones.length,'+','Curated smartphones'],[giftCards.length,'+','Digital brand gift cards'],[services.length,'','Utility service desks']];
-const brands=giftCards.filter(c=>c.amounts.length).map(c=>({name:c.name,amounts:c.amounts})).sort((a,b)=>a.name.localeCompare(b.name));
+import ProductTile from '../islands/ProductTile';
+import {giftCards,phones,services} from '../data/catalog';
+import {ArrowRight,Pause,Play,Gift,Smartphone,BriefcaseBusiness,Zap,Wifi,Tv,Flame,Droplets,ShieldCheck,Car,Landmark} from 'lucide-react';
+const cards=['amazon-pay-gift-card','flipkart','myntra','swiggy','starbucks','makemytrip'].map(id=>giftCards.find(c=>c.slug===id)!);
+const models=['apple-iphone-16-pro','samsung-galaxy-s24','oneplus-oneplus-11r-12r-5g','vivo-vivo-v27-pro','oppo-oppo-reno10-pro-5g','realme-realme-11-pro-5g'].map(slug=>phones.find(p=>p.slug===slug)!);
+const shelves=[
+  {items:cards,title:'Popular gift cards',url:'/gift-cards'},
+  {items:models,title:'Featured smartphones',url:'/mobile'}
+];
+const icons=[Zap,Wifi,Tv,Flame,Droplets,ShieldCheck,Car,Landmark];
+const labels=['Electricity','Mobile','DTH','Gas','Water','Insurance','FASTag','Municipal'];
 ---
-<MarketingLayout arrival customFooter title="Vouchcart | Smartphones, Digital Gift Cards & Concierge Services">
-  <Arrival />
-  <div class="home-chapters">
-    <section id="manifesto" class="chapter forest manifesto"><div class="chapter-inner">
-      <p class="kicker">Our manifesto</p>
-      <h2 aria-label={statement}>{statement.split(' ').map(word=><span aria-hidden="true">{word} </span>)}</h2>
-    </div></section>
-    <section id="proof" class="chapter paper proof"><div class="chapter-inner">
-      <p class="kicker">Vouchcart in numbers</p><h2>One <em>concierge.</em></h2>
-      <dl>{metrics.map(([value,suffix,caption])=><div><dt>{caption}</dt><dd aria-label={value+String(suffix)}><span data-count={value} aria-hidden="true">{value}</span>{suffix}</dd></div>)}</dl>
-    </div></section>
-    <Collection/><GiftDeck/>
-    <section id="services" class="chapter paper desks"><div class="chapter-inner">
-      <div class="chapter-head"><div><p class="kicker">Utility services</p><h2>Concierge <em>desks.</em></h2></div><BracketButton filled href="/utilities">View all services</BracketButton></div>
-      <div class="desk-grid">{services.map((s,i)=><button class="desk-tile group" data-enquire-trigger data-enquire-type="utility" data-enquire-title={s.title}>
-        <GlossyIcon name={s.id} tone={i%2?'forest':'gold'} size="md"/><span><strong>{s.title}</strong><small>{s.popularBillers.slice(0,2).join(' · ')}</small></span>
-      </button>)}</div>
-    </div></section>
-    <section id="enterprise" class="chapter forest enterprise"><div class="chapter-inner enterprise-layout">
-      <div><p class="kicker">Enterprise gifting</p><h2>Bulk quote <em>studio.</em></h2><p class="chapter-body">Plan your team’s gifts. Pick a brand, set the value and share your estimate with our concierge.</p></div>
-      <BulkEstimator client:visible brands={brands} whatsapp={business.phone.whatsapp}/>
-    </div></section>
-    <ConciergeClose/>
+<MarketingLayout title="Vouchcart | Digital gift cards and smartphones">
+    <section class="premiere" aria-label="Featured gifts">
+      <div class="aura" aria-hidden="true"></div>
+      <div class="story">
+        <p class="edition"><span>✦</span> Vouchcart collections</p>
+        <h1>Give something<br/><em>extraordinary.</em></h1>
+        <p class="lead">Digital gift cards and smartphones for the people you love and the teams you celebrate.</p>
+        <div class="row">
+          <a class="btn gold" href="/gift-cards"><Gift size={17}/>Gift cards</a>
+          <a class="btn outline-btn" href="/mobile"><Smartphone size={17}/>Smartphones</a>
+        </div>
+      </div>
+      <div class="theatre">
+        <div class="orbit" aria-hidden="true">
+          {[-24,-18,-12].map((angle,i)=><div class="ring" style={`--angle:${angle}deg;--period:${8+i*3}s`}><i/></div>)}
+          {Array.from({length:34},(_,i)=><b style={`left:${(i*79)%101}%;top:${(i*i*7+i*13)%97}%;animation-delay:-${i*.41}s`}>{i%7===0?'✦':'•'}</b>)}
+        </div>
+        <div class="scene">
+          <a class="phone-prop" href={'/mobile/'+models[0].slug} aria-label="View iPhone 16 Pro">
+            <img src="/images/flagships/apple-iphone-16-pro.webp" fetchpriority="high" alt=""/>
+          </a>
+          {cards.map((card,i)=><a class="floating-card" data-place={i} href={'/gift-cards/'+card.slug} aria-label={card.name} inert={i>2}>
+            <img src={card.image} alt=""/>
+          </a>)}
+        </div>
+        <div class="reel" role="group" aria-label="Featured gift cards">
+          {cards.map((card,i)=><button type="button" aria-label={'Show '+card.name} aria-pressed={i===0?'true':'false'}></button>)}
+        </div>
+      </div>
+    </section>
+  <div class="wrap home">
+    <aside class="trade row"><BriefcaseBusiness size={21}/><strong>Buying in bulk?</strong><p>Get a tailored quote for employee gifts, client rewards or resale.</p><a href="/contact#bulk" class="text-link">Get a quote <ArrowRight size={16}/></a></aside>
+    {shelves.map(({items,title,url})=>
+      <section class="shelf"><div class="row heading"><h2>{title}</h2><a class="text-link" href={url}>View all <ArrowRight size={16}/></a></div>
+        <div class="tiles">{items.map(item=><ProductTile item={item}/>)}</div>
+      </section>)}
+    <section class="shelf services-band">
+      <div class="row heading">
+        <h2>Utility services</h2>
+        <button class="icon service-toggle" aria-label="Pause service scrolling"><Pause size={15}/><Play size={15}/></button>
+        <a class="text-link" href="/utilities">View all <ArrowRight size={16}/></a>
+      </div>
+      <div class="service-scroll">
+        {[false,true].map(copy=><div class="shortcuts" aria-hidden={copy?'true':undefined}>
+          {services.map((s,i)=>{const Icon=icons[i];return <a href={'/utilities#'+s.id} tabindex={copy?-1:undefined}>
+            <span class="badge"><Icon size={22}/></span>{labels[i]}
+          </a>})}
+        </div>)}
+      </div>
+    </section>
   </div>
 </MarketingLayout>
-<script>
-  import { initHomeChapters } from '../scripts/home-chapters';
-  document.addEventListener('astro:page-load', initHomeChapters);
-</script>

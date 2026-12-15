@@ -1,7 +1,4 @@
 ---
-import DepartmentHero from '../../components/DepartmentHero.astro';
-import DepartmentFooter from '../../components/DepartmentFooter.astro';
-import '../../styles/departments.css';
 import MarketingLayout from '../../layouts/MarketingLayout.astro';
 import CatalogFilter from '../../islands/CatalogFilter';
 import { giftCards, giftCardCategories, business } from '../../data/catalog';
@@ -9,21 +6,12 @@ const featured = ['amazon-pay-gift-card', 'myntra', 'swiggy', 'makemytrip'];
 const curated = [...featured.flatMap(slug => giftCards.filter(item => item.slug === slug)), ...giftCards.filter(item => !featured.includes(item.slug))];
 ---
 
-<MarketingLayout arrival customFooter
+<MarketingLayout
   title={`Gift Cards & Brand Vouchers | ${business.brandName}`}
   description={`Browse ${giftCards.length}+ digital brand gift cards across ${giftCardCategories.length} categories on Vouchcart.`}
 >
-  <DepartmentHero
-    image="gifts" eyebrow="Digital gift cards" roman="The Gift" accent="Deck."
-    description={`Choose from ${giftCards.length} digital brand cards for dining, travel, shopping and more.`}
-    action="Explore gift cards" section="brands" sectionLabel="Browse brands"
-  />
-  <section id="brands" aria-label="Browse brands" class="department-body">
-    <div class="department-inner">
-      <p class="dept-label">Brand gift cards</p>
-      <h2 class="dept-title">Browse the <em>brands.</em></h2>
-      <CatalogFilter client:visible mode="gift-cards" giftCards={curated} categories={giftCardCategories} />
-    </div>
+  <section class="wrap page">
+    <header class="page-head"><h1>Digital gift cards</h1><p>Choose a brand and card value for a personal gift or a team reward.</p></header>
+    <CatalogFilter client:load mode="gift-cards" giftCards={curated} categories={giftCardCategories} />
   </section>
-  <DepartmentFooter />
 </MarketingLayout>

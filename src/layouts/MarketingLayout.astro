@@ -6,16 +6,15 @@ import EnquirySheet from '../islands/EnquirySheet';
 import { business } from '../data/catalog';
 import '../styles/global.css';
 
+import '../styles/store.css';
+import '../styles/motion.css';
+
 interface Props {
-  arrival?: boolean;
-  customFooter?: boolean;
   title?: string;
   description?: string;
 }
 
 const {
-  arrival = false,
-  customFooter = false,
   title = `${business.brandName} | Smartphones, Digital Gift Cards & Utility Enquiries`,
   description = business.tagline
 } = Astro.props;
@@ -47,13 +46,12 @@ const orgSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {arrival && <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />}
     <link rel="canonical" href={canonicalUrl} />
 
     <!-- iOS & PWA Meta -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="theme-color" content="#FAF8F4" />
+    <meta name="theme-color" content="#0a3028" />
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
@@ -78,17 +76,18 @@ const orgSchema = {
       Skip to main content
     </a>
 
-    {!arrival && <Header />}
+    <Header />
 
     <main id="main" class="flex-1">
       <slot />
     </main>
 
-    {!customFooter && <Footer />}
+    <Footer />
 
-    <EnquirySheet client:idle />
+    <EnquirySheet client:load />
 
     <script>
+      import '../scripts/motion';
       function bindEnquireTriggers() {
         document.querySelectorAll('[data-enquire-trigger]').forEach((el) => {
           el.addEventListener('click', () => {
@@ -99,7 +98,8 @@ const orgSchema = {
                   type: target.dataset.enquireType || 'general',
                   title: target.dataset.enquireTitle || 'Vouchcart Enquiry',
                   brand: target.dataset.enquireBrand || '',
-                  variant: target.dataset.enquireVariant || ''
+                  variant: target.dataset.enquireVariant || '',
+                  denomination: Number(target.dataset.denomination) || undefined
                 }
               })
             );

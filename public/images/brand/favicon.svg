@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="#FAF8F4" stroke="#C3A463" stroke-width="2.5"/>
-  <!-- Bold Forest Green V -->
-  <path d="M15 16H24.5L32 38L39.5 16H49L36.8 48.5H27.2L15 16Z" fill="#1F4E35"/>
-  <!-- Royal Gold accent bar -->
-  <rect x="24" y="52" width="16" height="3.2" rx="1.6" fill="#C3A463"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="13" fill="#0a2c26"/>
+  <path d="M17 18v-6q0-4 4-4h22q4 0 4 4v6M17 46v6q0 4 4 4h22q4 0 4-4v-6" fill="none" stroke="#efc778" stroke-width="4"/>
+  <path d="M14 17h10l8 20 8-20h10L37 47H27Z" fill="#fffaf0"/>
 </svg>

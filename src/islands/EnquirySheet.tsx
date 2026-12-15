@@ -30,6 +30,11 @@ export default function EnquirySheet() {
     return () => window.removeEventListener('vouchcart:enquire', handler);
   }, []);
 
+  const modal = React.useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (open) modal.current?.showModal();
+  }, [open]);
+
   if (!open) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -70,28 +75,17 @@ export default function EnquirySheet() {
   const whatsappText = encodeURIComponent(
     `Hi Vouchcart, I am interested in ${detail.title || 'your catalog'}${
       detail.denomination ? ` (₹${detail.denomination})` : ''
-    }${result?.reference ? ` [Ref: ${result.reference}]` : ''}.`
+    }${detail.variant ? ' '+detail.variant : ''}${result?.reference ? ` [Ref: ${result.reference}]` : ''}.`
   );
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-end sm:justify-center bg-[#1C2B20]/45 backdrop-blur-sm"
-      onClick={() => setOpen(false)}
-      role="dialog"
-      aria-modal="true"
-      aria-label="Quick Enquiry"
-    >
-      <div
-        className="w-full sm:max-w-lg bg-[#FAF8F4] rounded-t-[28px] sm:rounded-[28px] p-6 pb-safe shadow-2xl border border-white/90 max-h-[90dvh] overflow-y-auto"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* iOS Drag Pill */}
-        <div className="w-10 h-1.5 rounded-full bg-[#D4C7AE] mx-auto mb-4 sm:hidden" />
-
+    <dialog className="enquiry" ref={modal} onCancel={()=>setOpen(false)}
+      onClick={e=>{if(e.target===e.currentTarget)setOpen(false)}} aria-label="Quick enquiry">
+      <div className="sheet-body">
         <div className="flex items-start justify-between gap-4">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-wider text-[#A6833A]">
-              Direct Concierge Desk
+              Request a quote
             </span>
             <h3 className="font-display text-xl font-bold text-[#1C2B20] mt-0.5">
               {detail.title || 'Submit an Enquiry'}
@@ -127,7 +121,7 @@ export default function EnquirySheet() {
               href={`https://wa.me/919324139662?text=${whatsappText}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="glass-btn-gold w-full min-h-[48px] rounded-xl flex items-center justify-center gap-2 text-sm"
+              className="btn w-full min-h-[48px] rounded-xl flex items-center justify-center gap-2 text-sm"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Continue on WhatsApp</span>
@@ -142,9 +136,9 @@ export default function EnquirySheet() {
             )}
 
             <div>
-              <label className="block text-xs font-bold text-[#3D4D42] mb-1.5">Full Name *</label>
+              <label htmlFor="field-0" className="block text-xs font-bold text-[#3D4D42] mb-1.5">Full Name *</label>
               <input
-                type="text"
+                id="field-0" type="text"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -154,9 +148,9 @@ export default function EnquirySheet() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#3D4D42] mb-1.5">10-Digit Mobile Number *</label>
+              <label htmlFor="field-1" className="block text-xs font-bold text-[#3D4D42] mb-1.5">10-Digit Mobile Number *</label>
               <input
-                type="tel"
+                id="field-1" type="tel"
                 required
                 pattern="[0-9]{10}"
                 value={phone}
@@ -167,9 +161,9 @@ export default function EnquirySheet() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#3D4D42] mb-1.5">Email (Optional)</label>
+              <label htmlFor="field-2" className="block text-xs font-bold text-[#3D4D42] mb-1.5">Email (Optional)</label>
               <input
-                type="email"
+                id="field-2" type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
@@ -178,8 +172,8 @@ export default function EnquirySheet() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#3D4D42] mb-1.5">Notes / Quantity</label>
-              <textarea
+              <label htmlFor="field-3" className="block text-xs font-bold text-[#3D4D42] mb-1.5">Notes / Quantity</label>
+              <textarea id="field-3"
                 rows={2}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
@@ -192,7 +186,7 @@ export default function EnquirySheet() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="glass-btn-gold flex-1 min-h-[48px] rounded-xl text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                className="btn flex-1 min-h-[48px] rounded-xl text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 <Send className="w-4 h-4" />
                 <span>{submitting ? 'Sending...' : 'Send Enquiry'}</span>
@@ -201,7 +195,7 @@ export default function EnquirySheet() {
                 href={`https://wa.me/919324139662?text=${whatsappText}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="glass-btn-light min-h-[48px] px-5 rounded-xl text-sm flex items-center justify-center gap-2"
+                className="btn light min-h-[48px] px-5 rounded-xl text-sm flex items-center justify-center gap-2"
               >
                 <MessageCircle className="w-4 h-4 text-emerald-700" />
                 <span>WhatsApp</span>
@@ -210,6 +204,6 @@ export default function EnquirySheet() {
           </form>
         )}
       </div>
-    </div>
+    </dialog>
   );
 }

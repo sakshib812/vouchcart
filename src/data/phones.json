@@ -403,8 +403,8 @@
     ]
   },
   {
-    "id": "oppo-oppo-reno10-pro-5g",
-    "slug": "oppo-oppo-reno10-pro-5g",
+    "id": "oppo-oppo-reno10-pro-5g-plus",
+    "slug": "oppo-oppo-reno10-pro-5g-plus",
     "brand": "Oppo",
     "model": "Oppo Reno10 Pro+ 5G",
     "is5G": true,
@@ -780,8 +780,8 @@
     ]
   },
   {
-    "id": "redmi-xiaomi-redmi-a2",
-    "slug": "redmi-xiaomi-redmi-a2",
+    "id": "redmi-xiaomi-redmi-a2-plus",
+    "slug": "redmi-xiaomi-redmi-a2-plus",
     "brand": "Redmi (Xiaomi)",
     "model": "Redmi A2+",
     "is5G": false,
@@ -871,8 +871,8 @@
     ]
   },
   {
-    "id": "redmi-xiaomi-redmi-note-12-pro-5g",
-    "slug": "redmi-xiaomi-redmi-note-12-pro-5g",
+    "id": "redmi-xiaomi-redmi-note-12-pro-5g-plus",
+    "slug": "redmi-xiaomi-redmi-note-12-pro-5g-plus",
     "brand": "Redmi (Xiaomi)",
     "model": "Redmi Note 12 Pro+ 5G",
     "is5G": true,

@@ -1,31 +1,61 @@
 ---
-import DepartmentHero from '../components/DepartmentHero.astro';
-import DepartmentFooter from '../components/DepartmentFooter.astro';
-import '../styles/departments.css';
 import MarketingLayout from '../layouts/MarketingLayout.astro';
-import BracketButton from '../components/BracketButton.astro';
-import GlossyIcon from '../components/GlossyIcon.astro';
-import { services, business } from '../data/catalog';
-
+import {services} from '../data/catalog';
+import {Zap,Wifi,Tv,Flame,Droplets,ShieldCheck,Car,Landmark,ChevronDown} from 'lucide-react';
+const icons=[Zap,Wifi,Tv,Flame,Droplets,ShieldCheck,Car,Landmark];
 ---
-
-<MarketingLayout arrival customFooter
-  title={`Utility Services | ${business.brandName}`}
-  description={`Information and enquiry support for ${services.length} utility bill and recharge services at ${business.brandName}.`}
->
-  <DepartmentHero
-    image="utilities" eyebrow="Utility desks" roman="Everyday" accent="Essentials."
-    description={`Find the right desk for bills, recharges and insurance across ${services.length} utility services.`}
-    action="Find your desk" section="desks" sectionLabel="Service desks"
-  />
-  <section id="desks" class="department-body utility-directory"><div class="department-inner directory-layout">
-    <header><p class="dept-label">Utility concierge</p><h2 class="dept-title">The service <em>directory.</em></h2><p class="dept-intro">Choose a desk for supported billers, the details to have ready and a direct enquiry.</p></header>
-    <div class="service-list">{services.map((svc,i)=><details name="service-directory" open={i===0}>
-      <summary><GlossyIcon name={svc.id} tone={i%2?'forest':'gold'}/><span><small>{svc.category}</small><strong>{svc.title}</strong></span></summary>
-      <div class="desk-notes"><p>{svc.description}</p>
-        <dl><dt>Popular billers</dt><dd>{svc.popularBillers.join(' · ')}</dd><dt>Have ready</dt><dd>{svc.requiredFields.map(f=>f.label).join(' · ')}</dd></dl>
-        <BracketButton filled data-enquire-trigger data-enquire-type="utility" data-enquire-title={svc.title}>Enquire about this service</BracketButton>
-      </div></details>)}</div>
-  </div></section>
-  <DepartmentFooter />
+<MarketingLayout title="Utility services | Vouchcart">
+  <section class="wrap page">
+    <header class="page-head"><h1>Utility services</h1><p>Pick a service to check supported billers and what details to have ready.</p></header>
+    <div class="directory">
+      {[0,1].map(column=><div class="service-column">
+      {services.map((s,i)=>{
+        if(i%2!==column)return null;
+        const Icon=icons[i];
+        return <div class="service-item" style={`--rank:${i}`}>
+          <button id={s.id} class="service-card row" aria-controls={'info-'+s.id} aria-expanded="false">
+            <span class="badge"><Icon size={20}/></span>
+            <span><small>{s.category}</small><strong>{s.title}</strong></span>
+            <ChevronDown size={18}/>
+          </button>
+          <section id={'info-'+s.id} aria-labelledby={s.id} class="service-info" hidden>
+            <p>{s.description}</p>
+            <div><h4>Popular billers</h4><p>{s.popularBillers.join(' · ')}</p></div>
+            <div><h4>Have ready</h4><p>{s.requiredFields.map(f=>f.label).join(' · ')}</p></div>
+            <button class="btn" data-enquire-trigger data-enquire-type="utility" data-enquire-title={s.title}>Enquire about this service</button>
+          </section>
+        </div>
+      })}
+      </div>)}
+    </div>
+  </section>
 </MarketingLayout>
+<script>
+  function selectService(selected:HTMLButtonElement,open:boolean){
+    const directory=selected.closest('.directory')!;
+    directory.querySelectorAll<HTMLButtonElement>('.service-card').forEach(card=>{
+      const active=card===selected && open;
+      if(card.getAttribute('aria-expanded')===String(active))return;
+      const item=card.parentElement!;
+      const before=item.offsetHeight;
+      item.getAnimations().forEach(animation=>animation.cancel());
+      card.setAttribute('aria-expanded',String(active));
+      document.getElementById(card.getAttribute('aria-controls')!)!.hidden=!active;
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        item.animate([{height:before+'px'},{height:item.offsetHeight+'px'}],{duration:290,easing:'ease-out'});
+      }
+    });
+    if(open&&selected.getBoundingClientRect().top<80)selected.scrollIntoView({block:'start'});
+  }
+  function revealService(){
+    const service=document.getElementById(location.hash.slice(1));
+    if(service instanceof HTMLButtonElement&&service.matches('.service-card'))selectService(service,true);
+  }
+  document.addEventListener('astro:page-load',()=>{
+    document.querySelectorAll<HTMLButtonElement>('.service-card').forEach(card=>{
+      card.onclick=()=>selectService(card,card.getAttribute('aria-expanded')!=='true');
+    });
+    revealService();
+  });
+  window.addEventListener('hashchange',revealService);
+</script>

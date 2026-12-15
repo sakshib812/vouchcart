@@ -1,0 +1,60 @@
+---
+import type {GiftCard,Phone} from '../data/catalog';
+import ProductTile from '../islands/ProductTile';
+import {ArrowLeft,ArrowUpRight,MessageCircle} from 'lucide-react';
+import {business} from '../data/catalog';
+interface Props {item:Phone|GiftCard;related:(Phone|GiftCard)[]}
+const {item,related}=Astro.props;
+const phone='model' in item;
+const title=phone?item.model:item.name;
+const category=phone?item.brand:item.category;
+const options=phone?item.variants.map(v=>[v.storage,v.ram&&v.ram+' RAM'].filter(Boolean).join(' · ')):item.amounts.map(a=>'₹'+a.toLocaleString('en-IN'));
+const enquiry=phone?item.brand+' '+title:title;
+const images=phone?[...new Set([item.image,...item.images||[]])]:[item.image];
+---
+<div class="wrap page product">
+  <a class="text-link back" href={phone?'/mobile':'/gift-cards'}><ArrowLeft size={16}/>{phone?'Smartphones':'Gift cards'}</a>
+  <section class="product-panel">
+    <div class="gallery">
+      <img class:list={['preview',{plastic:!phone}]} src={item.image} alt={title}/>
+      {images.length>1&&<div class="thumbs">{images.map((src,i)=><button aria-label={'View image '+(i+1)} aria-pressed={i===0?'true':'false'}><img src={src} alt=""/></button>)}</div>}
+    </div>
+    <div class="selection">
+      <span class="tag">{category}{phone&&item.is5G?' · 5G':''}</span>
+      <h1>{title}</h1>
+      <p>{phone?'Choose a configuration to check stock and pricing.':'Choose a gift card value for yourself, a friend or your team.'}</p>
+      {options.length>0&&<fieldset><legend>{phone?'Storage & memory':'Card value'}</legend>
+        <div class="choices">{options.map((label,i)=><label><input type="radio" name="option" checked={i===0} value={phone?label:item.amounts[i]}/><span>{label}</span></label>)}</div>
+      </fieldset>}
+      <div class="row purchase">
+        <button class="btn" data-enquire-trigger data-enquire-type={phone?'mobile':'voucher'} data-enquire-brand={phone?category:title} data-enquire-title={enquiry} data-enquire-variant={phone?options[0]:undefined} data-denomination={phone?undefined:item.amounts[0]}>Request a quote <ArrowUpRight size={16}/></button>
+        <a class="btn light" data-chat data-title={enquiry} href={'https://wa.me/'+business.phone.whatsapp}><MessageCircle size={17}/>WhatsApp</a>
+      </div>
+      <small>Our team confirms pricing and availability before you order.</small>
+    </div>
+  </section>
+  {related.length>0&&<section class="shelf"><div class="heading"><h2>{phone?'More from ':'More in '}{category}</h2></div>
+    <div class="tiles">{related.map(item=><ProductTile item={item}/>)}</div>
+  </section>}
+</div>
+<script>
+document.addEventListener('astro:page-load',()=>{
+  const panel=document.querySelector<HTMLElement>('.product-panel');
+  if(!panel)return;
+  const chat=panel.querySelector<HTMLAnchorElement>('[data-chat]')!;
+  const base=chat.href;
+  const quote=panel.querySelector<HTMLElement>('[data-enquire-trigger]')!;
+  function update(){
+    const choice=panel!.querySelector<HTMLInputElement>('input:checked');
+    if(choice)quote.dataset[quote.dataset.enquireType==='mobile'?'enquireVariant':'denomination']=choice.value;
+    chat.href=base+'?text='+encodeURIComponent('Please quote for '+chat.dataset.title+' '+(choice?.nextElementSibling?.textContent||''));
+  }
+  panel.onchange=update;
+  update();
+  const thumbs=panel.querySelectorAll<HTMLButtonElement>('.thumbs button');
+  thumbs.forEach(btn=>btn.onclick=()=>{
+    thumbs.forEach(t=>t.setAttribute('aria-pressed',String(t===btn)));
+    panel.querySelector<HTMLImageElement>('.preview')!.src=btn.querySelector('img')!.src;
+  });
+});
+</script>

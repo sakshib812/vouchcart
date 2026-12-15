@@ -26,6 +26,6 @@ export default function BulkEstimator({ brands, whatsapp }: { brands: Option[]; 
       <input id="bulk-count" type="number" inputMode="numeric" min="1" step="1" required value={quantity} onChange={e=>setQuantity(e.target.value)} aria-invalid={!valid}/>
       <button type="button" aria-label="Increase quantity" onClick={()=>setQuantity(String(Math.max(1,Math.floor(count||0)+1)))}>+</button></div>
     <div className="bulk-total" aria-live="polite"><span>{valid ? `${count.toLocaleString('en-IN')} cards · ${rupees.format(amount)} each` : 'Enter a positive whole number of cards.'}</span><output key={total}>{total}</output></div>
-    <a className="bracket filled" aria-disabled={!valid} href={valid ? 'https://wa.me/'+whatsapp+'?text='+encodeURIComponent(message) : undefined}><i aria-hidden="true"/><span>Request quote on WhatsApp</span></a>
+    <a className="btn" aria-disabled={!valid} href={valid ? 'https://wa.me/'+whatsapp+'?text='+encodeURIComponent(message) : undefined}><i aria-hidden="true"/><span>Request quote on WhatsApp</span></a>
   </div>;
 }

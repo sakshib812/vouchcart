@@ -1,3 +1,5 @@
+import ProductTile from './ProductTile';
+import { Search } from 'lucide-react';
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { GiftCard, GiftCardCategory, Phone } from '../data/catalog';
 
@@ -6,10 +8,6 @@ interface Props {
   phones?: Phone[];
   giftCards?: GiftCard[];
   categories?: GiftCardCategory[];
-}
-
-function enquire(detail: {type: 'mobile' | 'voucher'; title: string; brand: string; variant?: string; denomination?: number}) {
-  window.dispatchEvent(new CustomEvent('vouchcart:enquire', { detail }));
 }
 
 export default function CatalogFilter({ mode, phones = [], giftCards = [], categories = [] }: Props) {
@@ -35,7 +33,7 @@ export default function CatalogFilter({ mode, phones = [], giftCards = [], categ
     });
   }
   useLayoutEffect(() => {
-    if (!previous.current.size) return;
+    if (!previous.current.size || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     grid.current?.querySelectorAll<HTMLElement>('[data-entry]').forEach(el => {
       const before = previous.current.get(el.dataset.entry!);
       const after = el.getBoundingClientRect();
@@ -52,7 +50,7 @@ export default function CatalogFilter({ mode, phones = [], giftCards = [], categ
   }
   return <div className={'catalogue catalogue-'+mode}>
     <div className="catalogue-tools" onChangeCapture={rememberPositions}>
-      <div className="catalogue-search"><input type="search" aria-label={'Search '+type} placeholder={mobile ? 'Search a brand or handset' : 'Search a brand or category'} value={query} onChange={e=>{setQuery(e.target.value);setLimit(12);}}/>
+      <div className="catalogue-search row"><Search size={18}/><input type="search" aria-label={'Search '+type} placeholder={mobile ? 'Search a brand or handset' : 'Search a brand or category'} value={query} onChange={e=>{setQuery(e.target.value);setLimit(12);}}/>
         {mobile && <label><input type="checkbox" checked={fiveG} onChange={e=>{setFiveG(e.target.checked);setLimit(12);}}/>5G only</label>}
       </div>
       <div className="catalogue-tabs" role="group" aria-label={mobile ? 'Filter by brand' : 'Filter by category'}>
@@ -61,25 +59,10 @@ export default function CatalogFilter({ mode, phones = [], giftCards = [], categ
     </div>
     <div className="catalogue-status"><p aria-live="polite">{Math.min(count,limit)} of {count} {type}</p>
       {(query || filter || fiveG) && <button type="button" onClick={reset}>Clear filters</button>}</div>
-    <div className="editorial-grid" ref={grid}>
-      {mobile ? phoneResults.slice(0,limit).map(p=><article key={p.id} data-entry={p.id}>
-        <a className="entry-link" href={'/mobile/'+p.slug}>
-          <div className="handset-plate"><img src={p.image} alt={p.model} loading="lazy" width="400" height="320"/>
-          {p.images?.[1] && <img className="alternate" src={p.images[1]} alt="" loading="lazy" width="400" height="320"/>}</div>
-          <small>{p.brand}{p.is5G?' · 5G':''}</small><h3>{p.model}</h3>
-          <p>{[...new Set(p.variants.map(v=>v.storage))].join(' / ')}</p>
-        </a>
-        <div className="entry-foot"><span>Price on request</span><button onClick={()=>enquire({type:'mobile',title:p.model,brand:p.brand,variant:p.variants[0]?.storage})} aria-label={'Enquire about '+p.model}>Enquire</button></div>
-      </article>) : cardResults.slice(0,limit).map(c=><article key={c.id} data-entry={c.id}>
-        <a className="entry-link" href={'/gift-cards/'+c.slug}>
-          <div className="voucher-plate"><img src={c.voucherImage || c.image} alt={c.name} loading="lazy" width="400" height="238"/></div>
-          <small>{c.category}</small><h3>{c.name}</h3>
-        </a>
-        <div className="entry-foot"><span>{c.amounts.length?'From ₹'+Math.min(...c.amounts).toLocaleString('en-IN'):'Ask for values'}</span>
-        <button onClick={()=>enquire({type:'voucher',title:c.name,brand:c.name,denomination:c.amounts[0]})} aria-label={'Enquire about '+c.name}>Enquire</button></div>
-      </article>)}
+    <div className="tiles" ref={grid}>
+      {(mobile?phoneResults:cardResults).slice(0,limit).map(item=><ProductTile key={item.slug} item={item} quick/>)}
     </div>
     {count===0 && <p className="empty-catalogue">No matches. Try another brand or clear the filters.</p>}
-    {count>limit && <button type="button" className="bracket filled catalogue-more" onClick={()=>setLimit(n=>n+12)}><i aria-hidden="true"/><span>Show more {type}</span></button>}
+    {count>limit && <button type="button" className="btn catalogue-more" onClick={()=>setLimit(n=>n+12)}><i aria-hidden="true"/><span>Show more {type}</span></button>}
   </div>;
 }

@@ -1,104 +1,56 @@
 ---
-import { business } from '../data/catalog';
-
-const currentPath = Astro.url.pathname;
-const navLinks = [
-  { href: '/', label: 'Home', active: currentPath === '/' },
-  { href: '/mobile', label: 'Smartphones', active: currentPath.startsWith('/mobile') },
-  { href: '/gift-cards', label: 'Gift Cards', active: currentPath.startsWith('/gift-cards') },
-  { href: '/utilities', label: 'Utilities', active: currentPath.startsWith('/utilities') },
-  { href: '/contact', label: 'Contact', active: currentPath.startsWith('/contact') }
-];
+import {ArrowUpRight,Menu,Search,X,ChevronRight} from 'lucide-react';
+import {giftCards,phones} from '../data/catalog';
+const links=[['Home','/'],['Gift cards','/gift-cards'],['Smartphones','/mobile'],['Utilities','/utilities'],['Contact','/contact']];
+const path=Astro.url.pathname;
+const products=[...giftCards.map(c=>[c.name,c.category,'/gift-cards/'+c.slug]),...phones.map(p=>[p.model,p.brand,'/mobile/'+p.slug])];
 ---
-
-<header class="sticky top-0 z-40 pt-safe bg-[#FAF8F4]/80 backdrop-blur-xl border-b border-[#E8E1D3]/80 transition-all">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
-    <!-- Brand Logo -->
-    <a href="/" class="flex items-center gap-2.5 shrink-0" aria-label={`${business.brandName} home`}>
-      <img
-        src="/images/brand/logo.png?v=3"
-        alt={business.brandName}
-        width="58"
-        height="40"
-        class="h-10 w-auto object-contain"
-      />
-      <span class="font-display text-lg font-extrabold tracking-tight text-[#1C2B20] hidden sm:inline">
-        {business.brandName}
-      </span>
-    </a>
-
-    <!-- Desktop Navigation -->
-    <nav class="hidden md:flex items-center gap-1" aria-label="Main Navigation">
-      {navLinks.map((item) => (
-        <a
-          href={item.href}
-          class={`px-4 py-2 rounded-full text-sm font-semibold transition-all ${
-            item.active
-              ? 'bg-[#1C2B20] text-[#F5E4B8] shadow-sm'
-              : 'text-[#3D4D42] hover:text-[#1C2B20] hover:bg-white/70'
-          }`}
-          aria-current={item.active ? 'page' : undefined}
-        >
-          {item.label}
-        </a>
-      ))}
-    </nav>
-
-    <!-- Actions (Zero Retailer Login - Pure Marketing) -->
-    <div class="flex items-center gap-2.5">
-      <button
-        type="button"
-        data-enquire-trigger
-        data-enquire-type="general"
-        data-enquire-title="Vouchcart Concierge Enquiry"
-        class="glass-btn-gold min-h-[42px] px-4 sm:px-5 rounded-full text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer"
-      >
-        <span>Enquire Now</span>
-      </button>
-
-      <!-- Mobile Menu Toggle -->
-      <button
-        type="button"
-        id="mobile-menu-btn"
-        class="md:hidden w-11 h-11 rounded-full bg-white/85 border border-[#E8E1D3] flex flex-col items-center justify-center gap-1.5 cursor-pointer"
-        aria-label="Toggle navigation menu"
-        aria-expanded="false"
-      >
-        <span class="w-5 h-0.5 bg-[#1C2B20] rounded-full transition-transform"></span>
-        <span class="w-5 h-0.5 bg-[#1C2B20] rounded-full transition-transform"></span>
-      </button>
-    </div>
-  </div>
-
-  <!-- Mobile iOS Drawer -->
-  <div
-    id="mobile-menu-drawer"
-    class="hidden md:hidden border-t border-[#E8E1D3] bg-[#FAF8F4]/95 backdrop-blur-2xl px-4 py-4 space-y-1.5"
-  >
-    {navLinks.map((item) => (
-      <a
-        href={item.href}
-        class={`block min-h-[44px] px-4 py-2.5 rounded-2xl text-base font-semibold ${
-          item.active ? 'bg-[#1C2B20] text-[#F5E4B8]' : 'text-[#1C2B20] hover:bg-white/80'
-        }`}
-      >
-        {item.label}
-      </a>
-    ))}
+<header class="mast">
+  <div class="wrap row">
+    <a href="/" class="logo" aria-label="Vouchcart home"><img src="/images/brand/vouchcart-logo-card.jpg" alt="Vouchcart"/></a>
+    <nav id="navigation" aria-label="Main">{links.map(([name,url])=><a href={url} aria-current={path===url||path.startsWith(url+'/')?'page':undefined}>{name}</a>)}</nav>
+    <button class="icon find" aria-label="Search products"><Search size={20}/></button>
+    <a class="btn" href="/contact#bulk">Bulk enquiry <ArrowUpRight size={16}/></a>
+    <button class="icon toggle" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><Menu size={22}/></button>
   </div>
 </header>
-
+<dialog id="finder" aria-label="Find products" data-products={JSON.stringify(products)}>
+  <div class="row"><Search size={19}/><input autofocus type="search" aria-label="Search products" placeholder="Search gift cards and phones"/><button class="icon" aria-label="Close search"><X size={19}/></button></div>
+  <div class="matches" aria-live="polite"></div>
+  <template><a class="row"><strong></strong><small></small><ChevronRight size={16}/></a></template>
+</dialog>
 <script>
-  function initMobileNav() {
-    const btn = document.getElementById('mobile-menu-btn');
-    const drawer = document.getElementById('mobile-menu-drawer');
-    if (!btn || !drawer) return;
-
-    btn.onclick = () => {
-      const isHidden = drawer.classList.toggle('hidden');
-      btn.setAttribute('aria-expanded', String(!isHidden));
-    };
+document.addEventListener('astro:page-load',()=>{
+  const menu=document.querySelector<HTMLButtonElement>('.toggle')!;
+  const close=()=>menu.setAttribute('aria-expanded','false');
+  menu.onclick=()=>menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true'));
+  const controller=new AbortController();
+  const {signal}=controller;
+  document.addEventListener('click',e=>{if(!menu.contains(e.target as Node))close()},{signal});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()},{signal});
+  document.addEventListener('astro:before-swap',()=>controller.abort(),{once:true});
+  const dialog=document.querySelector<HTMLDialogElement>('#finder')!;
+  const products:string[][]=JSON.parse(dialog.dataset.products!);
+  const input=dialog.querySelector('input')!;
+  const list=dialog.querySelector('.matches')!;
+  function render(){
+    list.replaceChildren();
+    const term=input.value.trim().toLowerCase();
+    const found=products.filter(([name,category])=>(category+' '+name).toLowerCase().includes(term));
+    for(const [name,category,url] of found.slice(0,30)){
+      const link=dialog.querySelector('template')!.content.firstElementChild!.cloneNode(true) as HTMLAnchorElement;
+      link.href=url;
+      link.querySelector('strong')!.textContent=name;
+      link.querySelector('small')!.textContent=category;
+      link.onclick=()=>dialog.close();
+      list.append(link);
+    }
+    if(!found.length)list.textContent='No results. Try a different brand or model.';
+    list.scrollTop=0;
   }
-  initMobileNav();
-  document.addEventListener('astro:after-swap', initMobileNav);
+  document.querySelector<HTMLButtonElement>('.find')!.onclick=()=>{render();dialog.showModal()};
+  input.oninput=render;
+  dialog.querySelector('button')!.onclick=()=>dialog.close();
+  dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+});
 </script>
