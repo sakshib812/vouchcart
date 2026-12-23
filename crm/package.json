@@ -1,0 +1,8 @@
+{
+  "name": "vouchcart-crm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {"dev":"astro dev --port 4370","build":"astro build","preview":"astro preview --port 4370"},
+  "dependencies": {"astro":"5.18.2"}
+}
